@@ -3,7 +3,7 @@
 Two worlds, two intensities, one design system. Built for **Trilium 0.109.x**
 with the modern `next` theme engine.
 
-![LAIN // Wired — Balanced](docs/screenshots/v1.1.0/02-wired-balanced-text.png)
+![LAIN // Wired — CRT](docs/screenshots/v1.1.0/04-wired-crt-text.png)
 
 **Real World** is daylight: warm paper, faded beige monitor plastic, ink-black
 text, and a signal-red register mark. **Wired** is the screen at night:
