@@ -184,6 +184,8 @@ version-specific tweaks reviewable.
 
 ## Credits and licenses
 
+Made with love in collaboration with DeepSeek V4.1 Flash 1214 Free + Paid 
+
 Original theme CSS, build scripts, icon-pack manifest and documentation: MIT
 (see [LICENSE](LICENSE)). Departure Mono: SIL OFL 1.1, Helena Zhang. Tabler
 Icons 3.65.0: MIT, Paweł Kuna and contributors. Full texts, sources and exact
