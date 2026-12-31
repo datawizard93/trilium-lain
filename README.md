@@ -15,6 +15,8 @@ glitching mode name — all kept out of your reading column. Both intensities
 join the file tree with twisted-pair directory wires, and dialogs, `/` command
 palettes and search popups wear terminal titlebars.
 
+Looks best with Horizontal launcher bar orientation enabled.
+
 > Unofficial fan theme. Not affiliated with the rights holders of *Serial
 > Experiments Lain*. No official art, logos or screenshots are bundled.
 
