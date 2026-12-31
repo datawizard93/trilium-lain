@@ -1,0 +1,102 @@
+
+== REAL ==
+PASS  14.53:1 (min 4.5)  body text / editor                 fg on bg
+PASS  13.14:1 (min 4.5)  text / tree                        fg on bg-pane
+PASS  15.72:1 (min 4.5)  text / raised surface              fg on bg-elevated
+PASS  15.72:1 (min 4.5)  text / menu                        fg on bg-menu
+PASS  12.83:1 (min 4.5)  text / hover tint                  fg on bg-hover
+PASS  11.63:1 (min 4.5)  text / active row                  fg on bg-active
+PASS  11.96:1 (min 4.5)  text / selected row                fg on bg-selected
+PASS  15.19:1 (min 4.5)  text / input                       fg on bg-input
+PASS  16.78:1 (min 4.5)  strong text / editor               fg-strong on bg
+PASS   6.46:1 (min 4.5)  muted text / editor                fg-muted on bg
+PASS   5.84:1 (min 4.5)  muted text / tree                  fg-muted on bg-pane
+PASS   5.17:1 (min 4.5)  muted text / launcher              fg-muted on bg-deep
+PASS   6.99:1 (min 4.5)  muted text / raised surface        fg-muted on bg-elevated
+PASS   5.17:1 (min 4.5)  muted text / active row            fg-muted on bg-active
+PASS   5.06:1 (min 4.5)  faint text / editor                fg-faint on bg
+PASS   4.62:1 (min 4.5)  faint text / code surface          fg-faint on bg-code
+PASS   5.78:1 (min 4.5)  signal red / editor                red on bg
+PASS   5.23:1 (min 4.5)  signal red / tree                  red on bg-pane
+PASS   6.26:1 (min 4.5)  signal red / raised surface        red on bg-elevated
+PASS   6.26:1 (min 4.5)  label on signal red                fg-on-red on red
+PASS   5.62:1 (min 4.5)  wired teal / editor                teal on bg
+PASS   6.09:1 (min 4.5)  wired teal / raised surface        teal on bg-elevated
+PASS   6.36:1 (min 4.5)  label on wired teal                fg-on-teal on teal
+PASS   5.24:1 (min 4.5)  amber / editor                     amber on bg
+PASS   6.59:1 (min 4.5)  blue / editor                      blue on bg
+PASS   7.29:1 (min 4.5)  violet / editor                    violet on bg
+PASS   5.65:1 (min 4.5)  green / editor                     green on bg
+PASS  13.65:1 (min 4.5)  selected text                      selection-fg on selection-bg
+PASS  11.81:1 (min 4.5)  find highlight                     find-fg on find-bg
+PASS   6.54:1 (min 4.5)  current find highlight             find-current-fg on find-current-bg
+PASS   3.75:1 (min 3.0)  control border / editor            border-strong on bg
+PASS   4.06:1 (min 3.0)  control border / raised surface    border-strong on bg-elevated
+PASS   3.92:1 (min 3.0)  control border / input             border-strong on bg-input
+PASS   5.78:1 (min 3.0)  focus ring / editor                focus on bg
+PASS   6.26:1 (min 3.0)  focus ring / raised surface        focus on bg-elevated
+PASS   4.62:1 (min 4.5)  syntax comment                     syn-comment on bg-code
+PASS   6.02:1 (min 4.5)  syntax keyword                     syn-keyword on bg-code
+PASS   5.14:1 (min 4.5)  syntax string                      syn-string on bg-code
+PASS   4.79:1 (min 4.5)  syntax number                      syn-number on bg-code
+PASS   6.66:1 (min 4.5)  syntax function                    syn-function on bg-code
+PASS  13.27:1 (min 4.5)  syntax variable                    syn-variable on bg-code
+PASS   5.90:1 (min 4.5)  syntax operator                    syn-operator on bg-code
+PASS   6.02:1 (min 4.5)  syntax tag                         syn-tag on bg-code
+PASS   4.79:1 (min 4.5)  syntax attribute                   syn-attribute on bg-code
+PASS   6.02:1 (min 4.5)  syntax property                    syn-property on bg-code
+PASS   5.14:1 (min 4.5)  syntax builtin                     syn-builtin on bg-code
+PASS   6.66:1 (min 4.5)  syntax meta                        syn-meta on bg-code
+PASS   5.28:1 (min 4.5)  syntax error                       syn-error on bg-code
+
+== WIRED ==
+PASS  14.47:1 (min 4.5)  body text / editor                 fg on bg
+PASS  13.65:1 (min 4.5)  text / tree                        fg on bg-pane
+PASS  12.47:1 (min 4.5)  text / raised surface              fg on bg-elevated
+PASS  13.28:1 (min 4.5)  text / menu                        fg on bg-menu
+PASS  12.88:1 (min 4.5)  text / hover tint                  fg on bg-hover
+PASS  11.24:1 (min 4.5)  text / active row                  fg on bg-active
+PASS  10.16:1 (min 4.5)  text / selected row                fg on bg-selected
+PASS  14.04:1 (min 4.5)  text / input                       fg on bg-input
+PASS  17.54:1 (min 4.5)  strong text / editor               fg-strong on bg
+PASS   6.53:1 (min 4.5)  muted text / editor                fg-muted on bg
+PASS   6.16:1 (min 4.5)  muted text / tree                  fg-muted on bg-pane
+PASS   6.83:1 (min 4.5)  muted text / launcher              fg-muted on bg-deep
+PASS   5.63:1 (min 4.5)  muted text / raised surface        fg-muted on bg-elevated
+PASS   5.07:1 (min 4.5)  muted text / active row            fg-muted on bg-active
+PASS   5.50:1 (min 4.5)  faint text / editor                fg-faint on bg
+PASS   5.59:1 (min 4.5)  faint text / code surface          fg-faint on bg-code
+PASS   6.31:1 (min 4.5)  signal red / editor                red on bg
+PASS   5.95:1 (min 4.5)  signal red / tree                  red on bg-pane
+PASS   5.44:1 (min 4.5)  signal red / raised surface        red on bg-elevated
+PASS   6.40:1 (min 4.5)  label on signal red                fg-on-red on red
+PASS  11.67:1 (min 4.5)  wired teal / editor                teal on bg
+PASS  10.06:1 (min 4.5)  wired teal / raised surface        teal on bg-elevated
+PASS  11.85:1 (min 4.5)  label on wired teal                fg-on-teal on teal
+PASS   9.95:1 (min 4.5)  amber / editor                     amber on bg
+PASS   9.01:1 (min 4.5)  blue / editor                      blue on bg
+PASS   9.35:1 (min 4.5)  violet / editor                    violet on bg
+PASS  11.30:1 (min 4.5)  green / editor                     green on bg
+PASS   9.06:1 (min 4.5)  selected text                      selection-fg on selection-bg
+PASS   9.21:1 (min 4.5)  find highlight                     find-fg on find-bg
+PASS   6.40:1 (min 4.5)  current find highlight             find-current-fg on find-current-bg
+PASS   4.01:1 (min 3.0)  control border / editor            border-strong on bg
+PASS   3.45:1 (min 3.0)  control border / raised surface    border-strong on bg-elevated
+PASS   3.89:1 (min 3.0)  control border / input             border-strong on bg-input
+PASS   6.31:1 (min 3.0)  focus ring / editor                focus on bg
+PASS   5.44:1 (min 3.0)  focus ring / raised surface        focus on bg-elevated
+PASS   5.59:1 (min 4.5)  syntax comment                     syn-comment on bg-code
+PASS   9.15:1 (min 4.5)  syntax keyword                     syn-keyword on bg-code
+PASS  11.86:1 (min 4.5)  syntax string                      syn-string on bg-code
+PASS  10.11:1 (min 4.5)  syntax number                      syn-number on bg-code
+PASS   9.50:1 (min 4.5)  syntax function                    syn-function on bg-code
+PASS  14.70:1 (min 4.5)  syntax variable                    syn-variable on bg-code
+PASS   9.38:1 (min 4.5)  syntax operator                    syn-operator on bg-code
+PASS   9.15:1 (min 4.5)  syntax tag                         syn-tag on bg-code
+PASS  10.11:1 (min 4.5)  syntax attribute                   syn-attribute on bg-code
+PASS   9.15:1 (min 4.5)  syntax property                    syn-property on bg-code
+PASS  11.86:1 (min 4.5)  syntax builtin                     syn-builtin on bg-code
+PASS   9.50:1 (min 4.5)  syntax meta                        syn-meta on bg-code
+PASS   6.41:1 (min 4.5)  syntax error                       syn-error on bg-code
+
+96/96 pairs pass; 0 failure(s).

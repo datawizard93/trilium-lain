@@ -1,0 +1,868 @@
+{
+  "icons": {
+    "ln-terminal": {
+      "glyph": "",
+      "terms": [
+        "Terminal",
+        "command line",
+        "wired",
+        "shell"
+      ]
+    },
+    "ln-terminal-2": {
+      "glyph": "",
+      "terms": [
+        "Terminal Prompt",
+        "console",
+        "protocol",
+        "wired"
+      ]
+    },
+    "ln-prompt": {
+      "glyph": "",
+      "terms": [
+        "Prompt",
+        "input",
+        "command",
+        "navi"
+      ]
+    },
+    "ln-code": {
+      "glyph": "",
+      "terms": [
+        "Code",
+        "script",
+        "source",
+        "protocol"
+      ]
+    },
+    "ln-file-code": {
+      "glyph": "",
+      "terms": [
+        "Code File",
+        "script",
+        "file",
+        "source"
+      ]
+    },
+    "ln-binary-tree": {
+      "glyph": "",
+      "terms": [
+        "Protocol Tree",
+        "binary",
+        "hierarchy",
+        "network"
+      ]
+    },
+    "ln-cpu": {
+      "glyph": "",
+      "terms": [
+        "Processor",
+        "chip",
+        "navi",
+        "hardware"
+      ]
+    },
+    "ln-brain-circuit": {
+      "glyph": "𐐙",
+      "terms": [
+        "Wired Mind",
+        "brain",
+        "consciousness",
+        "lain"
+      ]
+    },
+    "ln-circuit-terminal": {
+      "glyph": "𐖘",
+      "terms": [
+        "Circuit Terminal",
+        "hardware",
+        "wire",
+        "node"
+      ]
+    },
+    "ln-plug-connected": {
+      "glyph": "",
+      "terms": [
+        "Connected",
+        "plug",
+        "online",
+        "wired"
+      ]
+    },
+    "ln-device-desktop": {
+      "glyph": "",
+      "terms": [
+        "NAVI",
+        "computer",
+        "desktop",
+        "monitor"
+      ]
+    },
+    "ln-device-tv": {
+      "glyph": "",
+      "terms": [
+        "Television",
+        "tv",
+        "screen",
+        "broadcast"
+      ]
+    },
+    "ln-device-tv-old": {
+      "glyph": "",
+      "terms": [
+        "Old Television",
+        "tv",
+        "crt",
+        "analog"
+      ]
+    },
+    "ln-device-audio-tape": {
+      "glyph": "",
+      "terms": [
+        "Tape",
+        "cassette",
+        "audio",
+        "analog"
+      ]
+    },
+    "ln-keyboard": {
+      "glyph": "",
+      "terms": [
+        "Keyboard",
+        "input",
+        "terminal",
+        "typing"
+      ]
+    },
+    "ln-device-mobile": {
+      "glyph": "",
+      "terms": [
+        "Phone",
+        "mobile",
+        "device",
+        "navi"
+      ]
+    },
+    "ln-device-laptop": {
+      "glyph": "",
+      "terms": [
+        "Laptop",
+        "computer",
+        "portable",
+        "desktop"
+      ]
+    },
+    "ln-device-cctv": {
+      "glyph": "",
+      "terms": [
+        "Surveillance",
+        "camera",
+        "watch",
+        "cctv"
+      ]
+    },
+    "ln-headphones": {
+      "glyph": "",
+      "terms": [
+        "Headphones",
+        "audio",
+        "listen",
+        "signal"
+      ]
+    },
+    "ln-camera": {
+      "glyph": "",
+      "terms": [
+        "Camera",
+        "photo",
+        "observe",
+        "memory"
+      ]
+    },
+    "ln-photo": {
+      "glyph": "",
+      "terms": [
+        "Photograph",
+        "image",
+        "memory",
+        "picture"
+      ]
+    },
+    "ln-network": {
+      "glyph": "",
+      "terms": [
+        "Network",
+        "wired",
+        "nodes",
+        "connection"
+      ]
+    },
+    "ln-router": {
+      "glyph": "",
+      "terms": [
+        "Router",
+        "network",
+        "wired",
+        "home"
+      ]
+    },
+    "ln-wifi": {
+      "glyph": "",
+      "terms": [
+        "Wireless",
+        "wifi",
+        "signal",
+        "wired"
+      ]
+    },
+    "ln-access-point": {
+      "glyph": "",
+      "terms": [
+        "Access Point",
+        "wifi",
+        "signal",
+        "gateway"
+      ]
+    },
+    "ln-antenna-bars-4": {
+      "glyph": "",
+      "terms": [
+        "Signal",
+        "antenna",
+        "reception",
+        "bars"
+      ]
+    },
+    "ln-broadcast": {
+      "glyph": "",
+      "terms": [
+        "Broadcast",
+        "transmit",
+        "radio",
+        "signal"
+      ]
+    },
+    "ln-building-broadcast-tower": {
+      "glyph": "",
+      "terms": [
+        "Broadcast Tower",
+        "antenna",
+        "tower",
+        "sky"
+      ]
+    },
+    "ln-satellite": {
+      "glyph": "",
+      "terms": [
+        "Satellite",
+        "orbit",
+        "signal",
+        "wired"
+      ]
+    },
+    "ln-radio": {
+      "glyph": "",
+      "terms": [
+        "Radio",
+        "receiver",
+        "analog",
+        "broadcast"
+      ]
+    },
+    "ln-cell-signal-5": {
+      "glyph": "",
+      "terms": [
+        "Full Signal",
+        "bars",
+        "connection",
+        "online"
+      ]
+    },
+    "ln-topology-star-3": {
+      "glyph": "",
+      "terms": [
+        "Star Network",
+        "topology",
+        "protocol",
+        "nodes"
+      ]
+    },
+    "ln-topology-ring": {
+      "glyph": "",
+      "terms": [
+        "Ring Network",
+        "topology",
+        "loop",
+        "nodes"
+      ]
+    },
+    "ln-topology-bus": {
+      "glyph": "",
+      "terms": [
+        "Bus Network",
+        "topology",
+        "line",
+        "nodes"
+      ]
+    },
+    "ln-cloud-network": {
+      "glyph": "ﱸ",
+      "terms": [
+        "Cloud Network",
+        "cloud",
+        "nodes",
+        "wired"
+      ]
+    },
+    "ln-server": {
+      "glyph": "",
+      "terms": [
+        "Server",
+        "host",
+        "machine",
+        "wired"
+      ]
+    },
+    "ln-database": {
+      "glyph": "",
+      "terms": [
+        "Database",
+        "memory",
+        "records",
+        "storage"
+      ]
+    },
+    "ln-world": {
+      "glyph": "",
+      "terms": [
+        "World",
+        "real world",
+        "earth",
+        "globe"
+      ]
+    },
+    "ln-world-latitude": {
+      "glyph": "",
+      "terms": [
+        "World Grid",
+        "real world",
+        "map",
+        "coordinates"
+      ]
+    },
+    "ln-map-pin": {
+      "glyph": "",
+      "terms": [
+        "Location",
+        "place",
+        "real world",
+        "pin"
+      ]
+    },
+    "ln-planet": {
+      "glyph": "",
+      "terms": [
+        "Planet",
+        "space",
+        "other world",
+        "orbit"
+      ]
+    },
+    "ln-ufo": {
+      "glyph": "",
+      "terms": [
+        "UFO",
+        "alien",
+        "signal",
+        "other world"
+      ]
+    },
+    "ln-alien": {
+      "glyph": "",
+      "terms": [
+        "Alien",
+        "other",
+        "visitor",
+        "wired"
+      ]
+    },
+    "ln-robot": {
+      "glyph": "",
+      "terms": [
+        "Robot",
+        "machine",
+        "automaton",
+        "agent"
+      ]
+    },
+    "ln-ghost": {
+      "glyph": "",
+      "terms": [
+        "Ghost",
+        "ghost in the wire",
+        "presence",
+        "lain"
+      ]
+    },
+    "ln-eye": {
+      "glyph": "",
+      "terms": [
+        "Eye",
+        "observe",
+        "watch",
+        "see"
+      ]
+    },
+    "ln-eye-off": {
+      "glyph": "",
+      "terms": [
+        "Closed Eye",
+        "hidden",
+        "privacy",
+        "unseen"
+      ]
+    },
+    "ln-bug": {
+      "glyph": "",
+      "terms": [
+        "Bug",
+        "error",
+        "glitch",
+        "debug"
+      ]
+    },
+    "ln-virus": {
+      "glyph": "",
+      "terms": [
+        "Virus",
+        "infection",
+        "protocol 7",
+        "malware"
+      ]
+    },
+    "ln-key": {
+      "glyph": "",
+      "terms": [
+        "Key",
+        "access",
+        "password",
+        "secret"
+      ]
+    },
+    "ln-lock": {
+      "glyph": "",
+      "terms": [
+        "Lock",
+        "private",
+        "secure",
+        "sealed"
+      ]
+    },
+    "ln-shield-lock": {
+      "glyph": "",
+      "terms": [
+        "Protected",
+        "shield",
+        "secure",
+        "private"
+      ]
+    },
+    "ln-home": {
+      "glyph": "",
+      "terms": [
+        "Home",
+        "house",
+        "real world",
+        "lain"
+      ]
+    },
+    "ln-building": {
+      "glyph": "",
+      "terms": [
+        "Building",
+        "city",
+        "office",
+        "real world"
+      ]
+    },
+    "ln-school": {
+      "glyph": "",
+      "terms": [
+        "School",
+        "classroom",
+        "lain",
+        "real world"
+      ]
+    },
+    "ln-train": {
+      "glyph": "",
+      "terms": [
+        "Train",
+        "transit",
+        "commute",
+        "city"
+      ]
+    },
+    "ln-bike": {
+      "glyph": "",
+      "terms": [
+        "Bicycle",
+        "ride",
+        "commute",
+        "city"
+      ]
+    },
+    "ln-notebook": {
+      "glyph": "",
+      "terms": [
+        "Notebook",
+        "journal",
+        "diary",
+        "notes"
+      ]
+    },
+    "ln-folder": {
+      "glyph": "",
+      "terms": [
+        "Folder",
+        "directory",
+        "archive",
+        "files"
+      ]
+    },
+    "ln-file-text": {
+      "glyph": "",
+      "terms": [
+        "Document",
+        "note",
+        "page",
+        "text"
+      ]
+    },
+    "ln-clock": {
+      "glyph": "",
+      "terms": [
+        "Clock",
+        "time",
+        "present day",
+        "layer"
+      ]
+    },
+    "ln-calendar": {
+      "glyph": "",
+      "terms": [
+        "Calendar",
+        "day",
+        "schedule",
+        "date"
+      ]
+    },
+    "ln-bell": {
+      "glyph": "",
+      "terms": [
+        "Bell",
+        "notification",
+        "alarm",
+        "reminder"
+      ]
+    },
+    "ln-star": {
+      "glyph": "",
+      "terms": [
+        "Star",
+        "favorite",
+        "bookmark",
+        "wish"
+      ]
+    },
+    "ln-heart": {
+      "glyph": "",
+      "terms": [
+        "Heart",
+        "love",
+        "favorite",
+        "feelings"
+      ]
+    },
+    "ln-mood-happy": {
+      "glyph": "",
+      "terms": [
+        "Happy",
+        "smile",
+        "bear",
+        "mood"
+      ]
+    },
+    "ln-mood-kid": {
+      "glyph": "",
+      "terms": [
+        "Child",
+        "kid",
+        "bear suit",
+        "lain"
+      ]
+    },
+    "ln-mood-confused": {
+      "glyph": "",
+      "terms": [
+        "Confused",
+        "doubt",
+        "question",
+        "mood"
+      ]
+    },
+    "ln-mood-crazy-happy": {
+      "glyph": "",
+      "terms": [
+        "Overjoyed",
+        "excited",
+        "smile",
+        "mood"
+      ]
+    },
+    "ln-coffee": {
+      "glyph": "",
+      "terms": [
+        "Coffee",
+        "cafe",
+        "cup",
+        "break"
+      ]
+    },
+    "ln-book": {
+      "glyph": "",
+      "terms": [
+        "Book",
+        "read",
+        "manual",
+        "text"
+      ]
+    },
+    "ln-books": {
+      "glyph": "",
+      "terms": [
+        "Library",
+        "books",
+        "archive",
+        "read"
+      ]
+    },
+    "ln-pencil": {
+      "glyph": "",
+      "terms": [
+        "Pencil",
+        "write",
+        "edit",
+        "draft"
+      ]
+    },
+    "ln-message": {
+      "glyph": "",
+      "terms": [
+        "Message",
+        "chat",
+        "mail",
+        "communication"
+      ]
+    },
+    "ln-mail": {
+      "glyph": "",
+      "terms": [
+        "Mail",
+        "email",
+        "envelope",
+        "letter"
+      ]
+    },
+    "ln-phone": {
+      "glyph": "",
+      "terms": [
+        "Telephone",
+        "call",
+        "handset",
+        "real world"
+      ]
+    },
+    "ln-user": {
+      "glyph": "",
+      "terms": [
+        "User",
+        "person",
+        "profile",
+        "self"
+      ]
+    },
+    "ln-users": {
+      "glyph": "",
+      "terms": [
+        "Users",
+        "people",
+        "knights",
+        "community"
+      ]
+    },
+    "ln-settings": {
+      "glyph": "",
+      "terms": [
+        "Settings",
+        "gear",
+        "options",
+        "configure"
+      ]
+    },
+    "ln-search": {
+      "glyph": "",
+      "terms": [
+        "Search",
+        "find",
+        "magnifier",
+        "query"
+      ]
+    },
+    "ln-tag": {
+      "glyph": "𐂖",
+      "terms": [
+        "Tag",
+        "label",
+        "attribute",
+        "metadata"
+      ]
+    },
+    "ln-bookmark": {
+      "glyph": "",
+      "terms": [
+        "Bookmark",
+        "save",
+        "reference",
+        "keep"
+      ]
+    },
+    "ln-flag": {
+      "glyph": "",
+      "terms": [
+        "Flag",
+        "mark",
+        "milestone",
+        "signal"
+      ]
+    },
+    "ln-alert-triangle": {
+      "glyph": "",
+      "terms": [
+        "Warning",
+        "caution",
+        "alert",
+        "error"
+      ]
+    },
+    "ln-circle-check": {
+      "glyph": "",
+      "terms": [
+        "Done",
+        "check",
+        "complete",
+        "ok"
+      ]
+    },
+    "ln-circle-x": {
+      "glyph": "",
+      "terms": [
+        "Failed",
+        "error",
+        "cross",
+        "no"
+      ]
+    },
+    "ln-info-circle": {
+      "glyph": "",
+      "terms": [
+        "Information",
+        "info",
+        "help",
+        "about"
+      ]
+    },
+    "ln-help-circle": {
+      "glyph": "欄",
+      "terms": [
+        "Question",
+        "help",
+        "how",
+        "unknown"
+      ]
+    },
+    "ln-clipboard": {
+      "glyph": "",
+      "terms": [
+        "Clipboard",
+        "list",
+        "tasks",
+        "copy"
+      ]
+    },
+    "ln-list": {
+      "glyph": "",
+      "terms": [
+        "List",
+        "outline",
+        "bullets",
+        "index"
+      ]
+    },
+    "ln-layout-grid": {
+      "glyph": "",
+      "terms": [
+        "Grid",
+        "dashboard",
+        "tiles",
+        "view"
+      ]
+    },
+    "ln-presentation": {
+      "glyph": "",
+      "terms": [
+        "Presentation",
+        "slides",
+        "show",
+        "screen"
+      ]
+    },
+    "ln-calculator": {
+      "glyph": "",
+      "terms": [
+        "Calculator",
+        "math",
+        "numbers",
+        "compute"
+      ]
+    },
+    "ln-cursor-text": {
+      "glyph": "",
+      "terms": [
+        "Text Cursor",
+        "caret",
+        "edit",
+        "input"
+      ]
+    },
+    "ln-waveform": {
+      "glyph": "𐋆",
+      "terms": [
+        "Waveform",
+        "signal",
+        "analog",
+        "wave"
+      ]
+    },
+    "ln-activity": {
+      "glyph": "",
+      "terms": [
+        "Activity",
+        "pulse",
+        "heartbeat",
+        "status"
+      ]
+    }
+  }
+}

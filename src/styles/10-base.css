@@ -1,0 +1,386 @@
+/* ==========================================================================
+ * 01 · TRILIUM 0.109 VARIABLE BRIDGE
+ * Maps the semantic --lain-* palette onto the modern Next theme variables.
+ * Everything is scoped to body#trilium-app so it outranks the later-loaded
+ * base stylesheets. No backdrop glass: LAIN is deliberately opaque.
+ * ======================================================================== */
+
+/* Trilium reads this capability from documentElement, so stop window glass
+   before the Next base turns it on. */
+:root:has(#trilium-app) {
+    --allow-background-effects: false;
+}
+
+#trilium-app {
+    color-scheme: var(--lain-color-scheme);
+    --theme-style: var(--lain-color-scheme);
+    --mermaid-theme: var(--lain-mermaid);
+    --allow-background-effects: false;
+
+    /* type */
+    --main-font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+    --monospace-font-family: "LAIN Mono", "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+    --lain-mono: "LAIN Mono", ui-monospace, "Cascadia Mono", "Roboto Mono", monospace;
+
+    /* ---- roots and general surfaces ---- */
+    --native-titlebar-background: var(--lain-bg-deep);
+    --window-background-color-bgfx: transparent;
+    --root-background: var(--lain-bg-deep);
+    --main-background-color: var(--lain-bg);
+    --main-text-color: var(--lain-fg);
+    --handwriting-ink-color: var(--lain-fg);
+    --main-border-color: var(--lain-border);
+    --subtle-border-color: var(--lain-border-subtle);
+    --dropdown-border-color: var(--lain-border);
+    --dropdown-shadow-opacity: 0.32;
+    --accented-background-color: var(--lain-bg-muted);
+    --more-accented-background-color: var(--lain-bg-inset);
+    --contextual-help-icon-color: var(--lain-teal);
+    --form-error-text-color: var(--lain-red);
+    --dropdown-item-icon-destructive-color: var(--lain-red);
+
+    /* ---- buttons ---- */
+    --button-text-color: var(--lain-fg);
+    --cmd-button-background-color: var(--lain-bg-input);
+    --cmd-button-text-color: var(--lain-fg);
+    --cmd-button-hover-background-color: var(--lain-bg-hover);
+    --cmd-button-hover-text-color: var(--lain-fg-strong);
+    --cmd-button-shadow-color: var(--lain-shadow-soft);
+    --cmd-button-icon-color: currentColor;
+    --cmd-button-keyboard-shortcut-background: var(--lain-bg-inset);
+    --cmd-button-keyboard-shortcut-color: var(--lain-fg-muted);
+    --cmd-button-disabled-opacity: 0.45;
+    --low-profile-button-active-background-color: var(--lain-teal);
+    --low-profile-button-active-color: var(--lain-fg-on-teal);
+    --button-group-background-color: var(--lain-bg-inset);
+    --button-group-active-button-background-color: var(--lain-bg);
+    --button-group-active-button-color: var(--lain-fg-strong);
+    --button-group-active-button-shadow-color: var(--lain-shadow-soft);
+    --icon-button-color: var(--lain-fg-muted);
+    --icon-button-hover-background: var(--lain-bg-hover);
+    --icon-button-hover-color: var(--lain-fg-strong);
+    --opaque-icon-button-background: var(--lain-bg-elevated);
+    --opaque-icon-button-color: var(--lain-fg);
+    --opaque-icon-button-hover-background-color: var(--lain-bg-hover);
+    --opaque-icon-button-hover-color: var(--lain-fg-strong);
+    --opaque-icon-button-backdrop-filter: none;
+
+    /* ---- text and inputs ---- */
+    --muted-text-color: var(--lain-fg-muted);
+    --input-background-color: var(--lain-bg-input);
+    --input-text-color: var(--lain-fg);
+    --input-placeholder-color: var(--lain-fg-muted);
+    --input-selection-background: var(--lain-selection-bg);
+    --input-selection-text-color: var(--lain-selection-fg);
+    --input-hover-background: var(--lain-bg-hover);
+    --input-hover-color: var(--lain-fg-strong);
+    --input-focus-outline-color: var(--lain-focus);
+    --input-focus-background: var(--lain-bg-elevated);
+    --input-focus-color: var(--lain-fg-strong);
+    --input-action-button-color: var(--lain-fg-muted);
+    --input-action-button-hover: var(--lain-fg-strong);
+    --select-focus-background: var(--lain-bg-elevated);
+    --select-focus-text-color: var(--lain-fg-strong);
+    --select-dropdown-text-color: var(--lain-fg);
+    --select-group-heading-text-color: var(--lain-fg-muted);
+    --radio-checkbox-background: var(--lain-bg-inset);
+    --radio-checkbox-hover-background: var(--lain-bg-hover);
+    --radio-checkbox-indicator-color: var(--lain-teal);
+
+    /* ---- links and list rows ---- */
+    --link-color: var(--lain-teal);
+    --link-hover-background: var(--lain-teal-soft);
+    --link-hover-color: var(--lain-teal-hover);
+    --link-selection-outline-color: var(--lain-teal);
+    --hover-item-text-color: var(--lain-fg-strong);
+    --hover-item-background-color: var(--lain-bg-hover);
+    --hover-item-border-color: transparent;
+    --active-item-text-color: var(--lain-fg-strong);
+    --active-item-background-color: var(--lain-bg-active);
+    --active-item-border-color: var(--lain-red);
+
+    /* ---- menus, popovers, overlays ---- */
+    --menu-text-color: var(--lain-fg);
+    --menu-background-color: var(--lain-bg-menu);
+    --menu-background-color-no-backdrop: var(--lain-bg-menu);
+    --menu-item-icon-color: var(--lain-fg-muted);
+    --menu-item-disabled-opacity: 0.45;
+    --menu-item-keyboard-shortcut-color: var(--lain-fg-muted);
+    --menu-item-arrow-color: var(--lain-fg-muted);
+    --menu-item-delimiter-color: var(--lain-border);
+    --menu-item-group-header-color: var(--lain-fg-muted);
+    --menu-section-background-color: var(--lain-bg-muted);
+    --menu-submenu-mobile-background-color: var(--lain-bg-menu);
+    --glass-background: var(--lain-bg-menu);
+    --glass-edge-color: var(--lain-border);
+    --glass-highlight-color: transparent;
+    --dropdown-backdrop-filter: none;
+    --grouped-background-color: var(--lain-bg-pane);
+    --grouped-card-background-color: var(--lain-bg-elevated);
+    --tool-dialog-background-color: var(--lain-bg-elevated);
+    --tool-dialog-shadow-color: var(--lain-shadow);
+    --modal-backdrop-color: var(--lain-bg-deep);
+    --modal-shadow-color: var(--lain-shadow);
+    --modal-border-color: var(--lain-border-strong);
+    --modal-background-color: var(--lain-bg-elevated);
+    --modal-title-color: var(--lain-fg-muted);
+    --modal-footer-background: var(--lain-bg-muted);
+    --modal-footer-color: var(--lain-fg-muted);
+    --modal-control-button-background: var(--lain-bg-inset);
+    --modal-control-button-color: var(--lain-fg);
+    --modal-control-button-hover-color: var(--lain-fg-strong);
+    --modal-control-button-hover-background: var(--lain-bg-hover);
+    --modal-close-button-hover-background: var(--lain-red);
+    --toast-background: var(--lain-bg-elevated);
+    --toast-text-color: var(--lain-fg);
+    --toast-close-button-background: var(--lain-bg-inset);
+    --tooltip-background-color: var(--lain-bg-elevated);
+    --tooltip-foreground-color: var(--lain-fg);
+    --tooltip-shadow-color: var(--lain-shadow);
+    --tooltip-kbd-color: var(--lain-fg-strong);
+    --tooltip-kbd-background: var(--lain-bg-inset);
+    --tooltip-kbd-border: var(--lain-border);
+    --tooltip-backdrop-filter: none;
+    --note-tooltip-background-color: var(--lain-bg-elevated);
+    --help-background-color: var(--lain-bg);
+    --help-card-background: var(--lain-bg-elevated);
+    --help-card-shadow: 2px 2px 0 var(--lain-shadow-soft);
+    --help-card-heading-color: var(--lain-fg-muted);
+    --help-kbd-shortcut-color: var(--lain-fg);
+    --help-kbd-shortcut-background: var(--lain-bg-inset);
+    --help-kbd-shortcut-border: var(--lain-border-strong);
+    --help-code-color: var(--lain-teal);
+    --help-code-background: var(--lain-bg-inset);
+    --alert-bar-background: var(--lain-amber-soft);
+
+    /* ---- quick search ---- */
+    --quick-search-background: var(--lain-bg-input);
+    --quick-search-color: var(--lain-fg-muted);
+    --quick-search-hover-background: var(--lain-bg-hover);
+    --quick-search-focus-border: var(--lain-focus);
+    --quick-search-focus-background: var(--lain-bg-elevated);
+    --quick-search-focus-color: var(--lain-fg-strong);
+    --quick-search-result-content-background: var(--lain-bg-muted);
+    --quick-search-result-highlight-color: var(--lain-red);
+    --quick-search-result-fuzzy-highlight-color: var(--lain-amber);
+
+    /* ---- launcher, tree and panes ---- */
+    --left-pane-collapsed-border-color: var(--lain-border);
+    --left-pane-background-color: var(--lain-bg-pane);
+    --left-pane-text-color: var(--lain-fg);
+    --left-pane-icon-color: var(--lain-fg-muted);
+    --left-pane-item-hover-background: var(--lain-bg-hover);
+    --left-pane-item-selected-background: var(--lain-bg-active);
+    --left-pane-item-selected-color: var(--lain-fg-strong);
+    --left-pane-item-selected-shadow: none;
+    --left-pane-item-selected-shadow-size: 0px;
+    --left-pane-item-action-button-background: var(--lain-bg-hover);
+    --left-pane-item-action-button-color: var(--lain-fg-muted);
+    --left-pane-item-action-button-hover-background: var(--lain-teal);
+    --left-pane-item-action-button-hover-shadow: none;
+    --left-pane-item-selected-action-button-hover-shadow: none;
+    --launcher-pane-background-color: var(--lain-bg-deep);
+    --launcher-pane-text-color: var(--lain-fg-muted);
+    --launcher-pane-vert-background-color: var(--lain-bg-deep);
+    --launcher-pane-vert-text-color: var(--lain-fg-muted);
+    --launcher-pane-vert-button-hover-color: var(--lain-fg-strong);
+    --launcher-pane-vert-button-hover-background: var(--lain-bg-hover);
+    --launcher-pane-vert-button-hover-shadow: none;
+    --launcher-pane-vert-button-focus-outline-color: var(--lain-focus);
+    --launcher-pane-vert-background-color-bgfx: var(--lain-bg-deep);
+    --launcher-pane-horiz-border-color: var(--lain-border);
+    --launcher-pane-horiz-background-color: var(--lain-bg-deep);
+    --launcher-pane-horiz-text-color: var(--lain-fg-muted);
+    --launcher-pane-horiz-button-hover-color: var(--lain-fg-strong);
+    --launcher-pane-horiz-button-hover-background: var(--lain-bg-hover);
+    --launcher-pane-horiz-button-hover-shadow: none;
+    --launcher-pane-horiz-button-focus-outline-color: var(--lain-focus);
+    --launcher-pane-horiz-background-color-bgfx: var(--lain-bg-deep);
+    --launcher-pane-horiz-border-color-bgfx: var(--lain-border);
+    --classic-toolbar-vert-layout-background-color: var(--lain-bg-deep);
+    --classic-toolbar-horiz-layout-background-color: var(--lain-bg-deep);
+    --center-pane-vert-layout-background-color-bgfx: var(--lain-bg);
+    --center-pane-horiz-layout-background-color-bgfx: var(--lain-bg);
+    --right-pane-background-color: var(--lain-bg-pane);
+    --right-pane-background-color-bgfx: var(--lain-bg-pane);
+    --right-pane-heading-color: var(--lain-fg-muted);
+    --right-pane-peek-background: var(--lain-bg-pane);
+    --left-pane-peek-background: var(--lain-bg-pane);
+    --peek-pane-backdrop-color: transparent;
+    --peek-pane-shadow-color: var(--lain-shadow);
+    --right-pane-item-hover-background: var(--lain-bg-hover);
+    --right-pane-item-hover-color: var(--lain-fg-strong);
+    --bottom-panel-background-color: var(--lain-bg-pane);
+    --bottom-panel-title-bar-background-color: var(--lain-bg-muted);
+    --status-bar-border-color: var(--lain-border);
+    --gutter-color: var(--lain-bg-deep);
+    --gutter-hover-color: var(--lain-red);
+    --protected-session-active-icon-color: var(--lain-green);
+    --sync-status-error-pulse-color: var(--lain-red);
+
+    /* ---- tabs ---- */
+    --tab-close-button-hover-background: var(--lain-red);
+    --tab-close-button-hover-color: var(--lain-fg-on-red);
+    --active-tab-background-color: var(--lain-bg);
+    --active-tab-hover-background-color: var(--lain-bg);
+    --active-tab-icon-color: var(--lain-red);
+    --active-tab-text-color: var(--lain-fg-strong);
+    --active-tab-shadow: none;
+    --active-tab-dragging-shadow: 0 0 0 1px var(--lain-red);
+    --inactive-tab-background-color: transparent;
+    --inactive-tab-hover-background-color: var(--lain-bg-hover);
+    --inactive-tab-text-color: var(--lain-fg-muted);
+    --new-tab-button-background: transparent;
+    --new-tab-button-color: var(--lain-fg-muted);
+    --new-tab-button-shadow: none;
+    --new-tab-button-hover-background: var(--lain-bg-hover);
+    --new-tab-button-hover-color: var(--lain-fg-strong);
+    --note-split-background-color: var(--lain-bg);
+    --note-split-top-border-radius: 3px;
+    --note-split-bottom-border-radius: 3px;
+    --center-pane-border-radius: 3px;
+
+    /* ---- badges, cards, icons, floating things ---- */
+    --badge-background-color: var(--lain-bg-inset);
+    --badge-text-color: var(--lain-fg-muted);
+    --note-icon-background-color: var(--lain-bg-inset);
+    --note-icon-color: var(--lain-fg-muted);
+    --note-icon-hover-background-color: var(--lain-bg-hover);
+    --promoted-attribute-card-background-color: var(--lain-bg-muted);
+    --promoted-attribute-card-shadow: none;
+    --card-background-color: var(--lain-bg-muted);
+    --card-background-hover-color: var(--lain-bg-hover);
+    --card-border-color: var(--lain-border);
+    --card-shadow-color: var(--lain-shadow-soft);
+    --card-box-shadow: none;
+    --floating-button-shadow-color: var(--lain-shadow);
+    --floating-button-background-color: var(--lain-bg-floating);
+    --overlay-button-shadow-color: var(--lain-shadow);
+    --inline-code-background-color: var(--lain-bg-inset);
+    --inline-code-border-color: var(--lain-border);
+    --inline-code-hover-background-color: var(--lain-bg-hover);
+
+    /* ---- scrollbars, selection ---- */
+    --scrollbar-thumb-color: var(--lain-border-strong);
+    --scrollbar-thumb-hover-color: var(--lain-red);
+    --scrollbar-background-color: transparent;
+    --scrollbar-border-color: transparent;
+    --scroll-rail-highlight-saturation: 35%;
+    --scroll-rail-highlight-lightness: 45%;
+    --scroll-rail-highlight-gray-color: var(--lain-fg-muted);
+    --selection-background-color: var(--lain-selection-bg);
+    --code-block-box-shadow: none;
+
+    /* ---- editor / CKEditor bridge ---- */
+    --ck-editor-popup-border-color: var(--lain-border);
+    --ck-editor-toolbar-button-on-background: var(--lain-red-soft);
+    --ck-editor-toolbar-button-on-color: var(--lain-red);
+    --ck-editor-toolbar-button-on-shadow: none;
+    --ck-editor-toolbar-dropdown-button-open-background: var(--lain-bg-hover);
+    --ck-editor-widget-selection-color: var(--lain-red);
+    --text-note-table-header-background: var(--lain-bg-muted);
+    --note-list-view-icon-color: var(--lain-fg-muted);
+    --note-list-view-large-icon-background: var(--lain-bg-inset);
+    --note-list-view-large-icon-color: var(--lain-fg-muted);
+    --note-list-view-search-result-highlight-background: transparent;
+    --note-list-view-search-result-highlight-color: var(--lain-red);
+    --note-list-view-search-result-fuzzy-highlight-color: var(--lain-amber);
+    --note-list-view-content-background: var(--lain-bg-muted);
+
+    /* admonition accents */
+    --admonition-note-accent-color: var(--lain-blue);
+    --admonition-tip-accent-color: var(--lain-teal);
+    --admonition-important-accent-color: var(--lain-violet);
+    --admonition-caution-accent-color: var(--lain-red);
+    --admonition-warning-accent-color: var(--lain-amber);
+
+    /* ---- collections and small widgets ---- */
+    --calendar-color: var(--lain-fg);
+    --calendar-weekday-labels-color: var(--lain-fg-muted);
+    --calendar-day-hover-color: var(--lain-fg-strong);
+    --calendar-day-hover-background: var(--lain-bg-hover);
+    --calendar-day-highlight-background: var(--lain-teal-soft);
+    --calendar-day-selected-background: var(--lain-red);
+    --calendar-day-selected-color: var(--lain-fg-on-red);
+    --timeline-bullet-color: var(--lain-border-strong);
+    --timeline-bullet-hover-color: var(--lain-red);
+    --timeline-connector-color: var(--lain-border);
+    --timeline-connector-active-color: var(--lain-red);
+    --calendar-coll-event-background-color: var(--lain-bg-elevated);
+    --calendar-coll-event-text-color: var(--lain-fg);
+    --calendar-coll-event-hover-filter: brightness(0.96) saturate(1.1);
+    --callendar-coll-event-archived-sripe-color: var(--lain-bg-hover);
+    --calendar-coll-today-background-color: var(--lain-bg-muted);
+    --task-checkbox-without-state-background: var(--lain-bg-inset);
+    --task-checkbox-without-state-hover-background: var(--lain-bg-hover);
+    --task-checkbox-with-state-background: var(--lain-teal);
+    --task-checkbox-with-state-hover-background: var(--lain-teal-hover);
+    --task-checkbox-done-color: var(--lain-teal);
+    --task-checkbox-done-hover-color: var(--lain-teal-hover);
+    --task-checkbox-unknown-state-color: var(--lain-red);
+    --task-checkbox-glyph-color: var(--lain-fg-on-teal);
+
+    /* ---- logs and search syntax ---- */
+    --log-timestamp-color: var(--lain-fg-muted);
+    --log-slow-color: var(--lain-amber);
+    --log-http-line-background-color: transparent;
+    --log-http-verb-color: var(--lain-blue);
+    --log-http-url-color: var(--lain-violet);
+    --log-status-success-color: var(--lain-green);
+    --log-status-redirect-color: var(--lain-teal);
+    --log-status-client-error-color: var(--lain-amber);
+    --log-status-server-error-color: var(--lain-red);
+    --log-query-line-background-color: transparent;
+    --log-query-verb-color: var(--lain-violet);
+    --log-sql-color: var(--lain-amber);
+    --log-search-verb-color: var(--lain-teal);
+    --log-search-count-color: var(--lain-fg-muted);
+    --log-error-color: var(--lain-red);
+    --log-error-line-background-color: var(--lain-red-soft);
+    --log-warning-color: var(--lain-amber);
+    --log-warning-line-background-color: var(--lain-amber-soft);
+    --log-info-color: inherit;
+    --search-label-color: var(--lain-blue);
+    --search-relation-color: var(--lain-violet);
+    --search-negation-color: var(--lain-red);
+    --search-property-color: var(--lain-teal);
+    --search-keyword-color: var(--lain-violet);
+    --search-operator-color: var(--lain-fg-muted);
+    --search-string-color: var(--lain-green);
+    --search-literal-color: var(--lain-amber);
+    --search-bracket-color: var(--lain-fg-muted);
+
+    /* ---- space usage and misc ---- */
+    --space-usage-treemap-cell-background: var(--lain-bg-muted);
+    --space-usage-treemap-cell-icon-color: var(--lain-fg-muted);
+    --space-usage-treemap-cell-hover-color: var(--lain-fg-strong);
+    --space-usage-treemap-cell-selected-color: var(--lain-fg-strong);
+    --space-usage-body-color: var(--lain-blue);
+    --space-usage-attachments-color: var(--lain-amber);
+    --space-usage-revisions-color: var(--lain-teal);
+    --space-usage-revisions-stripe-color: var(--lain-teal-hover);
+    --space-usage-donut-track-color: var(--lain-border);
+    --space-usage-donut-segment-color: var(--lain-bg-muted);
+    --space-usage-donut-segment-hover-color: var(--lain-bg-hover);
+    --space-usage-donut-segment-selected-color: var(--lain-fg);
+    --bell-icon-progress-color: var(--lain-teal-soft);
+    --bell-icon-segment-color: var(--lain-border-strong);
+    --notification-card-due-now-color: var(--lain-amber);
+    --notification-card-overdue-color: var(--lain-red);
+}
+
+/* Selection and caret are part of the Lain identity. */
+#trilium-app ::selection {
+    background: var(--lain-selection-bg);
+    color: var(--lain-selection-fg);
+}
+#trilium-app input,
+#trilium-app textarea,
+#trilium-app .ck-content,
+#trilium-app .CodeMirror,
+#trilium-app .cm-editor {
+    caret-color: var(--lain-red);
+}
+#trilium-app :focus-visible {
+    outline-color: var(--lain-focus);
+}

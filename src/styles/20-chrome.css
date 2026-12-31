@@ -1,0 +1,489 @@
+/* ==========================================================================
+ * 02 · CHROME — launcher, tree, tabs, panes, status bar
+ * ======================================================================== */
+
+html {
+    background: var(--lain-bg-deep);
+}
+
+#trilium-app {
+    --tab-bar-height: 46px;
+    --tab-height: 34px;
+    background: var(--lain-bg-deep);
+    font-feature-settings: "cv05", "cv08", "cv11";
+}
+
+#trilium-app #root-widget {
+    background: var(--lain-bg-deep) !important;
+}
+
+/* --------------------------------------------------------------------------
+ * Launcher — the deepest strip, with a single signal-red register line.
+ * ------------------------------------------------------------------------ */
+
+#trilium-app #launcher-pane,
+#trilium-app #launcher-container {
+    background: var(--lain-bg-deep);
+    color: var(--lain-fg-muted);
+}
+
+#trilium-app #launcher-pane.vertical {
+    border-inline-end: 1px solid var(--lain-border);
+}
+
+#trilium-app #launcher-pane.horizontal,
+body#trilium-app.layout-horizontal > .horizontal {
+    border-bottom: 1px solid var(--lain-border);
+}
+
+#trilium-app #launcher-pane.vertical::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    inset-inline: 10px;
+    height: 2px;
+    background: var(--lain-red);
+    pointer-events: none;
+    z-index: 2;
+}
+
+#trilium-app #launcher-pane.horizontal::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    inset-inline: 16px;
+    height: 2px;
+    background: var(--lain-red);
+    pointer-events: none;
+    z-index: 2;
+}
+
+#trilium-app #launcher-pane .launcher-button,
+#trilium-app #launcher-pane .global-menu-button,
+#trilium-app #launcher-pane .right-dropdown-widget > button {
+    border-radius: 2px;
+    color: var(--lain-fg-muted);
+    background: transparent;
+    box-shadow: none;
+    transition: color 100ms linear, background-color 100ms linear;
+}
+
+#trilium-app #launcher-pane .launcher-button:hover,
+#trilium-app #launcher-pane .launcher-button.show,
+#trilium-app #launcher-pane .right-dropdown-widget > button:hover,
+#trilium-app #launcher-pane .global-menu-button:hover,
+#trilium-app #launcher-pane .global-menu-button.show {
+    color: var(--lain-red);
+    background: var(--lain-red-soft);
+    box-shadow: none;
+}
+
+#trilium-app #launcher-pane .global-menu-button {
+    color: var(--lain-red);
+}
+
+#trilium-app #launcher-pane .global-menu-button svg path {
+    fill: var(--lain-red) !important;
+}
+
+#trilium-app #launcher-pane .global-menu-button:hover svg path {
+    fill: var(--lain-fg-strong) !important;
+}
+
+#trilium-app #launcher-pane .global-menu-button:hover {
+    background: var(--lain-red-soft);
+    color: var(--lain-fg-strong);
+}
+
+#trilium-app #launcher-pane button.bx-check-shield,
+#trilium-app #launcher-pane button.bx-check-shield:hover {
+    color: var(--lain-green);
+}
+
+#trilium-app #launcher-pane .launcher-button:focus-visible,
+#trilium-app #launcher-pane .global-menu button:focus-visible {
+    outline: 2px solid var(--lain-focus);
+    outline-offset: -2px;
+}
+
+/* --------------------------------------------------------------------------
+ * Left pane and quick search
+ * ------------------------------------------------------------------------ */
+
+#trilium-app #left-pane {
+    background: var(--lain-bg-pane);
+    border-inline-end: 1px solid var(--lain-border);
+}
+
+#trilium-app #left-pane .quick-search input,
+#trilium-app #left-pane .quick-search .input-group {
+    font-family: var(--lain-mono);
+    font-size: 12px;
+    letter-spacing: 0.015em;
+    border-radius: 2px;
+}
+
+#trilium-app #left-pane .quick-search input::placeholder {
+    color: var(--lain-fg-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 11px;
+    font-family: var(--lain-mono);
+}
+
+#trilium-app #left-pane .quick-search .input-group {
+    background: var(--lain-bg-input);
+    border: 1px solid var(--lain-border);
+}
+
+#trilium-app #left-pane .quick-search .input-group:hover {
+    border-color: var(--lain-border-strong);
+}
+
+#trilium-app #left-pane .quick-search .input-group:focus-within {
+    border-color: var(--lain-red);
+    box-shadow: 0 0 0 1px var(--lain-red);
+}
+
+#trilium-app #left-pane .quick-search .input-group input {
+    background: transparent;
+}
+
+/* --------------------------------------------------------------------------
+ * Tree — flat rows, square edges, signal bar on the active note.
+ * ------------------------------------------------------------------------ */
+
+#trilium-app :is(#left-pane, .tree-popup-sidebar) div.tree {
+    padding: 4px 6px 44px;
+}
+
+#trilium-app :is(#left-pane, .tree-popup-sidebar) span.fancytree-node {
+    border-radius: 2px;
+    border-inline-start: 0;
+    margin-block: 1px;
+    transition: background-color 90ms linear, color 90ms linear;
+}
+
+#trilium-app :is(#left-pane, .tree-popup-sidebar) span.fancytree-node:hover {
+    background: var(--lain-bg-hover);
+}
+
+#trilium-app :is(#left-pane, .tree-popup-sidebar) span.fancytree-node.fancytree-active,
+#trilium-app :is(#left-pane, .tree-popup-sidebar) span.fancytree-node.fancytree-active:hover {
+    color: var(--lain-fg-strong);
+    background: transparent;
+}
+
+#trilium-app :is(#left-pane, .tree-popup-sidebar) span.fancytree-node.fancytree-active::before {
+    top: 1px;
+    bottom: 1px;
+    inset-inline-start: 1px;
+    inset-inline-end: 1px;
+    border-radius: 2px;
+    background: var(--lain-bg-active) !important;
+    border-inline-start: 3px solid var(--lain-red);
+    box-shadow: none;
+    animation: none;
+}
+
+#trilium-app :is(#left-pane, .tree-popup-sidebar) span.fancytree-node.fancytree-active .fancytree-title {
+    font-weight: 600;
+}
+
+#trilium-app :is(#left-pane, .tree-popup-sidebar) span.fancytree-node.fancytree-selected::after {
+    background: var(--lain-selection-bg);
+    opacity: 0.45;
+}
+
+#trilium-app :is(#left-pane, .tree-popup-sidebar) .fancytree-custom-icon {
+    color: var(--lain-fg-muted);
+}
+
+#trilium-app :is(#left-pane, .tree-popup-sidebar) span.fancytree-active .fancytree-custom-icon {
+    color: var(--lain-red);
+}
+
+#trilium-app :is(#left-pane, .tree-popup-sidebar) .fancytree-expander {
+    opacity: 0.55;
+}
+
+#trilium-app :is(#left-pane, .tree-popup-sidebar) .fancytree-expander:hover {
+    opacity: 1;
+    color: var(--lain-red);
+}
+
+#trilium-app :is(#left-pane, .tree-popup-sidebar, .toc) .tree-item-button {
+    border-radius: 2px;
+    background: transparent;
+    color: var(--lain-fg-muted);
+    box-shadow: none;
+}
+
+#trilium-app :is(#left-pane, .tree-popup-sidebar, .toc) .tree-item-button:hover {
+    color: var(--lain-fg-on-teal);
+    background: var(--lain-teal);
+    box-shadow: none;
+}
+
+#trilium-app .fancytree-title {
+    font-size: 0.93rem;
+    letter-spacing: 0.005em;
+}
+
+/* tree toolbar and scroll edges */
+#trilium-app :is(#left-pane, .tree-popup-sidebar) .tree-actions {
+    border-radius: 2px;
+    background: var(--lain-bg-elevated);
+    box-shadow: 0 0 0 1px var(--lain-border);
+}
+
+/* --------------------------------------------------------------------------
+ * Tabs — terminal tabs: deep rail, paper tab, red register line.
+ * ------------------------------------------------------------------------ */
+
+#trilium-app #rest-pane > div.component:first-child {
+    height: var(--tab-bar-height) !important;
+    background: var(--lain-bg-deep);
+    border-bottom: 1px solid var(--lain-border);
+}
+
+#trilium-app .tab-row-widget,
+#trilium-app .tab-row-container {
+    background: transparent !important;
+}
+
+#trilium-app .tab-row-widget .note-tab .note-tab-wrapper {
+    top: 4px;
+    bottom: 0;
+    height: auto;
+    border-radius: 2px 2px 0 0;
+    border: 1px solid transparent;
+    border-bottom: none;
+    color: var(--lain-fg-muted);
+    background-color: transparent;
+    transition: background-color 90ms linear, color 90ms linear;
+}
+
+#trilium-app .tab-row-widget .note-tab:hover .note-tab-wrapper {
+    color: var(--lain-fg);
+    background-color: var(--lain-bg-hover);
+}
+
+#trilium-app .tab-row-widget .note-tab[active] .note-tab-wrapper,
+#trilium-app .tab-row-widget .note-tab[active]:hover .note-tab-wrapper {
+    color: var(--lain-fg-strong);
+    background-color: var(--lain-bg) !important;
+    border-color: var(--lain-border);
+    border-bottom-color: var(--lain-bg);
+    box-shadow: inset 0 2px 0 var(--lain-red) !important;
+    font-weight: 600;
+}
+
+#trilium-app .tab-row-widget .note-tab[active] .note-tab-icon {
+    color: var(--lain-red);
+}
+
+#trilium-app .tab-row-widget .note-tab-title {
+    font-size: 0.88rem;
+    letter-spacing: 0.005em;
+}
+
+#trilium-app .tab-row-widget .note-tab-close {
+    border-radius: 2px;
+}
+
+#trilium-app .tab-row-widget .note-tab-close:hover {
+    background: var(--lain-red) !important;
+    color: var(--lain-fg-on-red) !important;
+}
+
+#trilium-app .tab-row-widget .note-new-tab {
+    border-radius: 2px;
+}
+
+#trilium-app .tab-row-container .toggle-button,
+#trilium-app .tab-row-container .tab-scroll-button-left,
+#trilium-app .tab-row-container .tab-scroll-button-right,
+#trilium-app .tab-row-container .tab-history-navigation-buttons button {
+    border-radius: 2px;
+    color: var(--lain-fg-muted);
+}
+
+#trilium-app .tab-row-container .tab-history-navigation-buttons button:hover,
+#trilium-app .tab-row-container .tab-scroll-button-left:hover,
+#trilium-app .tab-row-container .tab-scroll-button-right:hover {
+    color: var(--lain-red);
+    background: var(--lain-red-soft);
+}
+
+/* horizontal layout keeps the same rail along the top */
+body#trilium-app.layout-horizontal .tab-row-container {
+    border-bottom: none;
+    background: var(--lain-bg-deep);
+}
+
+body#trilium-app.layout-horizontal .tab-row-widget .note-tab .note-tab-wrapper {
+    border-radius: 2px 2px 0 0;
+}
+
+/* --------------------------------------------------------------------------
+ * Center pane and note title
+ * ------------------------------------------------------------------------ */
+
+#trilium-app #center-pane {
+    background: var(--lain-bg-deep);
+}
+
+#trilium-app #center-pane .note-split {
+    border-radius: 2px;
+    background-color: var(--lain-bg);
+    box-shadow: 0 0 0 1px var(--lain-border);
+}
+
+#trilium-app #center-pane .note-split::after {
+    border-radius: 2px;
+}
+
+#trilium-app #center-pane > .note-splits-host > .split-note-container-widget.multiple-splits > .note-split.active::after,
+body#trilium-app #detail-container > .split-note-container-widget.multiple-splits > .note-split.active::after {
+    border-color: var(--lain-red);
+}
+
+#trilium-app .note-split > .scrolling-container {
+    background: var(--lain-bg);
+}
+
+#trilium-app .note-title-widget input {
+    font-size: 1.48rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--lain-fg-strong);
+    border: 1px solid transparent;
+    border-radius: 2px;
+    padding-inline-start: 10px;
+    background: transparent;
+    outline: 2px solid transparent;
+    outline-offset: 0;
+    box-shadow: none;
+    caret-color: var(--lain-red);
+}
+
+#trilium-app .note-title-widget input:hover {
+    border-color: var(--lain-border);
+    background: transparent;
+}
+
+#trilium-app .note-title-widget input:focus {
+    border-color: var(--lain-red);
+    background: var(--lain-bg);
+    outline: 2px solid var(--lain-red);
+    outline-offset: 1px;
+    box-shadow: none;
+}
+
+#trilium-app .note-title-widget input::placeholder {
+    color: var(--lain-fg-muted);
+}
+
+#trilium-app .title-row .icon-action,
+#trilium-app .note-actions .icon-action {
+    border-radius: 2px;
+    color: var(--lain-fg-muted);
+}
+
+#trilium-app .title-row .icon-action:hover,
+#trilium-app .note-actions .icon-action:hover {
+    color: var(--lain-red);
+    background: var(--lain-red-soft);
+}
+
+#trilium-app #center-pane .note-split > div.alert {
+    border-bottom: 1px solid var(--lain-amber) !important;
+    color: var(--lain-fg);
+    font-family: var(--lain-mono);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+}
+
+/* --------------------------------------------------------------------------
+ * Right pane, status bar, breadcrumbs
+ * ------------------------------------------------------------------------ */
+
+#trilium-app #right-pane {
+    background: var(--lain-bg-pane);
+    border-inline-start: 1px solid var(--lain-border);
+    border-bottom: 1px solid var(--lain-border);
+}
+
+#trilium-app #right-pane .card-header-title,
+#trilium-app #right-pane .right-pane-header {
+    font-family: var(--lain-mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--lain-fg-muted);
+}
+
+#trilium-app #right-pane .toc li,
+#trilium-app #right-pane .highlights-list li {
+    border-radius: 2px;
+}
+
+#trilium-app #right-pane .toc li:hover,
+#trilium-app #right-pane .highlights-list li:hover {
+    background: var(--lain-bg-hover);
+    color: var(--lain-fg-strong);
+}
+
+#trilium-app #status-bar,
+#trilium-app .status-bar {
+    background: var(--lain-bg-deep);
+    border-top: 1px solid var(--lain-border);
+    color: var(--lain-fg-muted);
+    font-family: var(--lain-mono);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+}
+
+#trilium-app #status-bar .status-bar-item,
+#trilium-app .status-bar .status-bar-item {
+    color: var(--lain-fg-muted);
+}
+
+#trilium-app #status-bar .status-bar-item:hover,
+#trilium-app .status-bar .status-bar-item:hover {
+    color: var(--lain-red);
+    background: var(--lain-red-soft);
+}
+
+#trilium-app .breadcrumb,
+#trilium-app .note-breadcrumbs,
+#trilium-app .note-breadcrumb {
+    font-family: var(--lain-mono);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    color: var(--lain-fg-muted);
+}
+
+#trilium-app .breadcrumb a:hover,
+#trilium-app .note-breadcrumbs a:hover,
+#trilium-app .note-breadcrumb a:hover {
+    color: var(--lain-teal);
+    background: var(--lain-teal-soft);
+}
+
+/* mobile pane surfaces */
+body#trilium-app.mobile #root-widget {
+    background: var(--lain-bg-deep) !important;
+}
+
+body#trilium-app.mobile .tab-row-container {
+    background: var(--lain-bg-deep) !important;
+}
+
+body#trilium-app.mobile #launcher-pane,
+body#trilium-app.mobile #mobile-bottom-bar {
+    background: var(--lain-bg-deep);
+    border-color: var(--lain-border);
+}

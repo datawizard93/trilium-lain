@@ -1,0 +1,39 @@
+{
+	"formatVersion": 2,
+	"appVersion": "0.109.1",
+	"files": [
+		{
+			"isClone": false,
+			"noteId": "LainIcons001",
+			"notePath": [
+				"LainIcons001"
+			],
+			"title": "LAIN Icons",
+			"notePosition": 80,
+			"prefix": null,
+			"isExpanded": false,
+			"type": "code",
+			"mime": "application/json",
+			"attributes": [
+				{
+					"type": "label",
+					"name": "iconPack",
+					"value": "ln",
+					"isInheritable": false,
+					"position": 10
+				}
+			],
+			"dataFileName": "LAIN Icons.json",
+			"attachments": [
+				{
+					"attachmentId": "LainIconsFnt",
+					"title": "lain-icons.woff2",
+					"role": "file",
+					"mime": "font/woff2",
+					"position": 10,
+					"dataFileName": "LAIN Icons_lain-icons.woff2"
+				}
+			]
+		}
+	]
+}

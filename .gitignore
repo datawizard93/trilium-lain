@@ -1,0 +1,22 @@
+# local Python environment / caches
+.venv/
+__pycache__/
+*.pyc
+
+# disposable QA rig, credentials and working captures
+tests/trilium/
+tests/trilium-src/
+tests/trilium-src.tar.gz
+tests/shots/
+tests/auth.json
+tests/etapi_token.txt
+tests/installed_notes.json
+tests/*session*.json
+tests/bundle_state.json
+tests/setup*.png
+tests/current.png
+tests/loggedin.png
+tests/after_theme.png
+
+# packaging staging
+dist/_package/

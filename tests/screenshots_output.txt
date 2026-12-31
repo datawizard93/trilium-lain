@@ -1,0 +1,14 @@
+wrote docs/screenshots/01-real-world-balanced-text.png 147339
+wrote docs/screenshots/02-wired-balanced-text.png 148985
+wrote docs/screenshots/03-real-world-crt-text.png 190340
+wrote docs/screenshots/04-wired-crt-text.png 180199
+wrote docs/screenshots/05-real-world-crt-empty.png 164543
+wrote docs/screenshots/06-wired-crt-empty.png 150201
+wrote docs/screenshots/07-wired-balanced-code.png 108700
+wrote docs/screenshots/08-wired-calendar.png 92659
+wrote docs/screenshots/14-lain-font-and-icons.png
+wrote docs/screenshots/09-wired-options.png 145738
+wrote docs/screenshots/10-theme-menu.png 164882
+wrote docs/screenshots/11-auto-balanced-dark.png 149027
+wrote docs/screenshots/12-wired-balanced-horizontal.png 139914
+wrote docs/screenshots/13-wired-balanced-mobile.png 55180

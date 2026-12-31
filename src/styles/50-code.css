@@ -1,0 +1,364 @@
+/* ==========================================================================
+ * 05 · CODE — code notes, CodeMirror 6, inline code blocks, syntax palette
+ * ======================================================================== */
+
+#trilium-app .note-detail-code-editor {
+    background: var(--lain-bg);
+}
+
+#trilium-app .note-detail-code-editor .cm-editor {
+    height: 100%;
+    background: var(--lain-bg);
+    color: var(--lain-fg);
+    font-family: var(--monospace-font-family);
+    font-size: var(--monospace-font-size, 1rem);
+}
+
+#trilium-app .note-detail-code-editor .cm-scroller {
+    font-family: var(--monospace-font-family);
+    line-height: 1.62;
+}
+
+#trilium-app .note-detail-code-editor .cm-content {
+    padding-block: 8px;
+    caret-color: var(--lain-red) !important;
+}
+
+#trilium-app .cm-editor .cm-gutters,
+#trilium-app .cm-editor .cm-gutter {
+    border: 0 !important;
+    background: var(--lain-bg-pane) !important;
+    color: var(--lain-fg-faint) !important;
+    font-family: var(--lain-mono);
+    font-size: 0.82em;
+}
+
+#trilium-app .cm-editor .cm-lineNumbers .cm-gutterElement {
+    padding-inline: 10px 8px;
+    min-width: 32px;
+}
+
+#trilium-app .cm-editor .cm-activeLineGutter {
+    background: var(--lain-bg-active) !important;
+    color: var(--lain-red) !important;
+}
+
+#trilium-app .cm-editor .cm-activeLine {
+    background: color-mix(in srgb, var(--lain-bg-hover) 75%, transparent) !important;
+}
+
+#trilium-app .cm-editor .cm-selectionBackground,
+#trilium-app .cm-editor.cm-focused .cm-selectionBackground,
+#trilium-app .cm-editor .cm-content ::selection {
+    background: var(--lain-selection-bg) !important;
+    color: var(--lain-selection-fg) !important;
+}
+
+#trilium-app .cm-editor .cm-cursor,
+#trilium-app .cm-editor .cm-dropCursor {
+    border-left: 2px solid var(--lain-red) !important;
+}
+
+#trilium-app .cm-editor .cm-matchingBracket,
+#trilium-app .cm-editor .cm-nonmatchingBracket {
+    background: var(--lain-teal-soft) !important;
+    outline: 1px solid var(--lain-teal);
+    color: var(--lain-fg-strong) !important;
+}
+
+#trilium-app .cm-editor .cm-search,
+#trilium-app .cm-editor .cm-panel.cm-search {
+    border-top: 1px solid var(--lain-border) !important;
+    background: var(--lain-bg-elevated) !important;
+    color: var(--lain-fg) !important;
+    font-family: var(--main-font-family);
+}
+
+#trilium-app .cm-editor .cm-search input,
+#trilium-app .cm-editor .cm-search button,
+#trilium-app .cm-editor .cm-search label {
+    font-family: var(--main-font-family);
+    color: var(--lain-fg);
+}
+
+#trilium-app .cm-editor .cm-searchMatch {
+    background: var(--lain-find-bg) !important;
+    color: var(--lain-find-fg) !important;
+    outline: 1px solid var(--lain-amber);
+}
+
+#trilium-app .cm-editor .cm-searchMatch.cm-searchMatch-selected {
+    background: var(--lain-find-current-bg) !important;
+    color: var(--lain-find-current-fg) !important;
+}
+
+#trilium-app .cm-editor .cm-tooltip,
+#trilium-app .cm-editor .cm-tooltip-autocomplete {
+    border: 1px solid var(--lain-border-strong) !important;
+    border-radius: 2px;
+    background: var(--lain-bg-elevated) !important;
+    color: var(--lain-fg) !important;
+    box-shadow: 4px 4px 0 var(--lain-shadow);
+}
+
+#trilium-app .cm-tooltip-autocomplete ul li[aria-selected] {
+    background: var(--lain-bg-hover) !important;
+    color: var(--lain-fg-strong) !important;
+}
+
+#trilium-app .cm-editor .cm-foldGutter span {
+    color: var(--lain-fg-faint);
+}
+
+#trilium-app .cm-editor .cm-foldGutter span:hover {
+    color: var(--lain-red);
+}
+
+#trilium-app .cm-editor .cm-panels {
+    background: var(--lain-bg-muted) !important;
+    color: var(--lain-fg) !important;
+}
+
+#trilium-app .cm-editor .cm-panels.cm-panels-bottom {
+    border-top: 1px solid var(--lain-border) !important;
+}
+
+/* Embedded code blocks that still use legacy CodeMirror classes. */
+#trilium-app .CodeMirror {
+    background: var(--lain-bg-code);
+    color: var(--lain-fg);
+    font-family: var(--monospace-font-family);
+}
+
+#trilium-app .CodeMirror-gutters {
+    border-right: 1px solid var(--lain-border);
+    background: var(--lain-bg-pane);
+    color: var(--lain-fg-faint);
+}
+
+#trilium-app .CodeMirror-linenumber {
+    color: var(--lain-fg-faint);
+}
+
+#trilium-app .CodeMirror-cursor {
+    border-left-color: var(--lain-red) !important;
+}
+
+#trilium-app .CodeMirror-selected,
+#trilium-app .note-detail-code-editor div.CodeMirror-selected {
+    background: color-mix(in srgb, var(--lain-selection-bg) 70%, transparent) !important;
+}
+
+#trilium-app .CodeMirror-matchingbracket {
+    border: 1px solid var(--lain-teal);
+    color: var(--lain-fg-strong) !important;
+    text-decoration: none;
+}
+
+#trilium-app .CodeMirror-activeline-background {
+    background: var(--lain-bg-hover) !important;
+}
+
+#trilium-app .cm-s-default .cm-comment,
+#trilium-app div.CodeMirror span.cm-comment { color: var(--lain-syn-comment); font-style: italic; }
+#trilium-app .cm-s-default .cm-keyword,
+#trilium-app div.CodeMirror span.cm-keyword { color: var(--lain-syn-keyword); }
+#trilium-app .cm-s-default .cm-string,
+#trilium-app div.CodeMirror span.cm-string { color: var(--lain-syn-string); }
+#trilium-app .cm-s-default .cm-string-2,
+#trilium-app div.CodeMirror span.cm-string-2 { color: var(--lain-syn-attribute); }
+#trilium-app .cm-s-default .cm-number,
+#trilium-app div.CodeMirror span.cm-number { color: var(--lain-syn-number); }
+#trilium-app .cm-s-default .cm-atom,
+#trilium-app div.CodeMirror span.cm-atom { color: var(--lain-syn-number); }
+#trilium-app .cm-s-default .cm-variable,
+#trilium-app div.CodeMirror span.cm-variable { color: var(--lain-syn-variable); }
+#trilium-app .cm-s-default .cm-variable-2,
+#trilium-app div.CodeMirror span.cm-variable-2 { color: var(--lain-syn-property); }
+#trilium-app .cm-s-default .cm-def,
+#trilium-app div.CodeMirror span.cm-def { color: var(--lain-syn-function); }
+#trilium-app .cm-s-default .cm-property,
+#trilium-app div.CodeMirror span.cm-property { color: var(--lain-syn-property); }
+#trilium-app .cm-s-default .cm-builtin,
+#trilium-app div.CodeMirror span.cm-builtin { color: var(--lain-syn-builtin); }
+#trilium-app .cm-s-default .cm-operator,
+#trilium-app div.CodeMirror span.cm-operator { color: var(--lain-syn-operator); }
+#trilium-app .cm-s-default .cm-tag,
+#trilium-app div.CodeMirror span.cm-tag { color: var(--lain-syn-tag); }
+#trilium-app .cm-s-default .cm-attribute,
+#trilium-app div.CodeMirror span.cm-attribute { color: var(--lain-syn-attribute); }
+#trilium-app .cm-s-default .cm-meta,
+#trilium-app div.CodeMirror span.cm-meta { color: var(--lain-syn-meta); }
+#trilium-app .cm-s-default .cm-qualifier,
+#trilium-app div.CodeMirror span.cm-qualifier { color: var(--lain-syn-attribute); }
+#trilium-app .cm-s-default .cm-error,
+#trilium-app div.CodeMirror span.cm-error { color: var(--lain-syn-error); }
+
+/* Read-only embedded code notes / extended code blocks */
+#trilium-app :is(.type-extendedCodeBlock, .code-block-sample) {
+    border: 1px solid var(--lain-border);
+    border-radius: 2px;
+    background: var(--lain-bg-code);
+}
+
+#trilium-app :is(.type-extendedCodeBlock, .code-block-sample) .cm-editor {
+    background: var(--lain-bg-code);
+}
+
+/* Code note scrollbars */
+#trilium-app .cm-scroller::-webkit-scrollbar-thumb {
+    background: var(--lain-border-strong);
+    background-clip: padding-box;
+}
+
+/* --------------------------------------------------------------------------
+ * CodeMirror 6 syntax palette (compat for Trilium 0.109.x)
+ * CodeMirror injects its token colours as generated classes (U+037C + id)
+ * from the active code-note theme (default: VS Code Light/Dark). Those
+ * classes are stable for the pinned CodeMirror build used by Trilium 0.109;
+ * these overrides map them onto the LAIN syntax tokens and follow the Auto
+ * theme because the tokens switch under prefers-color-scheme.
+ * ------------------------------------------------------------------------ */
+#trilium-app .cm-editor .cm-content .ͼa,
+#trilium-app .cm-editor .cm-content .ͼr,
+#trilium-app .cm-editor .cm-content .ͼs,
+#trilium-app .cm-editor .cm-content .ͼt,
+#trilium-app .cm-editor .cm-content .ͼu,
+#trilium-app .cm-editor .cm-content .ͼw,
+#trilium-app .cm-editor .cm-content .ͼ1n,
+#trilium-app .cm-editor .cm-content .ͼ1y,
+#trilium-app .cm-editor .cm-content .ͼ1z,
+#trilium-app .cm-editor .cm-content .ͼ2a,
+#trilium-app .cm-editor .cm-content .ͼ2b,
+#trilium-app .cm-editor .cm-content .ͼ2g,
+#trilium-app .cm-editor .cm-content .ͼ2o,
+#trilium-app .cm-editor .cm-content .ͼ2p,
+#trilium-app .cm-editor .cm-content .ͼ2q,
+#trilium-app .cm-editor .cm-content .ͼ2r,
+#trilium-app .cm-editor .cm-content .ͼ2s,
+#trilium-app .cm-editor .cm-content .ͼ2t,
+#trilium-app .cm-editor .cm-content .ͼ2u,
+#trilium-app .cm-editor .cm-content .ͼ2v,
+#trilium-app .cm-editor .cm-content .ͼ32 {
+    color: var(--lain-syn-keyword) !important;
+}
+
+#trilium-app .cm-editor .cm-content .ͼc,
+#trilium-app .cm-editor .cm-content .ͼd,
+#trilium-app .cm-editor .cm-content .ͼ21,
+#trilium-app .cm-editor .cm-content .ͼ22,
+#trilium-app .cm-editor .cm-content .ͼ23,
+#trilium-app .cm-editor .cm-content .ͼ24,
+#trilium-app .cm-editor .cm-content .ͼ25,
+#trilium-app .cm-editor .cm-content .ͼ26,
+#trilium-app .cm-editor .cm-content .ͼ27,
+#trilium-app .cm-editor .cm-content .ͼ2l,
+#trilium-app .cm-editor .cm-content .ͼ2w {
+    color: var(--lain-syn-string) !important;
+}
+
+#trilium-app .cm-editor .cm-content .ͼb,
+#trilium-app .cm-editor .cm-content .ͼe,
+#trilium-app .cm-editor .cm-content .ͼ28,
+#trilium-app .cm-editor .cm-content .ͼ29,
+#trilium-app .cm-editor .cm-content .ͼ2c {
+    color: var(--lain-syn-number) !important;
+}
+
+#trilium-app .cm-editor .cm-content .ͼ1l,
+#trilium-app .cm-editor .cm-content .ͼ1m,
+#trilium-app .cm-editor .cm-content .ͼ1o,
+#trilium-app .cm-editor .cm-content .ͼ2m,
+#trilium-app .cm-editor .cm-content .ͼ2z,
+#trilium-app .cm-editor .cm-content .ͼ37 {
+    color: var(--lain-syn-function) !important;
+}
+
+#trilium-app .cm-editor .cm-content .ͼ1h,
+#trilium-app .cm-editor .cm-content .ͼ1i,
+#trilium-app .cm-editor .cm-content .ͼ1j,
+#trilium-app .cm-editor .cm-content .ͼ1p,
+#trilium-app .cm-editor .cm-content .ͼ1q,
+#trilium-app .cm-editor .cm-content .ͼ1r,
+#trilium-app .cm-editor .cm-content .ͼ1s,
+#trilium-app .cm-editor .cm-content .ͼ1t,
+#trilium-app .cm-editor .cm-content .ͼ20,
+#trilium-app .cm-editor .cm-content .ͼ2d,
+#trilium-app .cm-editor .cm-content .ͼ2e,
+#trilium-app .cm-editor .cm-content .ͼ2f,
+#trilium-app .cm-editor .cm-content .ͼ30,
+#trilium-app .cm-editor .cm-content .ͼi {
+    color: var(--lain-syn-property) !important;
+}
+
+#trilium-app .cm-editor .cm-content .ͼf,
+#trilium-app .cm-editor .cm-content .ͼg,
+#trilium-app .cm-editor .cm-content .ͼh,
+#trilium-app .cm-editor .cm-content .ͼ1u,
+#trilium-app .cm-editor .cm-content .ͼ1v,
+#trilium-app .cm-editor .cm-content .ͼ1w,
+#trilium-app .cm-editor .cm-content .ͼ31 {
+    color: var(--lain-syn-builtin) !important;
+}
+
+#trilium-app .cm-editor .cm-content .ͼk,
+#trilium-app .cm-editor .cm-content .ͼl {
+    color: var(--lain-syn-meta) !important;
+}
+
+#trilium-app .cm-editor .cm-content .ͼ2h,
+#trilium-app .cm-editor .cm-content .ͼ2i {
+    color: var(--lain-syn-comment) !important;
+}
+
+#trilium-app .cm-editor .cm-content .ͼv,
+#trilium-app .cm-editor .cm-content .ͼx,
+#trilium-app .cm-editor .cm-content .ͼy,
+#trilium-app .cm-editor .cm-content .ͼz,
+#trilium-app .cm-editor .cm-content .ͼ10,
+#trilium-app .cm-editor .cm-content .ͼ11,
+#trilium-app .cm-editor .cm-content .ͼ12,
+#trilium-app .cm-editor .cm-content .ͼ13,
+#trilium-app .cm-editor .cm-content .ͼ14,
+#trilium-app .cm-editor .cm-content .ͼ15,
+#trilium-app .cm-editor .cm-content .ͼ16,
+#trilium-app .cm-editor .cm-content .ͼ17,
+#trilium-app .cm-editor .cm-content .ͼ18,
+#trilium-app .cm-editor .cm-content .ͼ19,
+#trilium-app .cm-editor .cm-content .ͼ1a,
+#trilium-app .cm-editor .cm-content .ͼ1b,
+#trilium-app .cm-editor .cm-content .ͼ1c,
+#trilium-app .cm-editor .cm-content .ͼ1d,
+#trilium-app .cm-editor .cm-content .ͼ1e,
+#trilium-app .cm-editor .cm-content .ͼ1f,
+#trilium-app .cm-editor .cm-content .ͼ1g,
+#trilium-app .cm-editor .cm-content .ͼ1k,
+#trilium-app .cm-editor .cm-content .ͼ1x,
+#trilium-app .cm-editor .cm-content .ͼ2n,
+#trilium-app .cm-editor .cm-content .ͼ2x,
+#trilium-app .cm-editor .cm-content .ͼ2y,
+#trilium-app .cm-editor .cm-content .ͼ4,
+#trilium-app .cm-editor .cm-content .ͼj,
+#trilium-app .cm-editor .cm-content .ͼ2j,
+#trilium-app .cm-editor .cm-content .ͼ2k {
+    color: var(--lain-syn-operator) !important;
+}
+
+#trilium-app .cm-editor .cm-content .ͼ2h,
+#trilium-app .cm-editor .cm-content .ͼ2i,
+#trilium-app .cm-editor .cm-content .ͼ31 {
+    font-style: italic !important;
+}
+
+#trilium-app .cm-editor .cm-content .ͼm,
+#trilium-app .cm-editor .cm-content .ͼ33,
+#trilium-app .cm-editor .cm-content .ͼ34,
+#trilium-app .cm-editor .cm-content .ͼ35,
+#trilium-app .cm-editor .cm-content .ͼ36 {
+    color: var(--lain-syn-error) !important;
+}
+
+#trilium-app .cm-editor .cm-content [class*="ͼ"] {
+    /* keyword/operator punctuation inherits the operator ink unless a class above wins */
+    text-shadow: none;
+}

@@ -1,0 +1,70 @@
+{
+  "version": "1.0.0",
+  "target": "Trilium 0.109.x",
+  "font": {
+    "file": "lain-mono.woff2",
+    "route": "/custom/fonts/lain-mono.woff2"
+  },
+  "themes": [
+    {
+      "id": "lain-real-balanced",
+      "title": "LAIN // Real World — Balanced",
+      "mode": "real",
+      "intensity": "balanced",
+      "base": "next-light",
+      "fixed": true,
+      "file": "themes/lain-real-balanced.css",
+      "bytes": 98678
+    },
+    {
+      "id": "lain-wired-balanced",
+      "title": "LAIN // Wired — Balanced",
+      "mode": "wired",
+      "intensity": "balanced",
+      "base": "next-dark",
+      "fixed": true,
+      "file": "themes/lain-wired-balanced.css",
+      "bytes": 98653
+    },
+    {
+      "id": "lain-real-crt",
+      "title": "LAIN // Real World — CRT",
+      "mode": "real",
+      "intensity": "crt",
+      "base": "next-light",
+      "fixed": true,
+      "file": "themes/lain-real-crt.css",
+      "bytes": 110882
+    },
+    {
+      "id": "lain-wired-crt",
+      "title": "LAIN // Wired — CRT",
+      "mode": "wired",
+      "intensity": "crt",
+      "base": "next-dark",
+      "fixed": true,
+      "file": "themes/lain-wired-crt.css",
+      "bytes": 110857
+    },
+    {
+      "id": "lain-auto-balanced",
+      "title": "LAIN // Auto — Balanced",
+      "mode": "auto",
+      "intensity": "balanced",
+      "base": "next",
+      "fixed": false,
+      "file": "themes/lain-auto-balanced.css",
+      "bytes": 101964
+    },
+    {
+      "id": "lain-auto-crt",
+      "title": "LAIN // Auto — CRT",
+      "mode": "auto",
+      "intensity": "crt",
+      "base": "next",
+      "fixed": false,
+      "file": "themes/lain-auto-crt.css",
+      "bytes": 114168
+    }
+  ]
+}

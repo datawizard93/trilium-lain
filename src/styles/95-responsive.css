@@ -1,0 +1,63 @@
+/* ==========================================================================
+ * 10 · RESPONSIVE — mobile and tablet refinements
+ * ======================================================================== */
+
+@media (max-width: 991px) {
+    body#trilium-app.mobile #launcher-pane {
+        border-top: 1px solid var(--lain-border);
+    }
+
+    body#trilium-app.mobile #mobile-bottom-bar::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        inset-inline: 16px;
+        height: 2px;
+        background: var(--lain-red);
+        pointer-events: none;
+    }
+
+    #trilium-app .note-title-widget input {
+        font-size: 1.25rem;
+        padding-inline-start: 6px;
+    }
+
+    #trilium-app #center-pane .note-split,
+    #trilium-app .note-split {
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    #trilium-app .modal .modal-content {
+        box-shadow: 4px 4px 0 var(--lain-shadow);
+    }
+
+    #trilium-app .dropdown-menu:not(.static) {
+        box-shadow: 3px 3px 0 var(--lain-shadow);
+    }
+
+    #trilium-app .ck-content blockquote {
+        margin-inline: 0;
+    }
+
+    #trilium-app .note-split.empty-note div.note-detail::after {
+        font-size: 16px;
+        bottom: 12px;
+        inset-inline-end: 14px;
+    }
+}
+
+@media (max-width: 640px) {
+    #trilium-app .tab-row-widget .note-tab .note-tab-wrapper {
+        padding-inline-start: 8px;
+    }
+
+    #trilium-app #status-bar,
+    #trilium-app .status-bar {
+        font-size: 10px;
+    }
+
+    #trilium-app .ck-content pre {
+        border-radius: 2px;
+    }
+}

@@ -1,0 +1,135 @@
+/* ==========================================================================
+ * 11 · PRINT / PDF — always a clean Real World sheet, even from Wired.
+ * ======================================================================== */
+
+@media print {
+    #trilium-app {
+        --lain-bg: #FFFFFF;
+        --lain-bg-deep: #FFFFFF;
+        --lain-bg-pane: #FFFFFF;
+        --lain-bg-elevated: #FFFFFF;
+        --lain-bg-menu: #FFFFFF;
+        --lain-bg-input: #FFFFFF;
+        --lain-bg-inset: #F2F2F2;
+        --lain-bg-code: #F5F5F2;
+        --lain-bg-hover: transparent;
+        --lain-bg-active: transparent;
+        --lain-bg-selected: transparent;
+        --lain-bg-muted: #F4F4F1;
+        --lain-fg: #151718;
+        --lain-fg-strong: #000000;
+        --lain-fg-muted: #4F585A;
+        --lain-fg-faint: #5F6869;
+        --lain-border: #C9C9C9;
+        --lain-border-subtle: #DDDDDD;
+        --lain-border-strong: #777777;
+        --lain-red: #B3261E;
+        --lain-teal: #0D6A6E;
+        --lain-teal-hover: #095357;
+        --lain-teal-soft: transparent;
+        --lain-amber: #8A5A00;
+        --lain-blue: #34558B;
+        --lain-violet: #5C4185;
+        --lain-green: #2E6B3F;
+        --lain-find-bg: transparent;
+        --lain-find-current-bg: transparent;
+        --lain-scanline: transparent;
+        --lain-scanline-gap: transparent;
+        --lain-glow: transparent;
+        --lain-glow-strong: transparent;
+        --lain-shadow: transparent;
+        --lain-shadow-soft: transparent;
+        --lain-color-scheme: light;
+        --theme-style: light;
+    }
+
+    #trilium-app,
+    #trilium-app #root-widget,
+    #trilium-app #center-pane,
+    #trilium-app #center-pane .note-split,
+    #trilium-app .note-split > .scrolling-container {
+        background: #FFFFFF !important;
+        color: #151718 !important;
+        box-shadow: none !important;
+        background-image: none !important;
+    }
+
+    #trilium-app #center-pane .note-split::after,
+    #trilium-app #center-pane .note-split::before,
+    body#trilium-app #detail-container .note-split::before,
+    #trilium-app .note-split.empty-note div.note-detail::before,
+    #trilium-app .note-split.empty-note div.note-detail::after,
+    #trilium-app .note-split.empty-note .scrolling-container::after {
+        display: none !important;
+    }
+
+    #trilium-app .ck-content,
+    #trilium-app .ck-content h1,
+    #trilium-app .ck-content h2,
+    #trilium-app .ck-content h3,
+    #trilium-app .ck-content h4,
+    #trilium-app .ck-content h5,
+    #trilium-app .ck-content h6 {
+        color: #151718 !important;
+        text-shadow: none !important;
+    }
+
+    #trilium-app .ck-content pre,
+    #trilium-app .ck-content .code-embed-content,
+    #trilium-app .attachment-content-wrapper pre,
+    #trilium-app .include-note.extended-code-block {
+        border: 1px solid #999999 !important;
+        border-inline-start: 3px solid #0D6A6E !important;
+        background: #F5F5F2 !important;
+        box-shadow: none !important;
+    }
+
+    #trilium-app .ck-content pre code,
+    #trilium-app .attachment-content-wrapper pre code {
+        color: #151718 !important;
+    }
+
+    #trilium-app .ck-content blockquote,
+    #trilium-app .admonition {
+        background: #F4F4F1 !important;
+        color: #151718 !important;
+        box-shadow: none !important;
+        border-color: #999999 !important;
+        border-inline-start-color: #0D6A6E !important;
+    }
+
+    #trilium-app .admonition {
+        border-inline-start-color: var(--accent-color) !important;
+    }
+
+    #trilium-app .ck-content a:not(.reference-link) {
+        color: #0D6A6E !important;
+        text-decoration: underline !important;
+    }
+
+    #trilium-app .ck-content table,
+    #trilium-app .ck-content table th,
+    #trilium-app .ck-content table td {
+        border-color: #999999 !important;
+        background: transparent !important;
+        color: #151718 !important;
+    }
+
+    #trilium-app .ck-content table th {
+        background: #F4F4F1 !important;
+    }
+
+    #trilium-app .ck-content hr {
+        background: #999999 !important;
+        height: 1px !important;
+    }
+
+    /* User-picked text colours should print literally rather than through dark-theme adaptation. */
+    #trilium-app .ck-content [style*="--tn-color"] {
+        color: var(--tn-color) !important;
+    }
+    #trilium-app .ck-content [style*="--tn-background"] {
+        background-color: var(--tn-background) !important;
+        color: #151718 !important;
+    }
+}

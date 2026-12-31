@@ -1,0 +1,363 @@
+/* ==========================================================================
+ * 04 · NOTE CONTENT — CKEditor, reading text, quotes, code, tables
+ * Motifs stay out of the reading column. This file is for clarity first.
+ * ======================================================================== */
+
+#trilium-app .ck-content {
+    color: var(--lain-fg);
+    line-height: 1.68;
+    letter-spacing: 0.002em;
+    accent-color: var(--lain-teal);
+}
+
+#trilium-app .note-detail-editable-text,
+#trilium-app .note-detail-readonly-text {
+    color: var(--lain-fg);
+}
+
+/* Headings: strong but not shouty; the user's heading style still decides rules. */
+#trilium-app .ck-content h1,
+#trilium-app .note-detail-readonly-text h1 {
+    font-weight: 650;
+    letter-spacing: -0.018em;
+    color: var(--lain-fg-strong);
+}
+
+#trilium-app .ck-content h2,
+#trilium-app .note-detail-readonly-text h2 {
+    font-weight: 620;
+    letter-spacing: -0.012em;
+    color: var(--lain-fg-strong);
+}
+
+#trilium-app .ck-content h3,
+#trilium-app .ck-content h4,
+#trilium-app .ck-content h5,
+#trilium-app .ck-content h6,
+#trilium-app .note-detail-readonly-text h3,
+#trilium-app .note-detail-readonly-text h4 {
+    font-weight: 600;
+    color: var(--lain-fg-strong);
+}
+
+#trilium-app .ck-content strong,
+#trilium-app .note-detail-readonly-text strong {
+    font-weight: 650;
+    color: var(--lain-fg-strong);
+}
+
+/* Links: wired teal with a precise underline, never a pill. */
+#trilium-app .ck-content a:not(.reference-link),
+#trilium-app .note-detail-readonly-text a:not(.reference-link) {
+    color: var(--lain-teal);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    transition: color 80ms linear, background-color 80ms linear;
+}
+
+#trilium-app .ck-content a:not(.reference-link):hover,
+#trilium-app .note-detail-readonly-text a:not(.reference-link):hover {
+    color: var(--lain-teal-hover);
+    background: var(--lain-teal-soft);
+}
+
+#trilium-app .ck-content a.reference-link {
+    color: var(--lain-teal);
+    text-decoration: none;
+}
+
+#trilium-app .ck-content a.reference-link:hover > span {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    background: var(--lain-teal-soft);
+}
+
+#trilium-app .ck-content a.ck-widget.ck-widget_selected,
+#trilium-app .ck-content a.ck-link_selected {
+    outline: 2px solid var(--lain-red);
+    outline-offset: 2px;
+    background: var(--lain-teal-soft);
+    box-shadow: none;
+}
+
+/* Block quotations: printed slip with a teal margin, no decorative quote marks. */
+#trilium-app .ck-content blockquote,
+#trilium-app .note-detail-readonly-text blockquote {
+    position: relative;
+    margin: 1.25em 0;
+    padding: 0.95em 1.2em 0.95em 1.15em;
+    border: 1px solid var(--lain-border) !important;
+    border-inline-start: 3px solid var(--lain-teal) !important;
+    border-radius: 2px;
+    background: var(--lain-bg-muted);
+    color: var(--lain-fg);
+    box-shadow: none;
+    font-style: normal;
+}
+
+#trilium-app .ck-content blockquote::before,
+#trilium-app .ck-content blockquote::after,
+#trilium-app .note-detail-readonly-text blockquote::before,
+#trilium-app .note-detail-readonly-text blockquote::after {
+    content: none;
+    display: none;
+}
+
+/* Admonitions: flat annotations with a mono signal stripe. */
+#trilium-app .admonition {
+    --accent-color: var(--lain-blue);
+    margin: 1.15em 0;
+    padding: 0.9em 1em 0.9em 2.5em;
+    border: 1px solid color-mix(in srgb, var(--accent-color) 55%, var(--lain-border));
+    border-inline-start: 3px solid var(--accent-color);
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--accent-color) 9%, var(--lain-bg));
+    color: var(--lain-fg);
+    box-shadow: none;
+}
+
+#trilium-app .admonition::before {
+    color: var(--accent-color);
+}
+
+#trilium-app .admonition.note { --accent-color: var(--lain-blue); }
+#trilium-app .admonition.tip { --accent-color: var(--lain-teal); }
+#trilium-app .admonition.important { --accent-color: var(--lain-violet); }
+#trilium-app .admonition.caution { --accent-color: var(--lain-red); }
+#trilium-app .admonition.warning { --accent-color: var(--lain-amber); }
+
+/* Code blocks: terminal cards with a teal spine and a paper label. */
+#trilium-app .ck-content pre,
+#trilium-app .ck-content .code-embed-content,
+#trilium-app .attachment-content-wrapper pre,
+#trilium-app .include-note.extended-code-block {
+    position: relative;
+    border: 1px solid var(--lain-border);
+    border-inline-start: 3px solid var(--lain-teal);
+    border-radius: 2px;
+    background: var(--lain-bg-code);
+    color: var(--lain-fg);
+    box-shadow: none;
+}
+
+#trilium-app .ck-content pre code,
+#trilium-app .attachment-content-wrapper pre code,
+#trilium-app .ck-content .code-embed-content {
+    color: var(--lain-fg);
+    font-family: var(--monospace-font-family);
+    font-size: 0.9rem;
+    line-height: 1.55;
+}
+
+#trilium-app .ck-content pre::before,
+#trilium-app .ck-editor__editable pre[data-language]::after,
+#trilium-app .ck-content pre:has(> code)::after {
+    font-family: var(--lain-mono);
+    letter-spacing: 0.06em;
+}
+
+#trilium-app .ck-content pre:has(> code[class*="language"]) > code::before,
+#trilium-app .ck-content pre[data-language]::after {
+    color: var(--lain-fg-muted);
+}
+
+/* Language badge on embedded code blocks: a small terminal tag. */
+#trilium-app .ck-content .code-language-badge,
+#trilium-app .ck-editor__editable pre[data-language]::after {
+    border: 1px solid var(--lain-border);
+    border-radius: 2px;
+    padding: 2px 6px;
+    background: var(--lain-bg-elevated);
+    color: var(--lain-fg-muted);
+    font-family: var(--lain-mono);
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    box-shadow: none;
+}
+
+#trilium-app .ck-content .code-language-badge:hover {
+    border-color: var(--lain-teal);
+    color: var(--lain-teal);
+    background: var(--lain-bg-elevated);
+}
+
+/* Inline code */
+#trilium-app .ck-content code:not(pre code),
+#trilium-app .note-detail-readonly-text code:not(pre code) {
+    border: 1px solid var(--lain-border);
+    border-radius: 2px;
+    padding: 1px 4px;
+    background: var(--lain-bg-inset);
+    color: var(--lain-teal);
+    font-family: var(--monospace-font-family);
+    font-size: 0.88em;
+}
+
+#trilium-app .ck-content kbd,
+#trilium-app .note-detail-readonly-text kbd,
+#trilium-app .help-dialog .help-cards kbd {
+    border: 1px solid var(--lain-border-strong);
+    border-bottom-width: 2px;
+    border-radius: 2px;
+    padding: 1px 5px;
+    background: var(--lain-bg-inset);
+    color: var(--lain-fg-strong);
+    font-family: var(--lain-mono);
+    font-size: 0.8em;
+}
+
+/* Tables: ruled paper, not floating cards. */
+#trilium-app .ck-content table,
+#trilium-app .ck-content .table,
+#trilium-app .note-detail-readonly-text table {
+    border: 1px solid var(--lain-border-strong);
+    border-radius: 2px;
+    background: var(--lain-bg);
+    box-shadow: none;
+}
+
+#trilium-app .ck-content table :is(td, th),
+#trilium-app .note-detail-readonly-text table :is(td, th) {
+    border-color: var(--lain-border);
+}
+
+#trilium-app .ck-content table th,
+#trilium-app .note-detail-readonly-text table th {
+    background: var(--lain-bg-muted);
+    color: var(--lain-fg-strong);
+    font-weight: 600;
+}
+
+#trilium-app .ck-content table tr:nth-child(even) td {
+    background: color-mix(in srgb, var(--lain-bg-muted) 45%, transparent);
+}
+
+#trilium-app .ck-content .table > figcaption,
+#trilium-app .ck-content :is(.image, .include-note) > figcaption {
+    background: var(--lain-bg-muted);
+    color: var(--lain-fg-muted);
+    font-family: var(--lain-mono);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    border-color: var(--lain-border) !important;
+}
+
+/* Horizontal rule: a thin line with a short red register mark. */
+#trilium-app .ck-content hr,
+#trilium-app .note-detail-readonly-text hr {
+    height: 1px;
+    margin-block: 1.7em;
+    border: 0;
+    background: linear-gradient(90deg, var(--lain-red) 0 32px, var(--lain-border) 32px 100%);
+    opacity: 1;
+}
+
+/* Highlights and inline marks */
+#trilium-app .ck-content mark {
+    border-radius: 1px;
+    padding: 0 2px;
+}
+
+/* Task lists */
+#trilium-app .ck-content .todo-list__label > input {
+    accent-color: var(--lain-teal);
+}
+
+#trilium-app .ck-content .todo-list li[data-trilium-task-state="done"] {
+    color: var(--lain-fg-muted);
+}
+
+/* Content tabs */
+#trilium-app .ck-content .trilium-tabs {
+    --_tabs-border-radius: 2px;
+    --_tabs-background: var(--lain-bg-muted);
+    --_tabs-inactive-background: transparent;
+    --_tabs-delimiter-width: 1px;
+    --_tabs-active-title-color: var(--lain-fg-strong);
+    --_tabs-title-color: var(--lain-fg-muted);
+}
+
+/* Captions and media */
+#trilium-app .ck-content .image img,
+#trilium-app .ck-content img {
+    border-radius: 2px;
+}
+
+#trilium-app .ck-content .image:not(.image_resized) img {
+    border: 1px solid var(--lain-border);
+}
+
+/* Footnotes, bookmarks, includes */
+#trilium-app .ck-content .footnote-section {
+    border-top: 1px solid var(--lain-border) !important;
+    color: var(--lain-fg-muted);
+}
+
+#trilium-app .ck-content .include-note {
+    border: 1px solid var(--lain-border);
+    border-radius: 2px;
+    background: var(--lain-bg-muted);
+    box-shadow: none;
+}
+
+#trilium-app .ck-content .include-note:not(.extended-code-block) {
+    border-inline-start: 3px solid var(--lain-amber);
+}
+
+/* Find highlights — explicitly selected text reads as a signal, not a warning. */
+#trilium-app .ck-find-result,
+#trilium-app .find-result {
+    background: var(--lain-find-bg) !important;
+    color: var(--lain-find-fg) !important;
+    box-shadow: 0 0 0 1px var(--lain-amber);
+    border-radius: 1px;
+}
+
+#trilium-app .ck-find-result_selected,
+#trilium-app .find-result-selected,
+#trilium-app .ck-content .ck-find-result_selected {
+    background: var(--lain-find-current-bg) !important;
+    color: var(--lain-find-current-fg) !important;
+    box-shadow: 0 0 0 1px var(--lain-find-current-bg);
+}
+
+/* In-note search bar / replace widget */
+#trilium-app .find-and-replace-bar,
+#trilium-app .find-in-text-widget {
+    border-radius: 2px;
+    background: var(--lain-bg-elevated);
+    border-color: var(--lain-border-strong);
+    box-shadow: 3px 3px 0 var(--lain-shadow);
+}
+
+/* Empty note / no-note state: a small mode label in the margin instead of a splash. */
+#trilium-app .note-split.empty-note div.note-detail::before {
+    content: var(--lain-mode-label);
+    display: block;
+    margin: 22px 24px 0;
+    color: var(--lain-fg-muted);
+    font-family: var(--lain-mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    opacity: 0.85;
+    pointer-events: none;
+}
+
+#trilium-app .note-split.empty-note div.note-detail::after {
+    content: var(--lain-mode-jp);
+    position: absolute;
+    inset-inline-end: 26px;
+    bottom: 18px;
+    color: var(--lain-red);
+    font-family: var(--lain-mono);
+    font-size: 22px;
+    letter-spacing: 0.2em;
+    opacity: 0.42;
+    pointer-events: none;
+}

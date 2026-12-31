@@ -1,0 +1,102 @@
+/* ==========================================================================
+ * 01b · CKEDITOR + ADAPTIVE COLOUR BRIDGE
+ * ckeditor-theme.css and adaptive-colors.css compose their values at :root,
+ * before this theme's body-scoped palette exists. Re-state the editable
+ * tokens on #trilium-app so the editor UI follows Real World / Wired too.
+ * ======================================================================== */
+
+#trilium-app {
+    --ck-color-base-text: var(--lain-fg);
+    --ck-color-base-foreground: var(--lain-bg-muted);
+    --ck-color-base-background: var(--lain-bg);
+    --ck-color-dialog-background: var(--lain-bg-elevated);
+    --ck-color-focus-border: var(--lain-red);
+    --ck-color-text: var(--lain-fg);
+    --ck-color-shadow-drop: transparent;
+    --ck-color-shadow-inner: transparent;
+    --ck-color-base-border: var(--lain-border);
+    --ck-border-radius: 2px;
+    --ck-focus-ring: 2px solid var(--lain-red);
+    --ck-focus-outer-shadow: none;
+    --ck-focus-disabled-outer-shadow: none;
+    --ck-color-button-default-background: transparent;
+    --ck-color-button-default-hover-background: var(--lain-bg-hover);
+    --ck-color-button-default-active-background: var(--lain-bg-active);
+    --ck-color-button-default-active-shadow: transparent;
+    --ck-color-button-default-disabled-background: transparent;
+    --ck-color-button-on-background: var(--lain-bg-active);
+    --ck-color-button-on-hover-background: var(--lain-bg-active);
+    --ck-color-button-on-active-background: var(--lain-bg-active);
+    --ck-color-button-on-active-shadow: transparent;
+    --ck-color-button-on-disabled-background: transparent;
+    --ck-color-button-action-background: var(--lain-teal);
+    --ck-color-button-action-hover-background: var(--lain-teal-hover);
+    --ck-color-button-action-active-background: var(--lain-teal-hover);
+    --ck-color-button-action-active-shadow: transparent;
+    --ck-color-button-action-disabled-background: var(--lain-bg-muted);
+    --ck-color-button-action-text: var(--lain-fg-on-teal);
+    --ck-color-button-save: var(--lain-teal);
+    --ck-color-button-cancel: var(--lain-red);
+    --ck-color-dropdown-panel-background: var(--lain-bg-elevated);
+    --ck-color-dropdown-panel-border: var(--lain-border-strong);
+    --ck-color-split-button-hover-background: var(--lain-bg-hover);
+    --ck-color-split-button-hover-border: var(--lain-border-strong);
+    --ck-color-input-background: var(--lain-bg-input);
+    --ck-color-input-border: var(--lain-border-strong);
+    --ck-color-input-text: var(--lain-fg);
+    --ck-color-input-disabled-background: var(--lain-bg-muted);
+    --ck-color-input-disabled-border: var(--lain-border);
+    --ck-color-input-disabled-text: var(--lain-fg-muted);
+    --ck-color-border-control: var(--lain-border-strong);
+    --ck-color-list-background: var(--lain-bg-elevated);
+    --ck-color-list-button-hover-background: var(--lain-bg-hover);
+    --ck-color-list-button-on-background: var(--lain-red-soft);
+    --ck-color-list-button-on-background-focus: var(--lain-red-soft);
+    --ck-color-list-button-on-text: var(--lain-red);
+    --ck-color-panel-background: var(--lain-bg-elevated);
+    --ck-color-panel-border: var(--lain-border-strong);
+    --ck-color-toolbar-background: var(--lain-bg-deep);
+    --ck-color-toolbar-border: var(--lain-border);
+    --ck-color-tooltip-background: var(--lain-bg-elevated);
+    --ck-color-tooltip-text: var(--lain-fg);
+    --ck-color-widget-blurred-border: var(--lain-border);
+    --ck-color-widget-hover-border: var(--lain-border-strong);
+    --ck-color-widget-editable-focus-background: var(--lain-bg-elevated);
+    --ck-color-link-default: var(--lain-teal);
+    --ck-color-table-focused-cell-background: transparent;
+    --ck-color-labeled-field-label-background: var(--lain-bg-elevated);
+    --ck-color-todo-list-checkmark-border: var(--lain-border-strong);
+    --ck-color-engine-placeholder-text: var(--lain-fg-muted);
+    --ck-color-widget-type-around-button: var(--lain-border-strong);
+    --ck-color-widget-type-around-button-hover: var(--lain-red);
+    --ck-color-widget-type-around-button-icon: var(--lain-fg);
+    --ck-color-widget-type-around-button-active: var(--lain-red);
+    --ck-content-table-caption-text-color: var(--lain-fg);
+    --ck-content-table-caption-background-color: var(--lain-bg-muted);
+    --ck-color-table-caption-highlighted-background: var(--lain-bg-muted);
+    --ck-code-block-label-text-color: var(--lain-fg-muted);
+    --ck-content-color-image-caption-background: var(--lain-bg-muted);
+    --ck-content-color-image-caption-text: var(--lain-fg-muted);
+
+    /* content colour adaptation (keep user-picked colours legible on paper / screen) */
+    --adaptive-text-light-max-lightness: 38;
+    --adaptive-text-light-max-chroma: 120;
+    --adaptive-text-dark-min-lightness: 80;
+    --adaptive-text-dark-max-chroma: 55;
+    --adaptive-background-light-min-lightness: 88;
+    --adaptive-background-light-max-chroma: 20;
+    --adaptive-background-dark-max-lightness: 26;
+    --adaptive-background-dark-max-chroma: 28;
+    --adaptive-table-border-light-max-lightness: 55;
+    --adaptive-table-border-light-max-chroma: 120;
+    --adaptive-table-border-dark-min-lightness: 50;
+    --adaptive-table-border-dark-max-chroma: 120;
+    --adaptive-table-background-light-min-lightness: 90;
+    --adaptive-table-background-light-max-chroma: 18;
+    --adaptive-table-background-dark-max-lightness: 24;
+    --adaptive-table-background-dark-max-chroma: 25;
+    --adaptive-aside-background-light-min-lightness: 92;
+    --adaptive-aside-background-light-max-chroma: 15;
+    --adaptive-aside-background-dark-max-lightness: 22;
+    --adaptive-aside-background-dark-max-chroma: 18;
+}

@@ -1,0 +1,332 @@
+/* ==========================================================================
+ * 09 · CRT / GLITCH INTENSITY
+ * Every scanline, glow, flicker and glitch lives in this file so Balanced
+ * stays clean by construction. Guardrails: effects touch chrome, framing
+ * and empty states only — never reading text, code, menus or inputs.
+ * ======================================================================== */
+
+/* --------------------------------------------------------------------------
+ * Scanlines — shell surfaces only.
+ * ------------------------------------------------------------------------ */
+
+#trilium-app #launcher-pane,
+#trilium-app #status-bar,
+#trilium-app .status-bar,
+#trilium-app #rest-pane > div.component:first-child,
+#trilium-app .tab-row-container,
+#trilium-app #left-pane .quick-search .input-group,
+#trilium-app .modal .modal-header,
+#trilium-app #toast-container .toast .toast-header,
+#trilium-app .classic-toolbar-widget,
+#trilium-app .find-and-replace-bar {
+    background-image: repeating-linear-gradient(
+        0deg,
+        var(--lain-scanline) 0,
+        var(--lain-scanline) 1px,
+        transparent 1px,
+        transparent 3px
+    ) !important;
+}
+
+#trilium-app .tab-row-container {
+    background-color: var(--lain-bg-deep) !important;
+}
+
+#trilium-app #launcher-pane.vertical {
+    box-shadow: inset -1px 0 0 var(--lain-border), inset 0 0 22px var(--lain-glow);
+}
+
+#trilium-app #launcher-pane.horizontal,
+body#trilium-app.layout-horizontal > .horizontal {
+    box-shadow: inset 0 -1px 0 var(--lain-border), inset 0 0 22px var(--lain-glow);
+}
+
+/* --------------------------------------------------------------------------
+ * Phosphor glow — indicators and focus states only.
+ * ------------------------------------------------------------------------ */
+
+#trilium-app #launcher-pane .global-menu-button {
+    color: var(--lain-red);
+    text-shadow: 0 0 8px var(--lain-glow-strong), 0 0 2px var(--lain-red);
+}
+
+#trilium-app #launcher-pane .launcher-button:hover,
+#trilium-app #launcher-pane .launcher-button.show,
+#trilium-app #launcher-pane .global-menu-button:hover {
+    text-shadow: 0 0 9px var(--lain-glow-strong);
+}
+
+#trilium-app #launcher-pane::before {
+    box-shadow: 0 0 8px var(--lain-red), 0 0 18px var(--lain-glow);
+}
+
+#trilium-app #left-pane .quick-search .input-group:focus-within {
+    box-shadow: 0 0 0 1px var(--lain-red), 0 0 12px var(--lain-glow);
+}
+
+#trilium-app .tab-row-widget .note-tab[active] .note-tab-wrapper,
+#trilium-app .tab-row-widget .note-tab[active]:hover .note-tab-wrapper {
+    box-shadow:
+        inset 0 2px 0 var(--lain-red),
+        0 0 12px var(--lain-glow) !important;
+}
+
+#trilium-app .tab-row-widget .note-tab[active] .note-tab-icon {
+    text-shadow: 0 0 7px var(--lain-glow-strong);
+    filter: drop-shadow(0 0 4px var(--lain-glow));
+}
+
+#trilium-app :is(#left-pane, .tree-popup-sidebar) span.fancytree-node.fancytree-active::before {
+    box-shadow: inset 3px 0 0 var(--lain-red), 0 0 10px var(--lain-glow);
+}
+
+#trilium-app :is(#left-pane, .tree-popup-sidebar) span.fancytree-active .fancytree-custom-icon {
+    text-shadow: 0 0 7px var(--lain-glow-strong);
+}
+
+#trilium-app #center-pane .note-split {
+    box-shadow:
+        0 0 0 1px var(--lain-border-strong),
+        0 0 22px -6px var(--lain-glow),
+        inset 0 0 38px var(--lain-shadow-soft);
+}
+
+#trilium-app #center-pane .note-split::after,
+body#trilium-app #detail-container .note-split::after {
+    border-color: color-mix(in srgb, var(--lain-red) 62%, transparent);
+}
+
+/* Four registration brackets on the note frame: red and teal photo-offset
+   corners. Purely decorative, below menus/dialogs and never hit-testable. */
+#trilium-app #center-pane .note-split::before,
+body#trilium-app #detail-container .note-split::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    pointer-events: none;
+    z-index: 600;
+    background:
+        linear-gradient(var(--lain-red), var(--lain-red)) left top / 14px 2px no-repeat,
+        linear-gradient(var(--lain-red), var(--lain-red)) left top / 2px 14px no-repeat,
+        linear-gradient(var(--lain-teal), var(--lain-teal)) right top / 14px 2px no-repeat,
+        linear-gradient(var(--lain-teal), var(--lain-teal)) right top / 2px 14px no-repeat,
+        linear-gradient(var(--lain-teal), var(--lain-teal)) left bottom / 14px 2px no-repeat,
+        linear-gradient(var(--lain-teal), var(--lain-teal)) left bottom / 2px 14px no-repeat,
+        linear-gradient(var(--lain-red), var(--lain-red)) right bottom / 14px 2px no-repeat,
+        linear-gradient(var(--lain-red), var(--lain-red)) right bottom / 2px 14px no-repeat;
+    opacity: 0.82;
+}
+
+#trilium-app #center-pane > .note-splits-host > .split-note-container-widget.multiple-splits > .note-split.active::after,
+body#trilium-app #detail-container > .split-note-container-widget.multiple-splits > .note-split.active::after {
+    border-color: var(--lain-red);
+    box-shadow: 0 0 10px var(--lain-glow);
+}
+
+#trilium-app #center-pane .note-split > div.alert {
+    text-shadow: 0 0 6px var(--lain-glow);
+}
+
+#trilium-app .note-title-widget input:focus {
+    box-shadow: 0 0 10px var(--lain-glow);
+    text-shadow: 0 0 10px color-mix(in srgb, var(--lain-fg) 25%, transparent);
+}
+
+#trilium-app #right-pane .card-header-title,
+#trilium-app #right-pane .right-pane-header {
+    color: var(--lain-teal);
+    text-shadow: 0 0 6px var(--lain-glow);
+}
+
+#trilium-app #status-bar,
+#trilium-app .status-bar {
+    text-shadow: 0 0 5px color-mix(in srgb, var(--lain-fg) 30%, transparent);
+}
+
+#trilium-app #status-bar .status-bar-item:hover,
+#trilium-app .status-bar .status-bar-item:hover,
+#trilium-app .breadcrumb a:hover {
+    text-shadow: 0 0 7px var(--lain-glow-strong);
+}
+
+/* Primary buttons and focus rings get a crisp phosphor halo. */
+#trilium-app button.btn.btn-primary {
+    box-shadow: 0 0 9px var(--lain-glow);
+}
+
+#trilium-app input:focus,
+#trilium-app textarea:focus,
+#trilium-app .input-group:focus-within {
+    box-shadow: 0 0 10px var(--lain-glow);
+}
+
+#trilium-app .cm-editor .cm-cursor,
+#trilium-app .cm-editor .cm-dropCursor {
+    box-shadow: 0 0 7px var(--lain-glow-strong);
+}
+
+#trilium-app .ck-content pre,
+#trilium-app .ck-content .code-embed-content {
+    box-shadow: inset 3px 0 0 var(--lain-teal), 0 0 16px -6px var(--lain-glow);
+}
+
+#trilium-app .admonition {
+    box-shadow: 0 0 14px -8px var(--lain-glow);
+}
+
+/* Scanlines and glow inside empty-state framing only. */
+#trilium-app .note-split.empty-note .scrolling-container {
+    background-color: var(--lain-bg);
+    background-image:
+        repeating-linear-gradient(0deg, var(--lain-scanline) 0, var(--lain-scanline) 1px, transparent 1px, transparent 3px),
+        linear-gradient(to right, color-mix(in srgb, var(--lain-border) 42%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--lain-border) 42%, transparent) 1px, transparent 1px);
+    background-size: auto, 32px 32px, 32px 32px;
+    background-position: 0 0, -1px -1px, -1px -1px;
+    box-shadow: inset 0 0 60px var(--lain-shadow-soft);
+}
+
+#trilium-app .note-split.empty-note div.note-detail {
+    background: transparent;
+}
+
+#trilium-app .note-split.empty-note div.note-detail::before {
+    color: var(--lain-red);
+    opacity: 1;
+    text-shadow: 0 0 8px var(--lain-glow-strong);
+}
+
+#trilium-app .note-split.empty-note div.note-detail::after {
+    color: var(--lain-red);
+    opacity: 0.8;
+    text-shadow:
+        2px 0 0 var(--lain-ghost-b),
+        -2px 0 0 var(--lain-ghost-a),
+        0 0 12px var(--lain-glow-strong);
+    animation: lain-ghost-shift 11s steps(1, end) infinite;
+}
+
+/* Thin horizontal sync bands in empty state. */
+#trilium-app .note-split.empty-note .scrolling-container::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(180deg, transparent 0 28%, var(--lain-scanline-gap) 28%, var(--lain-scanline-gap) 28.6%, transparent 28.6%),
+        linear-gradient(180deg, transparent 0 71%, var(--lain-scanline-gap) 71%, var(--lain-scanline-gap) 71.35%, transparent 71.35%);
+    opacity: 0.7;
+}
+
+/* --------------------------------------------------------------------------
+ * Motion — low-duty flicker of the brand mark and a slow ghost shift on the
+ * empty-state kanji. Nothing animates working text, controls or menus.
+ * ------------------------------------------------------------------------ */
+
+@keyframes lain-flicker {
+    0%, 8%, 10%, 14%, 16%, 100% { opacity: 1; }
+    9% { opacity: 0.45; }
+    15% { opacity: 0.7; }
+    47% { opacity: 0.86; }
+    48% { opacity: 1; }
+}
+
+@keyframes lain-ghost-shift {
+    0%, 78%, 82%, 100% { transform: translateX(0); clip-path: inset(0 0 0 0); }
+    79% { transform: translateX(-1px); clip-path: inset(0 0 58% 0); }
+    80% { transform: translateX(2px); clip-path: inset(46% 0 0 0); }
+    81% { transform: translateX(0); clip-path: inset(0 0 0 0); }
+}
+
+#trilium-app #launcher-pane .global-menu-button {
+    animation: lain-flicker 9s steps(1, end) infinite;
+    filter: drop-shadow(0 0 6px var(--lain-glow-strong));
+}
+
+#trilium-app .tab-row-container {
+    box-shadow: inset 0 0 26px color-mix(in srgb, var(--lain-glow) 50%, transparent);
+}
+
+#trilium-app .tab-row-widget .note-tab[active] .note-tab-title {
+    text-shadow: 0 0 8px var(--lain-glow);
+}
+
+/* Light-mode bezel: the Real World variants read as a beige monitor. */
+body#trilium-app.light-theme #center-pane .note-split {
+    box-shadow:
+        0 0 0 1px var(--lain-border-strong),
+        0 0 0 4px var(--lain-bg-deep),
+        0 0 0 5px var(--lain-border),
+        0 0 20px -6px var(--lain-glow),
+        inset 0 0 42px color-mix(in srgb, var(--lain-amber) 9%, transparent);
+}
+
+body#trilium-app.light-theme #right-pane,
+body#trilium-app.light-theme #left-pane {
+    background-image: repeating-linear-gradient(
+        0deg,
+        color-mix(in srgb, var(--lain-scanline) 55%, transparent) 0,
+        color-mix(in srgb, var(--lain-scanline) 55%, transparent) 1px,
+        transparent 1px,
+        transparent 4px
+    );
+}
+
+/* --------------------------------------------------------------------------
+ * User preference guardrails
+ * ------------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+    #trilium-app #launcher-pane .global-menu-button,
+    #trilium-app .note-split.empty-note div.note-detail::after {
+        animation: none !important;
+    }
+    #trilium-app *,
+    #trilium-app *::before,
+    #trilium-app *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media (prefers-contrast: more) {
+    #trilium-app #launcher-pane,
+    #trilium-app #status-bar,
+    #trilium-app .status-bar,
+    #trilium-app #rest-pane > div.component:first-child,
+    #trilium-app .tab-row-container,
+    #trilium-app #left-pane .quick-search .input-group,
+    #trilium-app .modal .modal-header,
+    #trilium-app #toast-container .toast .toast-header,
+    #trilium-app .classic-toolbar-widget,
+    #trilium-app .find-and-replace-bar,
+    body#trilium-app.light-theme #right-pane,
+    body#trilium-app.light-theme #left-pane {
+        background-image: none !important;
+    }
+    #trilium-app .note-split.empty-note .scrolling-container {
+        background-image:
+            linear-gradient(to right, color-mix(in srgb, var(--lain-border) 60%, transparent) 1px, transparent 1px),
+            linear-gradient(to bottom, color-mix(in srgb, var(--lain-border) 60%, transparent) 1px, transparent 1px);
+        background-size: 32px 32px;
+        box-shadow: none;
+    }
+    #trilium-app .note-split.empty-note .scrolling-container::after {
+        display: none;
+    }
+    #trilium-app #launcher-pane .global-menu-button,
+    #trilium-app .note-split.empty-note div.note-detail::after {
+        animation: none !important;
+        text-shadow: none !important;
+    }
+    #trilium-app #center-pane .note-split,
+    #trilium-app .ck-content pre,
+    #trilium-app .admonition {
+        text-shadow: none !important;
+    }
+    #trilium-app * {
+        text-shadow: none !important;
+    }
+}

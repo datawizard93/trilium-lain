@@ -1,0 +1,172 @@
+/* ==========================================================================
+ * 06 · COLLECTIONS, CANVAS AND SPECIAL VIEWS
+ * The Next base does the structural work; this layer feeds the views the
+ * LAIN palette and squares off cards, calendars and boards.
+ * ======================================================================== */
+
+/* FullCalendar's Forma palette reads variables set at :root before our
+   body-scoped tokens exist. Restate them on the app body. */
+#trilium-app {
+    --fc-forma-background: var(--lain-bg);
+    --fc-forma-foreground: var(--lain-fg);
+    --fc-forma-faint-foreground: var(--lain-fg-muted);
+    --fc-forma-muted-foreground: var(--lain-fg-muted);
+    --fc-forma-faint: color-mix(in srgb, var(--lain-fg) 3%, transparent);
+    --fc-forma-muted: color-mix(in srgb, var(--lain-fg) 7%, transparent);
+    --fc-forma-strong: color-mix(in srgb, var(--lain-fg) 12%, transparent);
+    --fc-forma-stronger: color-mix(in srgb, var(--lain-fg) 16%, transparent);
+    --fc-forma-strongest: color-mix(in srgb, var(--lain-fg) 20%, transparent);
+    --fc-forma-border: var(--lain-border);
+    --fc-forma-muted-border: var(--lain-border);
+    --fc-forma-strong-border: var(--lain-border-strong);
+    --fc-forma-primary: var(--lain-red);
+    --fc-forma-primary-over: var(--lain-red-hover);
+    --fc-forma-primary-down: var(--lain-red-hover);
+    --fc-forma-primary-foreground: var(--lain-fg-on-red);
+    --fc-forma-event: var(--lain-fg);
+    --fc-forma-event-contrast: var(--lain-fg);
+    --fc-forma-background-event: var(--lain-teal);
+    --fc-forma-highlight: var(--lain-teal-soft);
+}
+
+/* Calendar header, toolbar and grid */
+#trilium-app .calendar-view {
+    --calendar-event-chip-radius: 2px;
+}
+
+#trilium-app .calendar-view .collection-properties {
+    border-bottom: 1px solid var(--lain-border);
+    background: var(--lain-bg);
+}
+
+#trilium-app .calendar-view .calendar-event {
+    border-radius: 2px;
+    border: 1px solid var(--lain-border);
+    border-inline-start: 3px solid var(--lain-teal);
+    background: var(--lain-bg-elevated);
+    color: var(--lain-fg);
+    font-size: 0.86rem;
+}
+
+#trilium-app .calendar-view .calendar-event:hover {
+    border-color: var(--lain-red);
+    filter: none;
+}
+
+#trilium-app .calendar-view .calendar-event.with-hue {
+    border-color: var(--custom-color);
+    border-inline-start-color: var(--custom-color);
+}
+
+#trilium-app .calendar-view th {
+    font-family: var(--lain-mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--lain-fg-muted);
+}
+
+/* Board / kanban cards and generic cards */
+#trilium-app .card {
+    border: 1px solid var(--lain-border);
+    border-radius: 2px;
+    background: var(--lain-bg-elevated);
+    color: var(--lain-fg);
+    box-shadow: none;
+}
+
+#trilium-app .card-header {
+    border-bottom: 1px solid var(--lain-border);
+    background: var(--lain-bg-muted);
+    color: var(--lain-fg);
+    font-family: var(--lain-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+#trilium-app .card-footer {
+    border-top: 1px solid var(--lain-border);
+    background: var(--lain-bg-muted);
+    color: var(--lain-fg-muted);
+}
+
+#trilium-app .board-column,
+#trilium-app [class*="board-column"],
+#trilium-app [class*="kanban"] {
+    border-color: var(--lain-border);
+    border-radius: 2px;
+}
+
+/* Collection sticky headers */
+#trilium-app .table-header,
+#trilium-app .collection-table th,
+#trilium-app th:has(> .tn-icon) {
+    background: var(--lain-bg-muted);
+    color: var(--lain-fg-muted);
+    border-color: var(--lain-border);
+    font-family: var(--lain-mono);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* Promoted attributes: label chips like terminal flags */
+#trilium-app .promoted-attribute-cell {
+    border-color: var(--lain-border);
+    border-radius: 2px;
+}
+
+#trilium-app .promoted-attributes-container .promoted-attribute-label,
+#trilium-app .promoted-attribute-label {
+    font-family: var(--lain-mono);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--lain-fg-muted);
+}
+
+/* SQL console and search results */
+#trilium-app .sql-table-schemas-widget .sql-table-schemas button {
+    border-radius: 2px;
+}
+
+#trilium-app .search-result-widget-content .note-path {
+    font-family: var(--lain-mono);
+    font-size: 11px;
+    color: var(--lain-fg-muted);
+}
+
+/* Canvas: feed Excalidraw our borders and radii without hiding its tools. */
+#trilium-app .excalidraw {
+    --border-radius-lg: 2px;
+    --border-radius-md: 2px;
+    --border-radius-sm: 1px;
+}
+
+#trilium-app .excalidraw .Island,
+#trilium-app .excalidraw .popover,
+#trilium-app .excalidraw .Modal__content {
+    border-color: var(--lain-border-strong);
+    border-radius: 2px;
+    box-shadow: 3px 3px 0 var(--lain-shadow);
+}
+
+#trilium-app .excalidraw .App-menu_top .Island {
+    background: var(--lain-bg-elevated);
+}
+
+/* Mermaid wrappers: keep the diagram itself theme-rendered, frame the block. */
+#trilium-app .mermaid,
+#trilium-app .diagram-container {
+    border-radius: 2px;
+}
+
+/* Note map / relation map nodes inherit colors from JS; make the background paper. */
+#trilium-app .note-map-container,
+#trilium-app .relation-map-container {
+    background: var(--lain-bg);
+}
+
+/* Presentation slides are rendered in an isolated document; leave untouched. */

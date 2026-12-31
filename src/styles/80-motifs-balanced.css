@@ -1,0 +1,43 @@
+/* ==========================================================================
+ * 08 · BALANCED MOTIFS
+ * Quiet identity: a faint drafting grid behind an empty note, small mono
+ * labels, register-red indicators. No motion, no overlays on content.
+ * ======================================================================== */
+
+#trilium-app .note-split.empty-note .scrolling-container {
+    background-color: var(--lain-bg);
+    background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--lain-border) 28%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--lain-border) 28%, transparent) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: -1px -1px;
+}
+
+#trilium-app .note-split.empty-note div.note-detail {
+    position: relative;
+    background: transparent;
+}
+
+/* The launcher's red mark and active-tab register line carry the identity;
+   everything else stays quiet in Balanced. */
+
+/* Login/options headings get a short red underline, like a file tab. */
+#trilium-app .options-section-header h4::after {
+    content: "";
+    display: block;
+    width: 24px;
+    height: 2px;
+    margin-top: 5px;
+    background: var(--lain-red);
+}
+
+/* Note icon default in the title row sits in a small square, not a bubble. */
+#trilium-app .note-icon-widget button.note-icon {
+    border-radius: 2px;
+}
+
+/* Tooltips on graph/canvas controls keep the square silhouette. */
+#trilium-app .excalidraw .popover,
+#trilium-app .excalidraw .Island {
+    border-radius: 2px;
+}

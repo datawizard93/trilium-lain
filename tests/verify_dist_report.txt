@@ -1,0 +1,10 @@
+checked lain-real-balanced: 98,678 bytes, 2,749 CSS lines
+checked lain-wired-balanced: 98,653 bytes, 2,749 CSS lines
+checked lain-real-crt: 110,882 bytes, 3,067 CSS lines
+checked lain-wired-crt: 110,857 bytes, 3,067 CSS lines
+checked lain-auto-balanced: 101,964 bytes, 2,836 CSS lines
+checked lain-auto-crt: 114,168 bytes, 3,154 CSS lines
+checked font: 22,496 bytes (Departure Mono 1.500, OFL 1.1)
+checked icon pack: 96 icons, 96 cmap entries, 18,756 byte zip
+
+All distribution checks passed (v1.0.0).

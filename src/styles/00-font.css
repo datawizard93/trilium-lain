@@ -1,0 +1,12 @@
+/* --------------------------------------------------------------------------
+ * LAIN Mono — bundled Departure Mono v1.500 (SIL OFL 1.1, Helena Zhang)
+ * The font note must carry #customResourceProvider=fonts/lain-mono.woff2.
+ * If it is missing, every use falls back to the system monospace stack.
+ * ------------------------------------------------------------------------ */
+@font-face {
+    font-family: "LAIN Mono";
+    src: url("/custom/fonts/lain-mono.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
