@@ -19,7 +19,7 @@ Automated artifacts live next to this report:
   motif checks (Wired pane grid, tree wires, terminal windows, zen title,
   options-dialog close, CRT motion).
 - `tests/qa_icons_results.json` — all 96 icon glyphs measured in the browser.
-- `docs/screenshots/` — 14 curated captures from the live 109.1 instance.
+- `docs/screenshots/` — 16 curated captures from the live 109.1 instance.
 
 ## Summary
 
@@ -231,16 +231,17 @@ Captured from live Trilium 0.109.1 in `docs/screenshots/`:
 | 12 | `12-wired-balanced-horizontal.png` | Horizontal launcher layout |
 | 13 | `13-wired-balanced-mobile.png` | Mobile 390×844 layout |
 | 14 | `14-lain-font-and-icons.png` | Departure Mono specimen + 12 optional icon samples |
+| 15 | `15-wired-balanced-zen.png` | Zen mode: minimal chrome with sticky title row restored |
+| 16 | `16-wired-crt-command-palette.png` | Wired CRT `/` command palette with terminal title strip |
 
-Also manually reviewed in the live session: `/` command palette and
-quick-search popups with their terminal title strips, standard dialog titlebar
-LEDs, the Options dialog's preserved button-only header and close action, zen
-mode's restored title header, Wired CRT pane grid and tree wires (including
-RTL mirroring and hidden-sibling trunk termination), hover glitches, right-pane
-filter field, icon picker popup (dark-tiered field, square cards, filter
-layout), settings modal, global menu rows/shortcuts, top toolbar with many
-tabs, code block language badge, search/replace styling hooks and the options
-modal in Wired Balanced.
+Also manually reviewed in the live session: quick-search results with their
+terminal title strip, standard dialog titlebar LEDs, the Options dialog's
+preserved button-only header and close action, Wired CRT pane grid and tree
+wires (including RTL mirroring and hidden-sibling trunk termination), hover
+glitches, right-pane filter field, icon picker popup (dark-tiered field,
+square cards, filter layout), settings modal, global menu rows/shortcuts, top
+toolbar with many tabs, code block language badge, search/replace styling
+hooks and the options modal in Wired Balanced.
 
 Additional checks during screenshot generation and exploration:
 
@@ -306,8 +307,10 @@ python3 tests/create_fixtures.py
 .venv/bin/python scripts/package_release.py
 ```
 
-The QA scripts rely on the demo notes (the Journal note ID `BG7s0IhJpiG0` is
-used for the calendar capture) and on the fixture IDs written to
-`tests/installed_notes.json` by `install_to_instance.py` /
-`create_fixtures.py`. Test credentials, cookies, the disposable server and the
-virtual environment are not part of the release archive.
+The QA scripts rely on the demo notes (the calendar capture locates the
+Journal note via `note.title="Journal" #calendarRoot`) and on the fixture IDs
+written to `tests/installed_notes.json` by `install_to_instance.py` /
+`create_fixtures.py`. `make_screenshots.py` also verifies that the optional
+LAIN icon pack is installed and rendering before capturing the specimen.
+Test credentials, cookies, the disposable server and the virtual environment
+are not part of the release archive.

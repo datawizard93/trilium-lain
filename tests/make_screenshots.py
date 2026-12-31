@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import json
+import urllib.parse
+import urllib.request
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -15,7 +17,41 @@ STATE = json.loads((ROOT / "tests" / "installed_notes.json").read_text())
 AUTH = str(ROOT / "tests" / "auth.json")
 FIXTURE = STATE["fixture_text"]
 CODE = STATE["fixture_code"]
-JOURNAL = "BG7s0IhJpiG0"
+
+
+TOKEN = (ROOT / "tests" / "etapi_token.txt").read_text().strip()
+
+
+def etapi(method: str, path: str, data=None, raw: bool = False):
+    headers = {"Authorization": TOKEN}
+    if data is not None:
+        if raw:
+            headers["Content-Type"] = "application/octet-stream"
+            if isinstance(data, str):
+                data = data.encode()
+        else:
+            headers["Content-Type"] = "application/json"
+            data = json.dumps(data).encode()
+    req = urllib.request.Request(BASE + path, data=data, headers=headers, method=method)
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        body = resp.read()
+        return (
+            json.loads(body)
+            if body and resp.headers.get("Content-Type", "").startswith("application/json")
+            else body
+        )
+
+
+def find_calendar_root() -> str:
+    """Locate the demo calendar note (its ID is generated per demo vault)."""
+    query = urllib.parse.quote('note.title="Journal" #calendarRoot')
+    results = etapi("GET", f"/etapi/notes?search={query}")["results"]
+    if not results:
+        raise RuntimeError("Could not find the demo Journal calendar note (#calendarRoot)")
+    return results[0]["noteId"]
+
+
+JOURNAL = find_calendar_root()
 
 
 def put_options(page, opts: dict):
@@ -44,6 +80,7 @@ def close_all_tabs(page):
         except Exception:
             page.evaluate("document.querySelector('.note-tab[active] .note-tab-close')?.click()")
         page.wait_for_timeout(220)
+    page.evaluate("document.querySelector('#left-pane .tree')?.scrollTo({ top: 0 })")
     page.mouse.move(900, 520)
     page.wait_for_timeout(500)
 
@@ -78,6 +115,20 @@ def open_note(page, note_id: str, wait_ms: int = 2200):
             page.evaluate("document.querySelector('.note-tab:not([active]) .note-tab-close')?.click()")
         page.wait_for_timeout(220)
     page.mouse.move(760, 520)
+    # Snap the scrolled tree so the top visible row is never clipped in half.
+    page.evaluate(
+        """() => {
+          const tree = document.querySelector('#left-pane .tree');
+          if (!tree) return;
+          const top = tree.getBoundingClientRect().top;
+          const rows = Array.from(tree.querySelectorAll('.fancytree-node'))
+            .map((node) => ({ node, r: node.getBoundingClientRect() }))
+            .filter((x) => x.r.height > 0)
+            .sort((a, b) => a.r.top - b.r.top);
+          const clipped = rows.find((x) => x.r.top < top - 0.5 && x.r.bottom > top + 1);
+          if (clipped) tree.scrollTop -= top - clipped.r.top;
+        }"""
+    )
     page.wait_for_timeout(450)
 
 
@@ -138,7 +189,7 @@ def main():
             "terminal", "device-desktop", "ghost", "network", "topology-star-3", "circuit-terminal",
             "robot", "eye", "antenna-bars-4", "cpu", "school", "mood-kid",
         ]
-        page.evaluate(
+        spec = page.evaluate(
             """async (icons) => {
               const panel = document.createElement('div');
               panel.id = 'lain-specimen';
@@ -164,14 +215,32 @@ def main():
                 grid.append(cell);
               }
               document.body.append(panel);
-              try { await document.fonts.load('22px "LAIN Mono"'); await document.fonts.load('22px "trilium-icon-pack-ln"'); } catch (e) {}
+              try { await document.fonts.load('22px "LAIN Mono"'); } catch (e) {}
+              try { await document.fonts.load('22px "trilium-icon-pack-ln"'); } catch (e) {}
               await document.fonts.ready;
+              const missing = icons.filter((n) => {
+                const i = panel.querySelector('.ln-' + n);
+                const content = getComputedStyle(i, '::before').content;
+                return !content || content === 'none' || content === '""';
+              });
+              return {
+                monoLoaded: document.fonts.check('22px "LAIN Mono"'),
+                iconsLoaded: document.fonts.check('22px "trilium-icon-pack-ln"'),
+                missing,
+              };
             }""",
             icon_names,
         )
+        if not spec["iconsLoaded"] or spec["missing"]:
+            raise RuntimeError(
+                "LAIN icon pack is not rendering in the test instance; run "
+                "tests/install_to_instance.py --with-icons before screenshots: "
+                f"{spec}"
+            )
         page.wait_for_timeout(500)
         page.locator("#lain-specimen").screenshot(path=str(OUT / "14-lain-font-and-icons.png"))
-        print("wrote", (OUT / "14-lain-font-and-icons.png").relative_to(ROOT))
+        spec_path = OUT / "14-lain-font-and-icons.png"
+        print("wrote", spec_path.relative_to(ROOT), spec_path.stat().st_size)
         page.evaluate("document.getElementById('lain-specimen')?.remove()")
 
         # 10 — options dialog (appearance + theme picker)
@@ -200,6 +269,35 @@ def main():
         prepare(page, "lain-wired-balanced", extra_options={"layoutOrientation": "horizontal"})
         open_note(page, FIXTURE)
         shot(page, "12-wired-balanced-horizontal.png")
+
+        # 15 — zen mode restores the sticky title row
+        prepare(page, "lain-wired-balanced")
+        open_note(page, FIXTURE)
+        page.locator("#launcher-pane .global-menu-button").click()
+        page.wait_for_timeout(400)
+        page.locator(".dropdown-menu.show .dropdown-item", has_text="Zen mode").first.click()
+        page.wait_for_timeout(900)
+        shot(page, "15-wired-balanced-zen.png")
+        page.locator(".close-zen-container button").first.click()
+        page.wait_for_timeout(600)
+
+        # 16 — slash command palette wears a terminal title strip
+        prepare(page, "lain-wired-crt")
+        open_note(page, FIXTURE)
+        fixture_backup = etapi("GET", f"/etapi/notes/{FIXTURE}/content")
+        editor = page.locator(".note-split.visible .ck-content")
+        page.mouse.move(1200, 820)
+        editor.click()
+        page.keyboard.press("Control+End")
+        page.keyboard.press("Enter")
+        page.keyboard.type("/")
+        page.wait_for_timeout(2400)
+        shot(page, "16-wired-crt-command-palette.png")
+        page.keyboard.press("Escape")
+        page.wait_for_timeout(200)
+        # Restore the disposable fixture regardless of editor undo timing.
+        etapi("PUT", f"/etapi/notes/{FIXTURE}/content", fixture_backup, raw=True)
+        page.wait_for_timeout(200)
 
         # 13 — mobile layout
         ctx.close()

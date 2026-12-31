@@ -40,7 +40,7 @@ palettes and search popups wear terminal titlebars.
   `dist/releases/lain-trilium-theme-1.1.0-trilium-import.zip` contains the
   font note and all six themes inside a "LAIN Theme" parent note.
 - **Docs** — installation, design notes, QA evidence, third-party notices, and
-  fourteen screenshots in `docs/screenshots/`.
+  sixteen screenshots in `docs/screenshots/`.
 
 ## Quick start
 
@@ -78,7 +78,9 @@ More: [Wired code note](docs/screenshots/07-wired-balanced-code.png) ·
 [Auto following dark OS](docs/screenshots/11-auto-balanced-dark.png) ·
 [horizontal layout](docs/screenshots/12-wired-balanced-horizontal.png) ·
 [mobile](docs/screenshots/13-wired-balanced-mobile.png) ·
-[font + icon pack specimen](docs/screenshots/14-lain-font-and-icons.png).
+[font + icon pack specimen](docs/screenshots/14-lain-font-and-icons.png) ·
+[zen mode](docs/screenshots/15-wired-balanced-zen.png) ·
+[`/` command palette](docs/screenshots/16-wired-crt-command-palette.png).
 
 ## Design in one minute
 
