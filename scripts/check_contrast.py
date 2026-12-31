@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from tokens import CONTRAST_PAIRS, full_tokens  # noqa: E402
+from tokens import ACCENTS, CONTRAST_PAIRS, full_tokens  # noqa: E402
 
 HEX = re.compile(r"^#([0-9a-fA-F]{3,8})$")
 FUNC = re.compile(r"^rgba?\(([^)]+)\)$")
@@ -85,22 +85,23 @@ def contrast(fg, bg):
 def main() -> int:
     failures = 0
     total = 0
-    for mode in ("real", "wired"):
-        t = full_tokens(mode)
-        base = (*flatten(parse_color(t["bg"]), (1, 1, 1, 1)), 1.0)
-        print(f"\n== {mode.upper()} ==")
-        for fg_key, bg_key, minimum, label in CONTRAST_PAIRS:
-            total += 1
-            fg = parse_color(t[fg_key])
-            bg_raw = parse_color(t[bg_key])
-            bg = flatten(bg_raw, base)
-            fg_eff = flatten(fg, (*bg, 1.0))
-            ratio = contrast(fg_eff, bg)
-            ok = ratio >= minimum
-            if not ok:
-                failures += 1
-            mark = "PASS" if ok else "FAIL"
-            print(f"{mark}  {ratio:5.2f}:1 (min {minimum:.1f})  {label:<34} {fg_key} on {bg_key}")
+    for accent in ACCENTS:
+        for mode in ("real", "wired"):
+            t = full_tokens(mode, accent)
+            base = (*flatten(parse_color(t["bg"]), (1, 1, 1, 1)), 1.0)
+            print(f"\n== {accent.upper()} / {mode.upper()} ==")
+            for fg_key, bg_key, minimum, label in CONTRAST_PAIRS:
+                total += 1
+                fg = parse_color(t[fg_key])
+                bg_raw = parse_color(t[bg_key])
+                bg = flatten(bg_raw, base)
+                fg_eff = flatten(fg, (*bg, 1.0))
+                ratio = contrast(fg_eff, bg)
+                ok = ratio >= minimum
+                if not ok:
+                    failures += 1
+                mark = "PASS" if ok else "FAIL"
+                print(f"{mark}  {ratio:5.2f}:1 (min {minimum:.1f})  {label:<34} {fg_key} on {bg_key}")
     print(f"\n{total - failures}/{total} pairs pass; {failures} failure(s).")
     return 1 if failures else 0
 

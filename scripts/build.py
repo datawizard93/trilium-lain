@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the six standalone LAIN themes from src/ into dist/themes/."""
+"""Build the standalone LAIN themes (mode × intensity × accent) into dist/themes/."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from tokens import (  # noqa: E402
+    ACCENTS,
     FONT_FILE,
     FONT_ROUTE,
     THEMES,
@@ -65,11 +66,11 @@ STYLE_ORDER_BALANCED = [
 ]
 
 
-def token_block(mode: str, auto: bool = False) -> str:
+def token_block(mode: str, auto: bool = False, accent: str = "teal") -> str:
     lines = ["    /* LAIN semantic tokens — generated from src/tokens.py */"]
     if auto:
         lines.append("    --theme-style-auto: true;")
-    for key, value in full_tokens(mode).items():
+    for key, value in full_tokens(mode, accent).items():
         lines.append(f"    --lain-{key}: {value};")
     return "#trilium-app {\n" + "\n".join(lines) + "\n}"
 
@@ -77,11 +78,13 @@ def token_block(mode: str, auto: bool = False) -> str:
 def header(theme: dict) -> str:
     mode_label = {"real": "Real World (light)", "wired": "Wired (dark)", "auto": "Auto (follows OS light/dark)"}[theme["mode"]]
     intensity = "CRT / Glitch" if theme["intensity"] == "crt" else "Balanced"
+    accent_label = ACCENTS[theme["accent"]]["title"]
     return f"""/*!
  * LAIN // {theme["title"].split("// ", 1)[1]}
  * --------------------------------------------------------------------------
  * Theme ID     : {theme["id"]}
  * Mode         : {mode_label}
+ * Accent       : {accent_label}
  * Intensity    : {intensity}
  * Built for    : Trilium {TRILIUM_TARGET} (modern Next theme engine)
  * Version      : {VERSION}
@@ -117,15 +120,16 @@ def build_theme(theme: dict) -> str:
     parts = [header(theme)]
     font_css = read_partial(order[0])
     parts.append(font_css)
+    accent = theme.get("accent", "teal")
     for name in order[1:]:
         if name == "10-base.css":
             mode = theme["mode"]
             if mode == "auto":
-                parts.append(token_block("real", auto=True))
-                dark = token_block("wired")
+                parts.append(token_block("real", auto=True, accent=accent))
+                dark = token_block("wired", accent=accent)
                 parts.append("@media (prefers-color-scheme: dark) {\n" + "\n".join("    " + l if l.strip() else l for l in dark.splitlines()) + "\n}\n")
             else:
-                parts.append(token_block(mode))
+                parts.append(token_block(mode, accent=accent))
         parts.append(read_partial(name))
     return "\n".join(parts)
 

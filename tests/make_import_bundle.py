@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Build dist/releases/lain-trilium-theme-1.1.0-trilium-import.zip.
+"""Build dist/releases/lain-trilium-theme-<version>-trilium-import.zip.
 
-Creates a clean parent note in the test Trilium with the font note and the six
-theme notes, exports it through Trilium's own ZIP export endpoint, then removes
-the temporary parent. Importing the resulting ZIP into any Trilium 0.109 vault
-recreates the parent, the font note (#customResourceProvider) and all six
-labelled theme notes.
+Creates a clean parent note in the test Trilium with the font note and all
+theme notes (every mode × intensity × accent), exports it through Trilium's
+own ZIP export endpoint, then removes the temporary parent. Importing the
+resulting ZIP into any Trilium 0.109 vault recreates the parent, the font note
+(#customResourceProvider) and all labelled theme notes.
 """
 
 from __future__ import annotations
@@ -64,12 +64,13 @@ def main():
             except Exception:
                 pass
 
-    parent = create("root", "LAIN Theme", "text", "text/html", "<p>LAIN theme family for Trilium 0.109.x — font note and six CSS themes. See INSTALL.md.</p>")["note"]["noteId"]
+    manifest = json.loads((ROOT / "dist" / "themes" / "manifest.json").read_text())
+    theme_count = len(manifest["themes"])
+    parent = create("root", "LAIN Theme", "text", "text/html", f"<p>LAIN theme family for Trilium 0.109.x — font note and {theme_count} CSS themes across four accents. See INSTALL.md.</p>")["note"]["noteId"]
     font = create(parent, "LAIN Mono", "file", "application/octet-stream", "")["note"]["noteId"]
     etapi("PUT", f"/etapi/notes/{font}/content", (ROOT / "dist" / "fonts" / "lain-mono.woff2").read_bytes(), raw=True, content_type="application/octet-stream")
     label(font, "customResourceProvider", "fonts/lain-mono.woff2")
 
-    manifest = json.loads((ROOT / "dist" / "themes" / "manifest.json").read_text())
     for theme in manifest["themes"]:
         css = (ROOT / "dist" / theme["file"]).read_text()
         nid = create(parent, theme["title"], "code", "text/css", css)["note"]["noteId"]
@@ -105,9 +106,9 @@ def main():
         titles = sorted(f["title"] for f in notes)
         labels = {f["title"]: {a["name"]: a["value"] for a in f.get("attributes", [])} for f in notes}
         print("bundle notes:", titles)
-        assert "LAIN Mono" in titles and len(notes) == 8, notes
+        assert "LAIN Mono" in titles and len(notes) == theme_count + 2, notes
         assert labels["LAIN Mono"].get("customResourceProvider") == "fonts/lain-mono.woff2"
-        assert sum(1 for f in notes if "appTheme" in labels[f["title"]]) == 6
+        assert sum(1 for f in notes if "appTheme" in labels[f["title"]]) == theme_count
         print("entries:", [n for n in names if not n.startswith("assets/") and not n.endswith(".html")])
 
     # clean up temp parent from test instance

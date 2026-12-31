@@ -5,7 +5,7 @@ and the WCAG contrast checker both import it, so a colour can never drift
 between the generated themes and the checks.
 """
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 TRILIUM_TARGET = "0.109.x"
 FONT_FILE = "lain-mono.woff2"
 FONT_ROUTE = "/custom/fonts/lain-mono.woff2"
@@ -196,9 +196,104 @@ WIRED = {
     "header-weight": "600",
 }
 
-# Theme matrix.  IDs are stable: they are the #appTheme value stored by
-# Trilium and referenced in the documentation.
-THEMES = [
+# Accent palettes.  The accent drives links, primary actions, controls, tree
+# wires, TOC highlights, code strings and (in Wired) the CRT glow and pane grid.
+# Teal is the original palette; its IDs omit the suffix for backwards
+# compatibility.  Other accents append their id to the theme ID and title.
+ACCENTS = {
+    "teal": {
+        "title": "Teal",
+        "real": {},
+        "wired": {},
+    },
+    "green": {
+        "title": "Green",
+        "real": {
+            "teal": "#2E6B3F",
+            "teal-hover": "#245735",
+            "teal-soft": "rgba(46, 107, 63, 0.12)",
+            "fg-on-teal": "#FFFFFF",
+            "selection-bg": "#CFE1D3",
+            "bg-selected": "#D3DED5",
+            "syn-string": "#2E6B3F",
+            "syn-builtin": "#2E6B3F",
+            "ghost-b": "rgba(46, 107, 63, 0.55)",
+        },
+        "wired": {
+            "teal": "#7EDB9B",
+            "teal-hover": "#9BE8B1",
+            "teal-soft": "rgba(126, 219, 155, 0.12)",
+            "fg-on-teal": "#07100E",
+            "selection-bg": "#1C3E2A",
+            "bg-selected": "#1A2F25",
+            "syn-string": "#7EDB9B",
+            "syn-builtin": "#7EDB9B",
+            "glow": "rgba(126, 219, 155, 0.4)",
+            "glow-strong": "rgba(126, 219, 155, 0.7)",
+            "ghost-b": "rgba(126, 219, 155, 0.65)",
+        },
+    },
+    "amber": {
+        "title": "Amber",
+        "real": {
+            "teal": "#8A5A00",
+            "teal-hover": "#6F4900",
+            "teal-soft": "rgba(138, 90, 0, 0.12)",
+            "fg-on-teal": "#FFFFFF",
+            "selection-bg": "#E8D9B7",
+            "bg-selected": "#DFD8C7",
+            "syn-string": "#8A5A00",
+            "syn-builtin": "#8A5A00",
+            "ghost-b": "rgba(138, 90, 0, 0.55)",
+        },
+        "wired": {
+            "teal": "#E5B45A",
+            "teal-hover": "#F2CA7E",
+            "teal-soft": "rgba(229, 180, 90, 0.12)",
+            "fg-on-teal": "#07100E",
+            "selection-bg": "#443819",
+            "bg-selected": "#332B1B",
+            "syn-string": "#E5B45A",
+            "syn-builtin": "#E5B45A",
+            "glow": "rgba(229, 180, 90, 0.4)",
+            "glow-strong": "rgba(229, 180, 90, 0.7)",
+            "ghost-b": "rgba(229, 180, 90, 0.65)",
+        },
+    },
+    "violet": {
+        "title": "Violet",
+        "real": {
+            "teal": "#5C4185",
+            "teal-hover": "#49346A",
+            "teal-soft": "rgba(92, 65, 133, 0.11)",
+            "fg-on-teal": "#FFFFFF",
+            "selection-bg": "#D8D0E7",
+            "bg-selected": "#D9D4E2",
+            "syn-string": "#5C4185",
+            "syn-builtin": "#5C4185",
+            "ghost-b": "rgba(92, 65, 133, 0.55)",
+        },
+        "wired": {
+            "teal": "#C2A8FF",
+            "teal-hover": "#D6C4FF",
+            "teal-soft": "rgba(194, 168, 255, 0.12)",
+            "fg-on-teal": "#07100E",
+            "selection-bg": "#342A50",
+            "bg-selected": "#2B2540",
+            "syn-string": "#C2A8FF",
+            "syn-builtin": "#C2A8FF",
+            "glow": "rgba(194, 168, 255, 0.4)",
+            "glow-strong": "rgba(194, 168, 255, 0.7)",
+            "ghost-b": "rgba(194, 168, 255, 0.65)",
+        },
+    },
+}
+
+# Structural theme matrix.  IDs are stable: they are the #appTheme value stored
+# by Trilium and referenced in the documentation.  Accent variants append the
+# accent id to both the ID and the displayed title (except the original Teal
+# variants, which keep their v1.1 IDs).
+BASE_THEMES = [
     {
         "id": "lain-real-balanced",
         "title": "LAIN // Real World — Balanced",
@@ -248,6 +343,16 @@ THEMES = [
         "fixed": False,
     },
 ]
+
+THEMES = []
+for _accent_id, _accent in ACCENTS.items():
+    for _base in BASE_THEMES:
+        _theme = dict(_base)
+        _theme["accent"] = _accent_id
+        if _accent_id != "teal":
+            _theme["id"] = f"{_base['id']}-{_accent_id}"
+            _theme["title"] = f"{_base['title']} — {_accent['title']}"
+        THEMES.append(_theme)
 
 # Contrast pairs checked by scripts/check_contrast.py.
 # Each tuple: (foreground token, background token, minimum ratio, label).
@@ -309,12 +414,15 @@ CONTRAST_PAIRS = [
 
 # Extra legacy/derived variables that are not in the dictionaries above but
 # are used by the contrast checker or CSS templates.
-def full_tokens(mode: str) -> dict:
+def full_tokens(mode: str, accent: str = "teal") -> dict:
+    if accent not in ACCENTS:
+        raise KeyError(f"unknown accent: {accent}")
     base = dict(REAL if mode == "real" else WIRED)
+    base.update(ACCENTS[accent][mode])
     base["focus"] = base["red"]
     base["focus-soft"] = base["red-soft"]
     return base
 
 
-def all_mode_tokens() -> dict:
-    return {"real": full_tokens("real"), "wired": full_tokens("wired")}
+def all_mode_tokens(accent: str = "teal") -> dict:
+    return {"real": full_tokens("real", accent), "wired": full_tokens("wired", accent)}

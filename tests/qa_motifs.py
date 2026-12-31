@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Live QA for the LAIN 1.1 motifs: Wired pane grid, tree wires, terminal
-windows and the CRT-only motion set.
+"""Live QA for the LAIN 1.2 motifs: Wired pane grid, tree wires, terminal
+windows, accent override and the CRT-only motion set.
 
 Requires the disposable Trilium 0.109.x rig on :8080, tests/auth.json,
 tests/etapi_token.txt and tests/installed_notes.json (fixture IDs).
@@ -410,6 +410,35 @@ def main() -> int:
             json.dumps(auto_dark),
         )
         page.emulate_media(color_scheme="light", reduced_motion="reduce")
+
+        # 8b. Accent variant retints the Wired CRT grid/glow without touching red
+        put_options(page, {"theme": "lain-wired-crt-green"})
+        open_fixture(page)
+        accent = page.evaluate(
+            """() => {
+              const s = getComputedStyle(document.body);
+              const left = getComputedStyle(document.getElementById('left-pane'));
+              return {
+                accent: s.getPropertyValue('--lain-teal').trim().toUpperCase(),
+                glow: s.getPropertyValue('--lain-glow').trim(),
+                red: s.getPropertyValue('--lain-red').trim().toUpperCase(),
+                layers: (left.backgroundImage.match(/gradient\\(/g) || []).length,
+                gridText: left.backgroundImage,
+              };
+            }"""
+        )
+        check(
+            "wired-crt-green: accent retints glow + pane grid, red unchanged",
+            accent["accent"] == "#7EDB9B"
+            and accent["glow"] == "rgba(126, 219, 155, 0.4)"
+            and accent["red"] == "#FF5D5D"
+            and accent["layers"] == 5
+            and (
+                "126, 219, 155" in accent["gridText"]
+                or "0.494118 0.858823 0.607843" in accent["gridText"]
+            ),
+            json.dumps(accent),
+        )
 
         # 9. Reduced motion switches off the new motion set
         put_options(page, {"theme": "lain-wired-crt"})

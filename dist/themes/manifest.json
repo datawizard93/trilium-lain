@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "target": "Trilium 0.109.x",
   "font": {
     "file": "lain-mono.woff2",
@@ -13,8 +13,9 @@
       "intensity": "balanced",
       "base": "next-light",
       "fixed": true,
+      "accent": "teal",
       "file": "themes/lain-real-balanced.css",
-      "bytes": 105637
+      "bytes": 105660
     },
     {
       "id": "lain-wired-balanced",
@@ -23,8 +24,9 @@
       "intensity": "balanced",
       "base": "next-dark",
       "fixed": true,
+      "accent": "teal",
       "file": "themes/lain-wired-balanced.css",
-      "bytes": 105612
+      "bytes": 105635
     },
     {
       "id": "lain-real-crt",
@@ -33,8 +35,9 @@
       "intensity": "crt",
       "base": "next-light",
       "fixed": true,
+      "accent": "teal",
       "file": "themes/lain-real-crt.css",
-      "bytes": 123708
+      "bytes": 123731
     },
     {
       "id": "lain-wired-crt",
@@ -43,8 +46,9 @@
       "intensity": "crt",
       "base": "next-dark",
       "fixed": true,
+      "accent": "teal",
       "file": "themes/lain-wired-crt.css",
-      "bytes": 123683
+      "bytes": 123706
     },
     {
       "id": "lain-auto-balanced",
@@ -53,8 +57,9 @@
       "intensity": "balanced",
       "base": "next",
       "fixed": false,
+      "accent": "teal",
       "file": "themes/lain-auto-balanced.css",
-      "bytes": 108923
+      "bytes": 108946
     },
     {
       "id": "lain-auto-crt",
@@ -63,8 +68,207 @@
       "intensity": "crt",
       "base": "next",
       "fixed": false,
+      "accent": "teal",
       "file": "themes/lain-auto-crt.css",
-      "bytes": 126994
+      "bytes": 127017
+    },
+    {
+      "id": "lain-real-balanced-green",
+      "title": "LAIN // Real World — Balanced — Green",
+      "mode": "real",
+      "intensity": "balanced",
+      "base": "next-light",
+      "fixed": true,
+      "accent": "green",
+      "file": "themes/lain-real-balanced-green.css",
+      "bytes": 105691
+    },
+    {
+      "id": "lain-wired-balanced-green",
+      "title": "LAIN // Wired — Balanced — Green",
+      "mode": "wired",
+      "intensity": "balanced",
+      "base": "next-dark",
+      "fixed": true,
+      "accent": "green",
+      "file": "themes/lain-wired-balanced-green.css",
+      "bytes": 105672
+    },
+    {
+      "id": "lain-real-crt-green",
+      "title": "LAIN // Real World — CRT — Green",
+      "mode": "real",
+      "intensity": "crt",
+      "base": "next-light",
+      "fixed": true,
+      "accent": "green",
+      "file": "themes/lain-real-crt-green.css",
+      "bytes": 123762
+    },
+    {
+      "id": "lain-wired-crt-green",
+      "title": "LAIN // Wired — CRT — Green",
+      "mode": "wired",
+      "intensity": "crt",
+      "base": "next-dark",
+      "fixed": true,
+      "accent": "green",
+      "file": "themes/lain-wired-crt-green.css",
+      "bytes": 123743
+    },
+    {
+      "id": "lain-auto-balanced-green",
+      "title": "LAIN // Auto — Balanced — Green",
+      "mode": "auto",
+      "intensity": "balanced",
+      "base": "next",
+      "fixed": false,
+      "accent": "green",
+      "file": "themes/lain-auto-balanced-green.css",
+      "bytes": 108981
+    },
+    {
+      "id": "lain-auto-crt-green",
+      "title": "LAIN // Auto — CRT — Green",
+      "mode": "auto",
+      "intensity": "crt",
+      "base": "next",
+      "fixed": false,
+      "accent": "green",
+      "file": "themes/lain-auto-crt-green.css",
+      "bytes": 127052
+    },
+    {
+      "id": "lain-real-balanced-amber",
+      "title": "LAIN // Real World — Balanced — Amber",
+      "mode": "real",
+      "intensity": "balanced",
+      "base": "next-light",
+      "fixed": true,
+      "accent": "amber",
+      "file": "themes/lain-real-balanced-amber.css",
+      "bytes": 105689
+    },
+    {
+      "id": "lain-wired-balanced-amber",
+      "title": "LAIN // Wired — Balanced — Amber",
+      "mode": "wired",
+      "intensity": "balanced",
+      "base": "next-dark",
+      "fixed": true,
+      "accent": "amber",
+      "file": "themes/lain-wired-balanced-amber.css",
+      "bytes": 105668
+    },
+    {
+      "id": "lain-real-crt-amber",
+      "title": "LAIN // Real World — CRT — Amber",
+      "mode": "real",
+      "intensity": "crt",
+      "base": "next-light",
+      "fixed": true,
+      "accent": "amber",
+      "file": "themes/lain-real-crt-amber.css",
+      "bytes": 123760
+    },
+    {
+      "id": "lain-wired-crt-amber",
+      "title": "LAIN // Wired — CRT — Amber",
+      "mode": "wired",
+      "intensity": "crt",
+      "base": "next-dark",
+      "fixed": true,
+      "accent": "amber",
+      "file": "themes/lain-wired-crt-amber.css",
+      "bytes": 123739
+    },
+    {
+      "id": "lain-auto-balanced-amber",
+      "title": "LAIN // Auto — Balanced — Amber",
+      "mode": "auto",
+      "intensity": "balanced",
+      "base": "next",
+      "fixed": false,
+      "accent": "amber",
+      "file": "themes/lain-auto-balanced-amber.css",
+      "bytes": 108975
+    },
+    {
+      "id": "lain-auto-crt-amber",
+      "title": "LAIN // Auto — CRT — Amber",
+      "mode": "auto",
+      "intensity": "crt",
+      "base": "next",
+      "fixed": false,
+      "accent": "amber",
+      "file": "themes/lain-auto-crt-amber.css",
+      "bytes": 127046
+    },
+    {
+      "id": "lain-real-balanced-violet",
+      "title": "LAIN // Real World — Balanced — Violet",
+      "mode": "real",
+      "intensity": "balanced",
+      "base": "next-light",
+      "fixed": true,
+      "accent": "violet",
+      "file": "themes/lain-real-balanced-violet.css",
+      "bytes": 105696
+    },
+    {
+      "id": "lain-wired-balanced-violet",
+      "title": "LAIN // Wired — Balanced — Violet",
+      "mode": "wired",
+      "intensity": "balanced",
+      "base": "next-dark",
+      "fixed": true,
+      "accent": "violet",
+      "file": "themes/lain-wired-balanced-violet.css",
+      "bytes": 105677
+    },
+    {
+      "id": "lain-real-crt-violet",
+      "title": "LAIN // Real World — CRT — Violet",
+      "mode": "real",
+      "intensity": "crt",
+      "base": "next-light",
+      "fixed": true,
+      "accent": "violet",
+      "file": "themes/lain-real-crt-violet.css",
+      "bytes": 123767
+    },
+    {
+      "id": "lain-wired-crt-violet",
+      "title": "LAIN // Wired — CRT — Violet",
+      "mode": "wired",
+      "intensity": "crt",
+      "base": "next-dark",
+      "fixed": true,
+      "accent": "violet",
+      "file": "themes/lain-wired-crt-violet.css",
+      "bytes": 123748
+    },
+    {
+      "id": "lain-auto-balanced-violet",
+      "title": "LAIN // Auto — Balanced — Violet",
+      "mode": "auto",
+      "intensity": "balanced",
+      "base": "next",
+      "fixed": false,
+      "accent": "violet",
+      "file": "themes/lain-auto-balanced-violet.css",
+      "bytes": 108986
+    },
+    {
+      "id": "lain-auto-crt-violet",
+      "title": "LAIN // Auto — CRT — Violet",
+      "mode": "auto",
+      "intensity": "crt",
+      "base": "next",
+      "fixed": false,
+      "accent": "violet",
+      "file": "themes/lain-auto-crt-violet.css",
+      "bytes": 127057
     }
   ]
 }

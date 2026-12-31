@@ -70,16 +70,20 @@ def put_options(page, opts: dict):
 
 
 def close_all_tabs(page):
-    for _ in range(30):
-        if page.locator(".note-split.empty-note.visible").count() > 0:
+    for _ in range(80):
+        closers = page.locator(".note-tab .note-tab-close")
+        if closers.count() <= 1:
             break
-        active = page.locator(".note-tab[active] .note-tab-close")
-        if active.count() == 0:
-            break
+        # Prefer closing background tabs so the active editor stays mounted.
+        target = page.locator(".note-tab:not([active]) .note-tab-close")
+        if target.count() == 0:
+            target = closers
         try:
-            active.first.click(timeout=1200)
+            target.last.click(timeout=1200)
         except Exception:
-            page.evaluate("document.querySelector('.note-tab[active] .note-tab-close')?.click()")
+            page.evaluate(
+                "() => { const els = document.querySelectorAll('.note-tab .note-tab-close'); els[els.length - 1]?.click(); }"
+            )
         page.wait_for_timeout(220)
     page.evaluate("document.querySelector('#left-pane .tree')?.scrollTo({ top: 0 })")
     page.mouse.move(900, 520)
@@ -100,8 +104,16 @@ def prepare(page, theme: str, scheme: str = "light", extra_options: dict | None 
     page.wait_for_timeout(1800)
 
 
+def collapse_theme_tree(page):
+    node = page.locator("#left-pane .ui-fancytree span.fancytree-node", has_text="LAIN Theme").first
+    if node.count() and "fancytree-expanded" in (node.get_attribute("class") or ""):
+        node.locator(".fancytree-expander").click()
+        page.wait_for_timeout(400)
+
+
 def open_note(page, note_id: str, wait_ms: int = 2200):
     close_all_tabs(page)
+    collapse_theme_tree(page)
     page.goto(f"{BASE}/#root/{note_id}", wait_until="networkidle", timeout=60000)
     page.wait_for_timeout(wait_ms)
     # Leave only the note we came for; the placeholder "New tab" tab closes
@@ -299,6 +311,16 @@ def main():
         # Restore the disposable fixture regardless of editor undo timing.
         etapi("PUT", f"/etapi/notes/{FIXTURE}/content", fixture_backup, raw=True)
         page.wait_for_timeout(200)
+
+        # 17-19 — accent previews on Wired CRT
+        for filename, theme_id in (
+            ("17-wired-crt-green.png", "lain-wired-crt-green"),
+            ("18-wired-crt-amber.png", "lain-wired-crt-amber"),
+            ("19-wired-crt-violet.png", "lain-wired-crt-violet"),
+        ):
+            prepare(page, theme_id)
+            open_note(page, FIXTURE)
+            shot(page, filename)
 
         # 13 — mobile layout
         ctx.close()

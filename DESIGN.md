@@ -1,13 +1,13 @@
 # Design notes
 
-## The idea: two worlds, two intensities
+## The idea: two worlds, two intensities, four accents
 
 LAIN is organised around the show's central split rather than around "a dark
 mode with inverted colours".
 
 | | **Real World** (light) | **Wired** (dark) |
 |---|---|---|
-| Mood | Overexposed suburban daylight, warm paper, faded beige computer plastic | A blue-black CRT room at night, phosphor teal, cool glass |
+| Mood | Overexposed suburban daylight, warm paper, faded beige computer plastic | A blue-black CRT room at night, phosphor accent (teal default), cool glass |
 | Editor ground | `#F3F1EA` warm paper | `#0C1114` blue-black |
 | Chrome | Beige concrete (`#DCD9CF`, `#E8E6DE`) | Deepest black-green (`#070A0C`, `#11181D`) |
 | Ink | `#1C2022` | `#D9E3DF` |
@@ -30,6 +30,22 @@ Each world ships at two **intensities**:
   one-shot hover glitch on chrome controls. Nothing in the reading or editing
   column is animated, overlaid or blurred.
 
+Every structural theme ships in four accents. Teal is the original palette;
+Green, Amber and Violet override the `--lain-teal*` accent tokens (links,
+buttons, wires, selection, syntax strings/builtins), the accent-tinted selected
+row and selection ground, the empty-state ghost, and in Wired the CRT glow.
+
+| Accent | Real World | Wired | Wired glow |
+|---|---|---|---|
+| Teal (default) | `#0D6A6E` | `#5FE0C0` | `rgba(95, 224, 192, 0.4)` |
+| Green | `#2E6B3F` | `#7EDB9B` | `rgba(126, 219, 155, 0.4)` |
+| Amber | `#8A5A00` | `#E5B45A` | `rgba(229, 180, 90, 0.4)` |
+| Violet | `#5C4185` | `#C2A8FF` | `rgba(194, 168, 255, 0.4)` |
+
+Signal red remains unchanged across all accents, and each accent keeps the
+same surface, ink and border palette. The original six theme IDs are the Teal
+variants; other accents append `-green`, `-amber` or `-violet`.
+
 The **Auto** variants package the same Balanced or CRT system as one theme
 whose semantic tokens switch under `@media (prefers-color-scheme: dark)`.
 
@@ -43,12 +59,13 @@ whose semantic tokens switch under `@media (prefers-color-scheme: dark)`.
    surfaces behind the tree and right pane, and on empty notes, never on the
    reading column; Balanced keeps the pane surfaces flat. The CRT frame
    brackets use `pointer-events: none` and sit below menus and dialogs.
-2. **Red is a scalpel, teal is the Wired.**
+2. **Red is a scalpel, accent is the Wired.**
    - Red: launcher brand mark, launcher register line, active tree bar and
      icon, active tab register line and icon, caret, focus ring, errors,
      destructive hover, user search highlight, current find result.
-   - Teal: links, primary buttons, selection, code-block spine and strings,
-     success ticks, active TOC/hover accents, CRT glow.
+   - Accent (Teal default; Green/Amber/Violet alternatives): links, primary
+     buttons, selection, code-block spine and strings, success ticks, active
+     TOC/hover accents, tree wires, CRT glow and pane grid.
    - Amber / blue / violet / green: warnings, info, secondary syntax and
      success. Syntax never uses red except for errors.
 3. **Square, printed, flat.** 2 px radii replace the Next theme's rounded
@@ -75,11 +92,11 @@ whose semantic tokens switch under `@media (prefers-color-scheme: dark)`.
 ## Palette and contrast
 
 `src/tokens.py` is the single source of truth. `scripts/check_contrast.py`
-parses the same tokens and checks **96 pairs** (48 per mode): body/muted/faint
+parses the same tokens and checks **384 pairs** (48 per mode × 4 accents): body/muted/faint
 text on editor, tree, launcher, raised surfaces, hover/active/selected states
 and inputs; red/teal/amber/blue/violet/green signals; label-on-fill pairs;
 selection, find and current-find highlights; 3:1 control borders and focus
-rings; and all 13 syntax colours on the code surface. All 96 pass on v1.1.0
+rings; and all 13 syntax colours on the code surface. All 384 pass on v1.2.0
 (see QA.md). Semi-transparent hover tints are composited over the editor
 surface for the check.
 
@@ -98,7 +115,7 @@ Starting token values:
 | `--lain-border` | `#C9C6BA` | `#243138` | Hairlines |
 | `--lain-border-strong` | `#7E7B70` | `#64767D` | Control borders (3:1) |
 | `--lain-red` / `--lain-focus` | `#B3261E` | `#FF5D5D` | Signal / focus |
-| `--lain-teal` | `#0D6A6E` | `#5FE0C0` | Wired / interaction |
+| `--lain-teal` | `#0D6A6E` | `#5FE0C0` | Accent (Teal shown); Green/Amber/Violet override |
 | `--lain-amber` | `#8A5A00` | `#E5B45A` | Warning / numbers |
 | `--lain-blue` | `#34558B` | `#8AB4F8` | Info / keywords, properties |
 | `--lain-violet` | `#5C4185` | `#C2A8FF` | Important / functions, meta |
@@ -239,6 +256,10 @@ neutral, errors red.
 - **Change colours or metadata:** edit `src/tokens.py`, then run
   `python3 scripts/build.py` and reinstall/paste the regenerated CSS. Fix any
   contrast failures with `python3 scripts/check_contrast.py`.
+- **Add an accent:** add an entry under `ACCENTS` in `src/tokens.py` with
+  `title`, `real` and `wired` override maps. `THEMES` automatically expands it
+  across all six structural variants with a suffixed ID and title; rebuild,
+  run contrast across all accents, and update the release bundle.
 - **Change a single installed theme without rebuilding:** every generated file
   starts with the `--lain-*` token block on `#trilium-app`. Editing those
   values cascades through the whole theme. For Auto, edit both the top block

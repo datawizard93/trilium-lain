@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Create the two QA fixture notes used by the screenshots and functional checks.
 
-Run after tests/install_to_instance.py; reuses its parent note ID from
-tests/installed_notes.json and rewrites tests/installed_notes.json with the
-fixture note IDs. Requires a local Trilium 0.109.x instance on :8080, demo
-content initialised, and tests/etapi_token.txt.
+Run after tests/install_to_instance.py. The fixtures live under their own
+"LAIN Fixtures" root note so the theme list stays collapsed in screenshots;
+tests/installed_notes.json is rewritten with the fixture IDs. Requires a local
+Trilium 0.109.x instance on :8080, demo content initialised, and
+tests/etapi_token.txt.
 """
 
 from __future__ import annotations
@@ -74,7 +75,22 @@ def etapi(method, path, data=None):
 
 def main():
     state = json.loads(STATE_FILE.read_text())
-    parent = state["parent"]
+    found_parent = etapi("GET", "/etapi/notes?search=" + urllib.parse.quote('note.title="LAIN Fixtures"'))["results"]
+    if found_parent:
+        parent = found_parent[0]["noteId"]
+    else:
+        parent = etapi(
+            "POST",
+            "/etapi/create-note",
+            {
+                "parentNoteId": "root",
+                "title": "LAIN Fixtures",
+                "type": "text",
+                "mime": "text/html",
+                "content": "<p>Disposable QA fixture notes for the LAIN theme family.</p>",
+            },
+        )["note"]["noteId"]
+    state["fixtures_parent"] = parent
     for key, title, ntype, mime, content in [
         ("fixture_text", "LAIN Fixture — Text", "text", "text/html", RICH_TEXT),
         ("fixture_code", "LAIN Fixture — Code", "code", "text/javascript", CODE),

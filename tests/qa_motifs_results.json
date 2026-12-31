@@ -7,7 +7,7 @@
   {
     "name": "wired-crt: nested tree wires aligned, terminated, active pulse",
     "ok": true,
-    "detail": "{\"nestedCount\": 24, \"rootBeforeContent\": \"none\", \"nestedBeforeContent\": \"\\\"\\\"\", \"afterContent\": \"\\\"\\\"\", \"mismatches\": [], \"activeWireAnim\": \"lain-wire-pulse\", \"activeWireFilter\": \"drop-shadow(rgba(95, 224, 192, 0.4) 0px 0px 4px)\", \"lastVisibleHeight\": \"21px\", \"lastVisibleBottom\": \"379px\", \"lastVisibleLiH\": 400}"
+    "detail": "{\"nestedCount\": 44, \"rootBeforeContent\": \"none\", \"nestedBeforeContent\": \"\\\"\\\"\", \"afterContent\": \"\\\"\\\"\", \"mismatches\": [], \"activeWireAnim\": \"lain-wire-pulse\", \"activeWireFilter\": \"drop-shadow(rgba(95, 224, 192, 0.4) 0px 0px 4px)\", \"lastVisibleHeight\": \"21px\", \"lastVisibleBottom\": \"99px\", \"lastVisibleLiH\": 120}"
   },
   {
     "name": "wired-crt: hovered tree wire pulses",
@@ -53,6 +53,11 @@
     "name": "auto-crt: OS dark gets Wired pane grid",
     "ok": true,
     "detail": "{\"bodyClass\": \"desktop heading-style-underline layout-vertical platform-linux dark-theme monospace-ligatures-disabled\", \"layers\": 5}"
+  },
+  {
+    "name": "wired-crt-green: accent retints glow + pane grid, red unchanged",
+    "ok": true,
+    "detail": "{\"accent\": \"#7EDB9B\", \"glow\": \"rgba(126, 219, 155, 0.4)\", \"red\": \"#FF5D5D\", \"layers\": 5, \"gridText\": \"repeating-linear-gradient(0deg, rgba(217, 227, 223, 0.055) 0px, rgba(217, 227, 223, 0.055) 1px, rgba(0, 0, 0, 0) 1px, rgba(0, 0, 0, 0) 3px), linear-gradient(to right, color(srgb 0.494118 0.858823 0.607843 / 0.11) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(color(srgb 0.494118 0.858823 0.607843 / 0.11) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(to right, color(srgb 0.494118 0.858823 0.607843 / 0.22) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(color(srgb 0.494118 0.858823 0.607843 / 0.22) 1px, rgba(0, 0, 0, 0) 1px)\"}"
   },
   {
     "name": "wired-crt: reduced-motion stops wire/hover motion",

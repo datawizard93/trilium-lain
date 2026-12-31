@@ -1,4 +1,4 @@
-# QA report — LAIN v1.1.0
+# QA report — LAIN v1.2.0
 
 **Test date:** 2026-12-31
 **Target:** Trilium 0.109.1 (Linux x64 server UI, `theme-next-light.css` /
@@ -10,29 +10,29 @@ custom rich-text fixture and a custom code fixture.
 
 Automated artifacts live next to this report:
 
-- `tests/contrast_report.txt` — WCAG pair audit (96 pairs).
+- `tests/contrast_report.txt` — WCAG pair audit (384 pairs across four accents).
 - `tests/verify_dist_report.txt` — CSS parser, token, label, font and icon
   archive checks.
 - `tests/qa_functional_results.json` / `tests/qa_functional_output.txt` —
-  23 live functional checks.
-- `tests/qa_motifs_results.json` / `tests/qa_motifs_output.txt` — 14 live
+  71 live functional checks.
+- `tests/qa_motifs_results.json` / `tests/qa_motifs_output.txt` — 15 live
   motif checks (Wired pane grid, tree wires, terminal windows, zen title,
-  options-dialog close, CRT motion).
+  options-dialog close, accent retint, CRT motion).
 - `tests/qa_icons_results.json` — all 96 icon glyphs measured in the browser.
-- `docs/screenshots/v1.1.0/` — 16 curated captures from the live 109.1 instance.
+- `docs/screenshots/v1.2.0/` — 19 curated captures from the live 109.1 instance.
 
 ## Summary
 
 | Area | Result |
 |---|---|
-| WCAG contrast audit (text, UI boundaries, focus, syntax) | **96 / 96 pairs pass** |
+| WCAG contrast audit (text, UI boundaries, focus, syntax across all four accents) | **384 / 384 pairs pass** |
 | Distribution structure / parse / licenses / tokens | **All checks pass** |
-| Functional checks (six themes, persistence, Auto OS follow, live switch, CRT guardrails, reduced motion, print, font fallback) | **23 / 23 pass** |
-| Motif checks (Wired CRT pane grid, tree wires, terminal titlebars/LEDs, options-dialog close, zen title header, hover/tree motion, reduced-motion and print guards) | **14 / 14 pass** |
+| Functional checks (24 themes/accent variants, persistence, Auto OS follow, live switch, CRT guardrails, reduced motion, print, font fallback) | **71 / 71 pass** |
+| Motif checks (Wired CRT pane grid, tree wires, terminal titlebars/LEDs, options-dialog close, zen title header, accent retint, hover/tree motion, reduced-motion and print guards) | **15 / 15 pass** |
 | Icon pack rendering (subset font, manifest, live CSS, browser) | **96 / 96 icons render** |
-| Import bundle ZIP | **Import verified** (parent, font note + label, six theme notes + labels restored) |
+| Import bundle ZIP | **Export + import verified** (parent, font note + label, 24 accent theme notes + labels) |
 | Icon pack ZIP | **Import verified** (JSON code note, `#iconPack=ln`, WOFF2 attachment, 96 generated CSS classes) |
-| Visual review | Desktop vertical, desktop horizontal, mobile, empty states, menus, options, collections, code note, rich text — all reviewed |
+| Visual review | Desktop vertical, desktop horizontal, mobile, empty states, menus, options, collections, code note, rich text, Green/Amber/Violet accents — all reviewed |
 
 ## Environment details
 
@@ -40,8 +40,10 @@ Automated artifacts live next to this report:
   port 8080, fresh data directory, demo content initialised.
 - Installed into the test vault with `tests/install_to_instance.py` (ETAPI):
   **LAIN Mono** file note with `#customResourceProvider=fonts/lain-mono.woff2`
-  and six CSS code notes with the documented `appTheme` / `appThemeBase`
-  labels.
+  and 24 CSS code notes (six structural variants × Teal/Green/Amber/Violet)
+  with the documented `appTheme` / `appThemeBase` labels.
+- Fixtures live under a separate **LAIN Fixtures** root note so screenshot
+  captures keep the **LAIN Theme** branch collapsed.
 - Fixtures: **LAIN Fixture — Text** (headings, paragraphs, inline code, link,
   reference link, user colour, highlight, quote, note/warning admonitions,
   lists, table, rule, embedded code block) and **LAIN Fixture — Code**
@@ -49,16 +51,16 @@ Automated artifacts live next to this report:
 - The custom resource font route returned `200 application/octet-stream`
   with the 22,496-byte WOFF2.
 
-## 1. Contrast — 96/96 pass
+## 1. Contrast — 384/384 pass
 
-`scripts/check_contrast.py` checks 48 pairs per mode against `src/tokens.py`.
-Semi-transparent hover tints are composited over the mode's editor ground.
-Pairs include:
+`scripts/check_contrast.py` checks 48 pairs per mode per accent against
+`src/tokens.py` (48 × 2 modes × 4 accents = 384). Semi-transparent hover
+tints are composited over the mode's editor ground. Pairs include:
 
 - primary, strong, muted and faint text across editor/tree/launcher/raised/
   menu/hover/active/selected/input surfaces;
 - red, teal, amber, blue, violet and green signals on their intended grounds;
-- labels on red/teal fills;
+- labels on red and accent fills;
 - selection, find and current-find highlight pairs;
 - control borders and focus rings at 3:1 against editor, input and raised
   surfaces;
@@ -71,35 +73,36 @@ Selected measured ratios (Real World / Wired):
 | Body text / editor | 14.53 / 14.47 |
 | Muted text / editor | 6.46 / 6.53 |
 | Signal red / editor | 5.78 / 6.31 |
-| Teal / editor | 5.62 / 11.67 |
+| Teal accent / editor | 5.62 / 11.67 |
 | Label on red fill | 6.26 / 6.40 |
 | Label on teal fill | 6.35 / 11.85 |
 | Control border / editor | 3.75 / 4.01 |
 | Syntax comment / code surface | 4.62 / 5.59 |
 | Syntax keyword / code surface | 6.02 / 9.15 |
 
-(Exact full output is in `tests/contrast_report.txt`.)
+(Selected Teal baseline ratios shown; Green, Amber and Violet accent pairs all
+pass too. Exact full output is in `tests/contrast_report.txt`.)
 
 ## 2. Distribution checks
 
 `scripts/verify_dist.py` (run with `.venv/bin/python`):
 
-- six theme files generated; IDs and note-title headers consistent; all
-  `appTheme` / `appThemeBase` values correct;
+- 24 theme files generated; IDs, titles, accents and note-title headers
+  consistent; all `appTheme` / `appThemeBase` values correct;
 - no `@import`, no `http(s)` URLs, no `appCss` label outside comments;
 - standalone font URL is `"/custom/fonts/lain-mono.woff2"`;
 - tinycss2 parses every stylesheet with zero qualified-rule, at-rule or
   declaration errors;
 - every referenced `--lain-*` token is defined; all required tokens exist in
-  each mode; Auto files contain `--theme-style-auto: true`,
-  `prefers-color-scheme: dark`, and both token sets;
+  each mode and accent; Auto files contain `--theme-style-auto: true`,
+  `prefers-color-scheme: dark`, and both accent-matched token sets;
 - Balanced files contain no `@keyframes lain-*` rules; CRT files contain all
   five keyframes (`lain-flicker`, `lain-ghost-shift`, `lain-window-boot`,
   `lain-hover-glitch`, `lain-wire-pulse`) plus reduced-motion and contrast
   guards;
-- output sizes (unminified): 105,637 / 105,612 bytes Balanced,
-  123,708 / 123,683 bytes CRT, 108,923 / 126,994 bytes Auto — all under the
-  132 KB budget (raised from 120 KB for v1.1.0 motifs);
+- output sizes (unminified): 105,635–127,057 bytes across the 24 themes
+  (Balanced ~105.6–109.0 KB, CRT ~123.7–127.1 KB) — all under the 132 KB
+  budget (raised from 120 KB for v1.1.0 motifs);
 - bundled font is byte-identical to pinned Departure Mono 1.500 and starts with
   `wOF2`; OFL and MIT license texts present;
 - icon pack manifest has 96 valid `ln-…` keys with non-empty glyph + terms,
@@ -108,22 +111,26 @@ Selected measured ratios (Real World / Wired):
   metadata declares a JSON code note, `#iconPack=ln` and the `font/woff2`
   attachment.
 
-## 3. Functional checks — 23/23 pass
+## 3. Functional checks — 71/71 pass
 
 `tests/qa_functional.py` runs against the live 109.1 instance:
 
-1. **All six themes install and apply** with the expected `data-theme-id`,
-   body scheme class, `--main-background-color`, `--theme-style`, base
-   stylesheet (`theme-next-light.css` / `theme-next-dark.css` / both for Auto)
-   and loaded LAIN Mono font.
-2. **Persistence:** every theme survives a reload.
-3. **Auto themes:**
-   - light default when OS is light, `--theme-style-auto: true`;
+1. **All 24 themes/accent variants install and apply** with the expected
+   `data-theme-id`, body scheme class, `--main-background-color`,
+   `--theme-style`, accent `--lain-teal` value, base stylesheet
+   (`theme-next-light.css` / `theme-next-dark.css` / both for Auto) and loaded
+   LAIN Mono font.
+2. **Persistence:** every theme/accent survives a reload with the same accent
+   token.
+3. **Auto themes (all four accents):**
+   - light default when OS is light, `--theme-style-auto: true` and the Real
+     World accent token;
    - flip OS `prefers-color-scheme` light → dark **without reload**: token
-     ground changes `#F3F1EA → #0C1114`, `--theme-style` changes to `dark`,
-     body gets `dark-theme` and the base dark stylesheet activates;
+     ground changes `#F3F1EA → #0C1114`, the accent token switches from its
+     Real World to Wired value, `--theme-style` changes to `dark`, body gets
+     `dark-theme` and the base dark stylesheet activates;
    - flip back dark → light live;
-   - persisted after reload in dark.
+   - persisted after reload in dark with the Wired accent token.
 4. **No console errors or failed requests** during the theme passes.
 5. **Live UI switch:** via Global menu → Theme → *LAIN // Wired — CRT*, the
    app switched from Real World Balanced to Wired CRT without a page reload
@@ -147,7 +154,7 @@ Selected measured ratios (Real World / Wired):
    Mono", "Roboto Mono", monospace`), the title remains laid out and the
    theme colours still apply.
 
-## 3b. Motif checks — 14/14 pass
+## 3b. Motif checks — 15/15 pass
 
 `tests/qa_motifs.py` runs against the live 109.1 instance:
 
@@ -182,10 +189,13 @@ Selected measured ratios (Real World / Wired):
     and hover produces no animation.
 11. **Auto CRT in OS dark:** body gets `dark-theme` and the five-layer Wired
     pane grid.
-12. **Reduced motion:** hover and tree-wire animation durations collapse to
+12. **Green accent CRT:** `lain-wired-crt-green` computes accent `#7EDB9B`,
+    glow `rgba(126, 219, 155, 0.4)`, red unchanged at `#FF5D5D`, and the
+    five-layer pane grid resolves to the green accent.
+13. **Reduced motion:** hover and tree-wire animation durations collapse to
     `1e-06s`.
-13. **Print:** dark pane grid is cleared (`background-image: none`).
-14. No console errors during the motif pass.
+14. **Print:** dark pane grid is cleared (`background-image: none`).
+15. No console errors during the motif pass.
 
 ## 4. Icon pack verification
 
@@ -203,17 +213,17 @@ Selected measured ratios (Real World / Wired):
   `font/woff2` attachment (15,356 bytes). `/api/icon-packs.css` then contained
   96 `.ln-…` rules; the pack appeared as the second pack in the live icon
   picker (*“Search 1731 icons across 2 packs”*; Boxicons 1635 + LAIN 96).
-- **Bundle import test:** importing
-  `dist/releases/lain-trilium-theme-1.1.0-trilium-import.zip` with
-  `safeImport=false` created a **LAIN Theme** text note containing
-  **LAIN Mono** (`file/application/octet-stream`,
-  `customResourceProvider=fonts/lain-mono.woff2`) and the six CSS code notes
-  with the exact `appTheme` / `appThemeBase` labels. Temporary QA notes were
-  deleted afterwards.
+- **Bundle export/import:** `dist/releases/lain-trilium-theme-1.2.0-trilium-import.zip`
+  contains the **LAIN Theme** parent, **LAIN Mono** (`file/application/octet-stream`,
+  `customResourceProvider=fonts/lain-mono.woff2`) and all 24 CSS code notes
+  with exact `appTheme` / `appThemeBase` labels. Every CSS payload is
+  byte-identical to `dist/themes/`, and a live import through
+  `POST /api/notes/:parent/notes-import` with `safeImport=false` returned
+  HTTP 200. Temporary QA notes were deleted afterwards.
 
 ## 5. Visual review matrix
 
-Captured from live Trilium 0.109.1 in `docs/screenshots/v1.1.0/`:
+Captured from live Trilium 0.109.1 in `docs/screenshots/v1.2.0/`:
 
 | # | File | What it covers |
 |---|---|---|
@@ -226,13 +236,16 @@ Captured from live Trilium 0.109.1 in `docs/screenshots/v1.1.0/`:
 | 07 | `07-wired-balanced-code.png` | Code note with LAIN syntax palette and mono gutter |
 | 08 | `08-wired-calendar.png` | Calendar collection (FullCalendar palette bridge) |
 | 09 | `09-wired-options.png` | Options dialog / Appearance page (stock button-only modal header preserved) |
-| 10 | `10-theme-menu.png` | Global menu + Theme submenu listing all six LAIN entries |
+| 10 | `10-theme-menu.png` | Global menu + Theme submenu listing all 24 LAIN entries across four accents |
 | 11 | `11-auto-balanced-dark.png` | Auto Balanced switched to dark by emulated OS |
 | 12 | `12-wired-balanced-horizontal.png` | Horizontal launcher layout |
 | 13 | `13-wired-balanced-mobile.png` | Mobile 390×844 layout |
 | 14 | `14-lain-font-and-icons.png` | Departure Mono specimen + 12 optional icon samples |
 | 15 | `15-wired-balanced-zen.png` | Zen mode: minimal chrome with sticky title row restored |
 | 16 | `16-wired-crt-command-palette.png` | Wired CRT `/` command palette with terminal title strip |
+| 17 | `17-wired-crt-green.png` | Wired CRT with Green accent (glow, grid, wires, links, selection) |
+| 18 | `18-wired-crt-amber.png` | Wired CRT with Amber accent |
+| 19 | `19-wired-crt-violet.png` | Wired CRT with Violet accent |
 
 Also manually reviewed in the live session: quick-search results with their
 terminal title strip, standard dialog titlebar LEDs, the Options dialog's
@@ -270,7 +283,7 @@ Additional checks during screenshot generation and exploration:
   pseudo-elements or shadows). A raw headless `page.pdf()` of the app window
   still contains app chrome because Trilium does not hide its shell in
   `@media print`; it is not evidence of the app's own Print Note output and is
-  not shipped in `docs/screenshots/v1.1.0/`.
+  not shipped in `docs/screenshots/v1.2.0/`.
 - **Not themed by design:** slide/presentation frames, PDF.js viewer canvas,
   share pages, setup and pre-login screens.
 - **Auto themes** follow the OS; Trilium's options page states that colour

@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-from tokens import FONT_FILE, FONT_ROUTE, THEMES, VERSION, full_tokens  # noqa: E402
+from tokens import ACCENTS, FONT_FILE, FONT_ROUTE, THEMES, VERSION, full_tokens  # noqa: E402
 
 errors: list[str] = []
 warnings: list[str] = []
@@ -85,9 +85,13 @@ def check_css(theme: dict, path: Path):
     missing = referenced - defined
     if missing:
         fail(f"{tid}: undefined LAIN tokens referenced: {sorted(missing)[:8]}")
-    expected = {f"--lain-{k}" for k in full_tokens("real" if theme["mode"] != "wired" else "wired")}
+    accent = theme.get("accent", "teal")
+    if accent not in ACCENTS:
+        fail(f"{tid}: unknown accent {accent}")
+        accent = "teal"
+    expected = {f"--lain-{k}" for k in full_tokens("real" if theme["mode"] != "wired" else "wired", accent)}
     if theme["mode"] == "auto":
-        expected |= {f"--lain-{k}" for k in full_tokens("wired")}
+        expected |= {f"--lain-{k}" for k in full_tokens("wired", accent)}
         if "prefers-color-scheme: dark" not in bare:
             fail(f"{tid}: Auto theme has no prefers-color-scheme: dark block")
         if "--theme-style-auto: true" not in bare:
@@ -122,19 +126,20 @@ def check_css(theme: dict, path: Path):
 
 def main() -> int:
     # tokens sanity
-    for mode, prefix in (("real", "real"), ("wired", "wired")):
-        t = full_tokens(mode)
-        for key in ("bg", "fg", "fg-muted", "red", "teal", "focus", "border-strong", "syn-keyword", "wordmark"):
-            if key not in t:
-                fail(f"token {mode}.{key} missing from src/tokens.py")
+    for accent in ACCENTS:
+        for mode in ("real", "wired"):
+            t = full_tokens(mode, accent)
+            for key in ("bg", "fg", "fg-muted", "red", "teal", "focus", "border-strong", "syn-keyword", "syn-string", "wordmark"):
+                if key not in t:
+                    fail(f"token {mode}.{key} ({accent}) missing from src/tokens.py")
 
     manifest_path = ROOT / "dist" / "themes" / "manifest.json"
     if not manifest_path.exists():
         print("ERROR: dist/themes/manifest.json missing. Run scripts/build.py first.", file=sys.stderr)
         return 1
     manifest = json.loads(manifest_path.read_text())
-    if len(manifest["themes"]) != 6:
-        fail(f"expected 6 themes in manifest, found {len(manifest['themes'])}")
+    if len(manifest["themes"]) != len(THEMES):
+        fail(f"expected {len(THEMES)} themes in manifest, found {len(manifest['themes'])}")
     seen_ids = set()
     for theme in manifest["themes"]:
         if theme["id"] in seen_ids:
@@ -144,6 +149,15 @@ def main() -> int:
         if not path.exists():
             fail(f"missing theme file {path}")
             continue
+        if theme.get("accent") not in ACCENTS:
+            fail(f"{theme['id']}: manifest accent metadata missing or invalid")
+        prev = next((t for t in THEMES if t["id"] == theme["id"]), None)
+        if prev is None:
+            fail(f"{theme['id']}: not present in src/tokens.py THEMES")
+        else:
+            for key in ("title", "mode", "intensity", "base", "fixed", "accent"):
+                if theme.get(key) != prev.get(key):
+                    fail(f"{theme['id']}: manifest {key} does not match src/tokens.py")
         css = check_css(theme, path)
         if theme["bytes"] != len(css.encode()):
             fail(f"{theme['id']}: manifest byte count stale")

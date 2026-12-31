@@ -11,18 +11,18 @@ same files live under `dist/`.
 
 ## Option A — Import the bundle (recommended)
 
-`dist/releases/lain-trilium-theme-1.1.0-trilium-import.zip` is a clean Trilium
-note export containing a parent note **LAIN Theme**, the font note and the six
-theme notes.
+`dist/releases/lain-trilium-theme-1.2.0-trilium-import.zip` is a clean Trilium
+note export containing a parent note **LAIN Theme**, the font note and 24
+theme notes across four accents.
 
 1. In Trilium, create or pick a note where the theme notes should live.
 2. Right-click that note → **Import into note** (or **Import** in the note
    menu).
-3. Choose `lain-trilium-theme-1.1.0-trilium-import.zip`.
+3. Choose `lain-trilium-theme-1.2.0-trilium-import.zip`.
 4. **Uncheck “Safe import”.** Trilium's ZIP importer treats imported notes
    conservatively in safe mode (it disables custom CSS/icon packs); LAIN's
    bundle contains only CSS text, a font file and a text note. If you want to
-   inspect it first, it is a plain ZIP with `!!!meta.json`, an HTML note, six
+   inspect it first, it is a plain ZIP with `!!!meta.json`, an HTML note, 24
    `.css` files and one `.bin` font file — no scripts.
 5. Import, then press `Ctrl+R` (or reload the desktop app).
 6. Open **Menu → Options → Appearance → Theme**, or **Global menu → Theme**,
@@ -32,10 +32,11 @@ You should now have a **LAIN Theme** note containing:
 
 - **LAIN Mono** — a file note carrying
   `#customResourceProvider=fonts/lain-mono.woff2` (the Departure Mono WOFF2),
-- six code notes labelled `#appTheme` / `#appThemeBase` named
-  **LAIN // Real World — Balanced**, **LAIN // Wired — Balanced**,
+- 24 code notes labelled `#appTheme` / `#appThemeBase`: the six structural
+  themes **LAIN // Real World — Balanced**, **LAIN // Wired — Balanced**,
   **LAIN // Real World — CRT**, **LAIN // Wired — CRT**,
-  **LAIN // Auto — Balanced** and **LAIN // Auto — CRT**.
+  **LAIN // Auto — Balanced** and **LAIN // Auto — CRT** (Teal, original IDs),
+  plus their **— Green**, **— Amber** and **— Violet** variants (suffixed IDs).
 
 ### Verify the font route
 
@@ -63,7 +64,7 @@ some themes.
    - value: `fonts/lain-mono.woff2`
 3. Verify the URL above returns the font. The note must not be protected.
 
-All six themes reference the same route. One font note is enough.
+All 24 themes reference the same route. One font note is enough.
 
 ### 2. Create the theme notes
 
@@ -79,6 +80,21 @@ labels (attributes → labels):
 | `lain-wired-crt.css` | LAIN // Wired — CRT | `lain-wired-crt` | `next-dark` |
 | `lain-auto-balanced.css` | LAIN // Auto — Balanced | `lain-auto-balanced` | `next` |
 | `lain-auto-crt.css` | LAIN // Auto — CRT | `lain-auto-crt` | `next` |
+
+That table covers the original **Teal** themes. The additional accent
+families use the same six structural files with an accent suffix on filenames,
+note titles and `appTheme` labels:
+
+| Accent | ID suffix | Example CSS file | Example `appTheme` | Accent colors (Real / Wired) |
+|---|---|---|---|---|
+| Teal | *(none)* | `lain-wired-crt.css` | `lain-wired-crt` | `#0D6A6E` / `#5FE0C0` |
+| Green | `-green` | `lain-wired-crt-green.css` | `lain-wired-crt-green` | `#2E6B3F` / `#7EDB9B` |
+| Amber | `-amber` | `lain-wired-crt-amber.css` | `lain-wired-crt-amber` | `#8A5A00` / `#E5B45A` |
+| Violet | `-violet` | `lain-wired-crt-violet.css` | `lain-wired-crt-violet` | `#5C4185` / `#C2A8FF` |
+
+For non-teal accents, append ` — Green` / `— Amber` / `— Violet` to the
+suggested note title, and keep the matching `-green` / `-amber` / `-violet`
+suffix on the `appTheme` label.
 
 Important:
 
@@ -196,8 +212,8 @@ requests.
 ## Uninstalling
 
 - Select a built-in theme (for example **Modern**) in Appearance.
-- Delete the six LAIN theme notes and, if unused, the **LAIN Mono** note and
-  the **LAIN Icons** note. No files outside your Trilium database were
+- Delete the LAIN theme notes you installed and, if unused, the **LAIN Mono**
+  note and the **LAIN Icons** note. No files outside your Trilium database were
   changed.
 
 ## Troubleshooting

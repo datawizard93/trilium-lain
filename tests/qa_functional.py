@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Functional QA against a live Trilium 0.109.1 test instance.
 
-Covers: six theme installs, persistence, base stylesheet selection, live UI
-switching, Auto OS-follow + live OS flip, font route + fallback, CRT
+Covers: every theme/accent install, persistence, base stylesheet selection,
+live UI switching, Auto OS-follow + live OS flip, font route + fallback, CRT
 guardrails, reduced-motion, contrast settings, and print/PDF colours.
 
 Requires: local test server on :8080, tests/auth.json, tests/installed_notes.json,
@@ -12,24 +12,29 @@ tests/etapi_token.txt and the generated themes installed (tests/install_to_insta
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+from tokens import THEMES, full_tokens  # noqa: E402
+
 BASE = "http://127.0.0.1:8080"
 STATE = json.loads((ROOT / "tests" / "installed_notes.json").read_text())
 FIXTURE = STATE["fixture_text"]
 AUTH = str(ROOT / "tests" / "auth.json")
 
-EXPECT = {
-    "lain-real-balanced": ("light", "#F3F1EA", "theme-next-light.css"),
-    "lain-wired-balanced": ("dark", "#0C1114", "theme-next-dark.css"),
-    "lain-real-crt": ("light", "#F3F1EA", "theme-next-light.css"),
-    "lain-wired-crt": ("dark", "#0C1114", "theme-next-dark.css"),
-    "lain-auto-balanced": ("auto", None, "theme-next-"),
-    "lain-auto-crt": ("auto", None, "theme-next-"),
-}
+EXPECT = {}
+for _theme in THEMES:
+    if _theme["mode"] == "real":
+        _base = ("light", "#F3F1EA", "theme-next-light.css")
+    elif _theme["mode"] == "wired":
+        _base = ("dark", "#0C1114", "theme-next-dark.css")
+    else:
+        _base = ("auto", None, "theme-next-")
+    EXPECT[_theme["id"]] = (*_base, _theme["accent"])
 
 results: list[tuple[str, bool, str]] = []
 
@@ -64,6 +69,7 @@ def page_info(page):
             bodyClass: document.body.className,
             bg: s.getPropertyValue('--main-background-color').trim(),
             lainBg: s.getPropertyValue('--lain-bg').trim(),
+            accent: s.getPropertyValue('--lain-teal').trim(),
             style: s.getPropertyValue('--theme-style').trim(),
             auto: s.getPropertyValue('--theme-style-auto').trim(),
             links: Array.from(document.querySelectorAll('link[data-theme-stylesheet]')).map(l => l.getAttribute('href') || ''),
@@ -107,8 +113,10 @@ def main() -> int:
         # ensure desktop/vertical QA defaults
         put_options(page, {"layoutOrientation": "vertical"})
 
-        # 1. Install / select / persist every theme
-        for theme, (expected_style, expected_bg, base_part) in EXPECT.items():
+        # 1. Install / select / persist every theme and accent
+        for theme, (expected_style, expected_bg, base_part, accent) in EXPECT.items():
+            light_accent = full_tokens("real", accent)["teal"]
+            dark_accent = full_tokens("wired", accent)["teal"]
             put_options(page, {"theme": theme})
             open_fixture(page)
             info = page_info(page)
@@ -117,36 +125,60 @@ def main() -> int:
                 page.wait_for_timeout(600)
                 info = page_info(page)
                 base_ok = any(base_part in l for l in info["links"]) and any("theme-next-dark.css" in l for l in info["links"])
-                mode_ok = info["style"] == "light" and info["bg"] == "#F3F1EA" and info["auto"] == "true"
+                mode_ok = (
+                    info["style"] == "light"
+                    and info["bg"] == "#F3F1EA"
+                    and info["accent"].upper() == light_accent
+                    and info["auto"] == "true"
+                )
                 check(f"{theme}: auto base + light default", base_ok and mode_ok, json.dumps(info))
                 # live OS flip to dark without reload
                 page.emulate_media(color_scheme="dark")
                 page.wait_for_timeout(700)
                 dark = page_info(page)
-                dark_ok = dark["style"] == "dark" and dark["bg"] == "#0C1114" and "dark-theme" in dark["bodyClass"]
+                dark_ok = (
+                    dark["style"] == "dark"
+                    and dark["bg"] == "#0C1114"
+                    and dark["accent"].upper() == dark_accent
+                    and "dark-theme" in dark["bodyClass"]
+                )
                 check(f"{theme}: follows OS light -> dark live", dark_ok, json.dumps(dark))
                 page.emulate_media(color_scheme="light")
                 page.wait_for_timeout(700)
                 back = page_info(page)
-                check(f"{theme}: follows OS dark -> light live", back["style"] == "light" and back["bg"] == "#F3F1EA", json.dumps(back))
+                check(
+                    f"{theme}: follows OS dark -> light live",
+                    back["style"] == "light" and back["bg"] == "#F3F1EA" and back["accent"].upper() == light_accent,
+                    json.dumps(back),
+                )
                 # persistence
                 page.emulate_media(color_scheme="dark")
                 reload_fixture(page)
                 persisted = page_info(page)
-                check(f"{theme}: applies in dark after reload + persists", persisted["theme"] == theme and persisted["bg"] == "#0C1114", persisted["theme"] or "none")
+                check(
+                    f"{theme}: applies in dark after reload + persists",
+                    persisted["theme"] == theme and persisted["bg"] == "#0C1114" and persisted["accent"].upper() == dark_accent,
+                    persisted["theme"] or "none",
+                )
                 page.emulate_media(color_scheme="light")
             else:
+                expected_accent = light_accent if expected_style == "light" else dark_accent
                 ok = (
                     info["theme"] == theme
                     and info["style"] == expected_style
                     and info["bg"] == expected_bg
+                    and info["accent"].upper() == expected_accent
                     and any(base_part in l for l in info["links"])
                     and info["fontLoaded"]
                 )
                 check(f"{theme}: install, base, variables, font", ok, json.dumps(info))
                 reload_fixture(page)
                 persisted = page_info(page)
-                check(f"{theme}: persists after reload", persisted["theme"] == theme and persisted["bg"] == expected_bg, persisted["theme"] or "none")
+                check(
+                    f"{theme}: persists after reload",
+                    persisted["theme"] == theme and persisted["bg"] == expected_bg and persisted["accent"].upper() == expected_accent,
+                    persisted["theme"] or "none",
+                )
         check("no console errors during theme passes", not console_errors, "; ".join(console_errors[:3]))
         check("no failed requests during theme passes", not failed_requests, "; ".join(failed_requests[:3]))
 
@@ -157,7 +189,9 @@ def main() -> int:
         page.wait_for_timeout(500)
         page.locator(".dropdown-menu.show .dropdown-item", has_text="Theme").first.hover()
         page.wait_for_timeout(600)
-        target = page.locator(".dropdown-menu.show .dropdown-item", has_text="LAIN // Wired — CRT").last
+        target = page.locator(".dropdown-menu.show .dropdown-item").filter(
+            has_text=re.compile(r"^LAIN // Wired — CRT$")
+        )
         target.click()
         try:
             wait_theme(page, "lain-wired-crt", timeout=6000)

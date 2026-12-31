@@ -1,10 +1,28 @@
-checked lain-real-balanced: 105,637 bytes, 2,919 CSS lines
-checked lain-wired-balanced: 105,612 bytes, 2,919 CSS lines
-checked lain-real-crt: 123,708 bytes, 3,361 CSS lines
-checked lain-wired-crt: 123,683 bytes, 3,361 CSS lines
-checked lain-auto-balanced: 108,923 bytes, 3,006 CSS lines
-checked lain-auto-crt: 126,994 bytes, 3,448 CSS lines
+checked lain-real-balanced: 105,660 bytes, 2,919 CSS lines
+checked lain-wired-balanced: 105,635 bytes, 2,919 CSS lines
+checked lain-real-crt: 123,731 bytes, 3,361 CSS lines
+checked lain-wired-crt: 123,706 bytes, 3,361 CSS lines
+checked lain-auto-balanced: 108,946 bytes, 3,006 CSS lines
+checked lain-auto-crt: 127,017 bytes, 3,448 CSS lines
+checked lain-real-balanced-green: 105,691 bytes, 2,919 CSS lines
+checked lain-wired-balanced-green: 105,672 bytes, 2,919 CSS lines
+checked lain-real-crt-green: 123,762 bytes, 3,361 CSS lines
+checked lain-wired-crt-green: 123,743 bytes, 3,361 CSS lines
+checked lain-auto-balanced-green: 108,981 bytes, 3,006 CSS lines
+checked lain-auto-crt-green: 127,052 bytes, 3,448 CSS lines
+checked lain-real-balanced-amber: 105,689 bytes, 2,919 CSS lines
+checked lain-wired-balanced-amber: 105,668 bytes, 2,919 CSS lines
+checked lain-real-crt-amber: 123,760 bytes, 3,361 CSS lines
+checked lain-wired-crt-amber: 123,739 bytes, 3,361 CSS lines
+checked lain-auto-balanced-amber: 108,975 bytes, 3,006 CSS lines
+checked lain-auto-crt-amber: 127,046 bytes, 3,448 CSS lines
+checked lain-real-balanced-violet: 105,696 bytes, 2,919 CSS lines
+checked lain-wired-balanced-violet: 105,677 bytes, 2,919 CSS lines
+checked lain-real-crt-violet: 123,767 bytes, 3,361 CSS lines
+checked lain-wired-crt-violet: 123,748 bytes, 3,361 CSS lines
+checked lain-auto-balanced-violet: 108,986 bytes, 3,006 CSS lines
+checked lain-auto-crt-violet: 127,057 bytes, 3,448 CSS lines
 checked font: 22,496 bytes (Departure Mono 1.500, OFL 1.1)
 checked icon pack: 96 icons, 96 cmap entries, 18,756 byte zip
 
-All distribution checks passed (v1.1.0).
+All distribution checks passed (v1.2.0).

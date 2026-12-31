@@ -1,19 +1,24 @@
 # LAIN — a Serial Experiments Lain inspired theme family for Trilium
 
-Two worlds, two intensities, one design system. Built for **Trilium 0.109.x**
-with the modern `next` theme engine.
+Two worlds, two intensities, four accents, one design system. Built for
+**Trilium 0.109.x** with the modern `next` theme engine.
 
-![LAIN // Wired — CRT](docs/screenshots/v1.1.0/04-wired-crt-text.png)
+![LAIN // Wired — CRT](docs/screenshots/v1.2.0/04-wired-crt-text.png)
 
 **Real World** is daylight: warm paper, faded beige monitor plastic, ink-black
 text, and a signal-red register mark. **Wired** is the screen at night:
-blue-black CRT glass, phosphor teal, cool off-white ink, and the same red mark
+blue-black CRT glass, phosphor accent (teal by default), cool off-white ink, and the same red mark
 keeping track of where you are. **Balanced** is a quiet daily driver. **CRT**
 adds scanlines, phosphor glow, registration brackets, a flickering brand mark,
 a Wired pane grid, live tree-wire pulses, terminal-window motion and a
 glitching mode name — all kept out of your reading column. Both intensities
 join the file tree with twisted-pair directory wires, and dialogs, `/` command
 palettes and search popups wear terminal titlebars.
+
+Every structural theme ships with four accent palettes: **Teal** (the default),
+**Green**, **Amber**, and **Violet**. The accent drives links, primary buttons,
+tree wires, selection, code strings and — in Wired — the CRT glow, pane grid and
+empty-state ghost; signal red stays reserved for focus, errors and active marks.
 
 Looks best with Horizontal launcher bar orientation enabled.
 
@@ -22,7 +27,7 @@ Looks best with Horizontal launcher bar orientation enabled.
 
 ## What's in the box
 
-| Theme (shown in Trilium) | Theme ID | Mode | Base | Intensity |
+| Base theme (shown in Trilium) | Base theme ID | Mode | Base | Intensity |
 |---|---|---|---|---|
 | LAIN // Real World — Balanced | `lain-real-balanced` | Fixed light | `next-light` | Balanced |
 | LAIN // Wired — Balanced | `lain-wired-balanced` | Fixed dark | `next-dark` | Balanced |
@@ -31,18 +36,31 @@ Looks best with Horizontal launcher bar orientation enabled.
 | LAIN // Auto — Balanced | `lain-auto-balanced` | Follows OS | `next` | Balanced |
 | LAIN // Auto — CRT | `lain-auto-crt` | Follows OS | `next` | CRT / Glitch |
 
-- **Six self-contained CSS themes** in `dist/themes/` (~104–126 KB each,
-  unminified, no imports, no remote requests).
+Each base theme ships in four accents:
+
+| Accent | ID suffix | Real World accent | Wired accent | Example ID |
+|---|---|---|---|---|
+| **Teal** (default) | *(none)* | `#0D6A6E` | `#5FE0C0` | `lain-wired-crt` |
+| **Green** | `-green` | `#2E6B3F` | `#7EDB9B` | `lain-wired-crt-green` |
+| **Amber** | `-amber` | `#8A5A00` | `#E5B45A` | `lain-wired-crt-amber` |
+| **Violet** | `-violet` | `#5C4185` | `#C2A8FF` | `lain-wired-crt-violet` |
+
+The original six IDs are Teal for backwards compatibility. Non-teal variants
+append the accent to both the ID and the displayed title, for example
+`LAIN // Wired — CRT — Green`.
+
+- **24 self-contained CSS themes** in `dist/themes/` (six structural variants
+  × four accents; ~105–127 KB each, unminified, no imports, no remote requests).
 - **Bundled font** — Departure Mono 1.500 (SIL OFL 1.1), served through a
   Trilium custom resource provider as `/custom/fonts/lain-mono.woff2`.
 - **Optional icon pack** — LAIN Icons: 96 outline glyphs curated from Tabler
   Icons 3.65.0 (MIT), built as a 15 KB WOFF2 subset and packaged as a
   Trilium-importable ZIP in `dist/icon-pack/`.
 - **One-step import bundle** —
-  `dist/releases/lain-trilium-theme-1.1.0-trilium-import.zip` contains the
-  font note and all six themes inside a "LAIN Theme" parent note.
+  `dist/releases/lain-trilium-theme-1.2.0-trilium-import.zip` contains the
+  font note and all 24 accent themes inside a "LAIN Theme" parent note.
 - **Docs** — installation, design notes, QA evidence, third-party notices, and
-  sixteen screenshots in `docs/screenshots/v1.1.0/`.
+  nineteen screenshots in `docs/screenshots/v1.2.0/`.
 
 ## Quick start
 
@@ -52,10 +70,10 @@ the icon pack instructions are in **[INSTALL.md](INSTALL.md)**.
 1. In Trilium, create or pick a note to hold themes (for example a new note
    called **LAIN Theme**).
 2. Right-click it → **Import into note**, choose
-   `dist/releases/lain-trilium-theme-1.1.0-trilium-import.zip`, uncheck
+   `dist/releases/lain-trilium-theme-1.2.0-trilium-import.zip`, uncheck
    **Safe import**, and import.
 3. Press `Ctrl+R` to refresh. Open **Menu → Options → Appearance → Theme** (or
-   **Global menu → Theme**) and pick one of the six **LAIN // …** entries.
+   **Global menu → Theme**) and pick any of the 24 **LAIN // …** entries.
 4. Confirm the font note **LAIN Mono** carries
    `#customResourceProvider=fonts/lain-mono.woff2`. Without it monospace text
    falls back to your system monospace font — everything else still works.
@@ -67,22 +85,26 @@ to add the **LAIN Icons** pack to the note-icon picker.
 
 | Real World — Balanced | Wired — Balanced |
 |---|---|
-| ![Real World Balanced](docs/screenshots/v1.1.0/01-real-world-balanced-text.png) | ![Wired Balanced](docs/screenshots/v1.1.0/02-wired-balanced-text.png) |
+| ![Real World Balanced](docs/screenshots/v1.2.0/01-real-world-balanced-text.png) | ![Wired Balanced](docs/screenshots/v1.2.0/02-wired-balanced-text.png) |
 | **Real World — CRT** | **Wired — CRT** |
-| ![Real World CRT](docs/screenshots/v1.1.0/03-real-world-crt-text.png) | ![Wired CRT](docs/screenshots/v1.1.0/04-wired-crt-text.png) |
+| ![Real World CRT](docs/screenshots/v1.2.0/03-real-world-crt-text.png) | ![Wired CRT](docs/screenshots/v1.2.0/04-wired-crt-text.png) |
 | **Real World CRT — empty state** | **Wired CRT — empty state** |
-| ![Real World CRT empty state](docs/screenshots/v1.1.0/05-real-world-crt-empty.png) | ![Wired CRT empty state](docs/screenshots/v1.1.0/06-wired-crt-empty.png) |
+| ![Real World CRT empty state](docs/screenshots/v1.2.0/05-real-world-crt-empty.png) | ![Wired CRT empty state](docs/screenshots/v1.2.0/06-wired-crt-empty.png) |
 
-More: [Wired code note](docs/screenshots/v1.1.0/07-wired-balanced-code.png) ·
-[calendar](docs/screenshots/v1.1.0/08-wired-calendar.png) ·
-[options dialog](docs/screenshots/v1.1.0/09-wired-options.png) ·
-[theme menu](docs/screenshots/v1.1.0/10-theme-menu.png) ·
-[Auto following dark OS](docs/screenshots/v1.1.0/11-auto-balanced-dark.png) ·
-[horizontal layout](docs/screenshots/v1.1.0/12-wired-balanced-horizontal.png) ·
-[mobile](docs/screenshots/v1.1.0/13-wired-balanced-mobile.png) ·
-[font + icon pack specimen](docs/screenshots/v1.1.0/14-lain-font-and-icons.png) ·
-[zen mode](docs/screenshots/v1.1.0/15-wired-balanced-zen.png) ·
-[`/` command palette](docs/screenshots/v1.1.0/16-wired-crt-command-palette.png).
+More: [Wired code note](docs/screenshots/v1.2.0/07-wired-balanced-code.png) ·
+[calendar](docs/screenshots/v1.2.0/08-wired-calendar.png) ·
+[options dialog](docs/screenshots/v1.2.0/09-wired-options.png) ·
+[theme menu](docs/screenshots/v1.2.0/10-theme-menu.png) ·
+[Auto following dark OS](docs/screenshots/v1.2.0/11-auto-balanced-dark.png) ·
+[horizontal layout](docs/screenshots/v1.2.0/12-wired-balanced-horizontal.png) ·
+[mobile](docs/screenshots/v1.2.0/13-wired-balanced-mobile.png) ·
+[font + icon pack specimen](docs/screenshots/v1.2.0/14-lain-font-and-icons.png) ·
+[zen mode](docs/screenshots/v1.2.0/15-wired-balanced-zen.png) ·
+[`/` command palette](docs/screenshots/v1.2.0/16-wired-crt-command-palette.png).
+
+Accent previews (Wired CRT): [Green](docs/screenshots/v1.2.0/17-wired-crt-green.png) ·
+[Amber](docs/screenshots/v1.2.0/18-wired-crt-amber.png) ·
+[Violet](docs/screenshots/v1.2.0/19-wired-crt-violet.png).
 
 ## Design in one minute
 
@@ -101,8 +123,9 @@ More: [Wired code note](docs/screenshots/v1.1.0/07-wired-balanced-code.png) ·
   sticky title row reappears with the note icon and editable title.
 - **Red is a scalpel.** Signal red marks the active note, active tab, caret,
   focus, errors and the brand mark — not ordinary content.
-- **Teal is the Wired.** Deep teal (Real World) or phosphor teal (Wired) drives
-  links, primary actions, code strings and selection.
+- **Accent is the Wired.** Teal (default), Green, Amber or Violet drives links,
+  primary actions, tree wires, code strings and selection; Wired CRT also
+  paints its glow, pane grid and empty-state ghost with the accent.
 - **Departure Mono as accent.** A pixel/terminal monospace for tabs, status
   bar, metadata, shortcuts, code language tags and empty-state labels. Body
   copy stays in Inter or your chosen Trilium font.
@@ -119,19 +142,19 @@ lain-trilium-theme/
     tokens.py                 # single source of truth for colour + theme matrix
     styles/                   # CSS partials: base, chrome, controls, content, code…
   scripts/
-    build.py                  # tokens + partials → six standalone CSS themes
+    build.py                  # tokens + partials → 24 standalone CSS themes
     build_icons.py            # curated Tabler subset → WOFF2 + manifest + ZIP
-    check_contrast.py         # WCAG contrast audit of tokens (96 pairs)
+    check_contrast.py         # WCAG contrast audit of tokens (384 pairs)
     verify_dist.py            # CSS parse, labels, tokens, assets, ZIP structure
     package_release.py        # assembles dist/releases/lain-trilium-theme-<ver>.zip
   vendor/                     # pinned upstream font / Tabler assets (dev only)
   icon-pack/icons.json        # curated 96-icon list with display names + aliases
   dist/
-    themes/                   # six CSS files + manifest.json
+    themes/                   # 24 CSS files + manifest.json
     fonts/                    # lain-mono.woff2 + OFL license
     icon-pack/                # manifest, subset WOFF2, LAIN-Icons.zip, licenses
     releases/                 # import bundle + full release archive
-  docs/screenshots/v1.1.0/  # curated screenshots from live Trilium 0.109.1
+  docs/screenshots/v1.2.0/   # curated screenshots from live Trilium 0.109.1
   tests/                      # QA scripts, fixture content, screenshots capture, evidence JSON
   requirements-dev.txt        # fonttools, brotli, tinycss2, playwright
 ```
@@ -158,7 +181,7 @@ python3 scripts/check_contrast.py   # WCAG audit of src/tokens.py (stdlib only)
 #   .venv/bin/python tests/qa_icons.py
 #   .venv/bin/python tests/make_screenshots.py
 #   .venv/bin/python tests/make_import_bundle.py
-.venv/bin/python scripts/package_release.py  # dist/releases/lain-trilium-theme-1.1.0.zip
+.venv/bin/python scripts/package_release.py  # dist/releases/lain-trilium-theme-1.2.0.zip
 ```
 
 The generated CSS is deliberately readable rather than minified: Trilium
