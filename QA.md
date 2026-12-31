@@ -19,7 +19,7 @@ Automated artifacts live next to this report:
   motif checks (Wired pane grid, tree wires, terminal windows, zen title,
   options-dialog close, CRT motion).
 - `tests/qa_icons_results.json` — all 96 icon glyphs measured in the browser.
-- `docs/screenshots/` — 16 curated captures from the live 109.1 instance.
+- `docs/screenshots/v1.1.0/` — 16 curated captures from the live 109.1 instance.
 
 ## Summary
 
@@ -213,7 +213,7 @@ Selected measured ratios (Real World / Wired):
 
 ## 5. Visual review matrix
 
-Captured from live Trilium 0.109.1 in `docs/screenshots/`:
+Captured from live Trilium 0.109.1 in `docs/screenshots/v1.1.0/`:
 
 | # | File | What it covers |
 |---|---|---|
@@ -270,7 +270,7 @@ Additional checks during screenshot generation and exploration:
   pseudo-elements or shadows). A raw headless `page.pdf()` of the app window
   still contains app chrome because Trilium does not hide its shell in
   `@media print`; it is not evidence of the app's own Print Note output and is
-  not shipped in `docs/screenshots/`.
+  not shipped in `docs/screenshots/v1.1.0/`.
 - **Not themed by design:** slide/presentation frames, PDF.js viewer canvas,
   share pages, setup and pre-login screens.
 - **Auto themes** follow the OS; Trilium's options page states that colour

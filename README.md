@@ -3,7 +3,7 @@
 Two worlds, two intensities, one design system. Built for **Trilium 0.109.x**
 with the modern `next` theme engine.
 
-![LAIN // Wired — Balanced](docs/screenshots/02-wired-balanced-text.png)
+![LAIN // Wired — Balanced](docs/screenshots/v1.1.0/02-wired-balanced-text.png)
 
 **Real World** is daylight: warm paper, faded beige monitor plastic, ink-black
 text, and a signal-red register mark. **Wired** is the screen at night:
@@ -40,7 +40,7 @@ palettes and search popups wear terminal titlebars.
   `dist/releases/lain-trilium-theme-1.1.0-trilium-import.zip` contains the
   font note and all six themes inside a "LAIN Theme" parent note.
 - **Docs** — installation, design notes, QA evidence, third-party notices, and
-  sixteen screenshots in `docs/screenshots/`.
+  sixteen screenshots in `docs/screenshots/v1.1.0/`.
 
 ## Quick start
 
@@ -65,22 +65,22 @@ to add the **LAIN Icons** pack to the note-icon picker.
 
 | Real World — Balanced | Wired — Balanced |
 |---|---|
-| ![Real World Balanced](docs/screenshots/01-real-world-balanced-text.png) | ![Wired Balanced](docs/screenshots/02-wired-balanced-text.png) |
+| ![Real World Balanced](docs/screenshots/v1.1.0/01-real-world-balanced-text.png) | ![Wired Balanced](docs/screenshots/v1.1.0/02-wired-balanced-text.png) |
 | **Real World — CRT** | **Wired — CRT** |
-| ![Real World CRT](docs/screenshots/03-real-world-crt-text.png) | ![Wired CRT](docs/screenshots/04-wired-crt-text.png) |
+| ![Real World CRT](docs/screenshots/v1.1.0/03-real-world-crt-text.png) | ![Wired CRT](docs/screenshots/v1.1.0/04-wired-crt-text.png) |
 | **Real World CRT — empty state** | **Wired CRT — empty state** |
-| ![Real World CRT empty state](docs/screenshots/05-real-world-crt-empty.png) | ![Wired CRT empty state](docs/screenshots/06-wired-crt-empty.png) |
+| ![Real World CRT empty state](docs/screenshots/v1.1.0/05-real-world-crt-empty.png) | ![Wired CRT empty state](docs/screenshots/v1.1.0/06-wired-crt-empty.png) |
 
-More: [Wired code note](docs/screenshots/07-wired-balanced-code.png) ·
-[calendar](docs/screenshots/08-wired-calendar.png) ·
-[options dialog](docs/screenshots/09-wired-options.png) ·
-[theme menu](docs/screenshots/10-theme-menu.png) ·
-[Auto following dark OS](docs/screenshots/11-auto-balanced-dark.png) ·
-[horizontal layout](docs/screenshots/12-wired-balanced-horizontal.png) ·
-[mobile](docs/screenshots/13-wired-balanced-mobile.png) ·
-[font + icon pack specimen](docs/screenshots/14-lain-font-and-icons.png) ·
-[zen mode](docs/screenshots/15-wired-balanced-zen.png) ·
-[`/` command palette](docs/screenshots/16-wired-crt-command-palette.png).
+More: [Wired code note](docs/screenshots/v1.1.0/07-wired-balanced-code.png) ·
+[calendar](docs/screenshots/v1.1.0/08-wired-calendar.png) ·
+[options dialog](docs/screenshots/v1.1.0/09-wired-options.png) ·
+[theme menu](docs/screenshots/v1.1.0/10-theme-menu.png) ·
+[Auto following dark OS](docs/screenshots/v1.1.0/11-auto-balanced-dark.png) ·
+[horizontal layout](docs/screenshots/v1.1.0/12-wired-balanced-horizontal.png) ·
+[mobile](docs/screenshots/v1.1.0/13-wired-balanced-mobile.png) ·
+[font + icon pack specimen](docs/screenshots/v1.1.0/14-lain-font-and-icons.png) ·
+[zen mode](docs/screenshots/v1.1.0/15-wired-balanced-zen.png) ·
+[`/` command palette](docs/screenshots/v1.1.0/16-wired-crt-command-palette.png).
 
 ## Design in one minute
 
@@ -129,7 +129,7 @@ lain-trilium-theme/
     fonts/                    # lain-mono.woff2 + OFL license
     icon-pack/                # manifest, subset WOFF2, LAIN-Icons.zip, licenses
     releases/                 # import bundle + full release archive
-  docs/screenshots/           # curated screenshots from live Trilium 0.109.1
+  docs/screenshots/v1.1.0/  # curated screenshots from live Trilium 0.109.1
   tests/                      # QA scripts, fixture content, screenshots capture, evidence JSON
   requirements-dev.txt        # fonttools, brotli, tinycss2, playwright
 ```

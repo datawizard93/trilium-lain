@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the curated screenshot set in docs/screenshots/ against live Trilium 0.109.1."""
+"""Generate the versioned screenshot set in docs/screenshots/<version>/ against live Trilium 0.109.1."""
 
 from __future__ import annotations
 
@@ -10,7 +10,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "docs" / "screenshots"
+VERSION = json.loads((ROOT / "dist" / "themes" / "manifest.json").read_text())["version"]
+OUT = ROOT / "docs" / "screenshots" / f"v{VERSION}"
 OUT.mkdir(parents=True, exist_ok=True)
 BASE = "http://127.0.0.1:8080"
 STATE = json.loads((ROOT / "tests" / "installed_notes.json").read_text())
