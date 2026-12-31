@@ -20,3 +20,6 @@ tests/after_theme.png
 
 # packaging staging
 dist/_package/
+
+# Clanker notes
+notes.md

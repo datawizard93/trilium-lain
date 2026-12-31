@@ -230,6 +230,83 @@ body#trilium-app.layout-horizontal > .horizontal {
     letter-spacing: 0.005em;
 }
 
+/* Directory wires: nested rows hang from a twisted-pair trunk with a square
+   jack where they meet the row. Pseudo-elements sit in the indent gutter so
+   row fills stay flat; li containment is relaxed to let the wire cross into
+   the parent row and out to the gutter. */
+#trilium-app :is(#left-pane, .tree-popup-sidebar) .ui-fancytree {
+    --lain-wire-x: -14px;
+    --lain-wire-row-c: calc(1lh / 2 + 8px);
+    --lain-wire-core: color-mix(in srgb, var(--lain-teal) 52%, transparent);
+    --lain-wire-casing: color-mix(in srgb, var(--lain-teal) 17%, transparent);
+    --lain-wire-jack: color-mix(in srgb, var(--lain-teal) 68%, transparent);
+}
+
+#trilium-app :is(#left-pane, .tree-popup-sidebar) .tree-wrapper.dense .ui-fancytree {
+    --lain-wire-row-c: calc(1lh / 2 + 4px);
+}
+
+#trilium-app :is(#left-pane, .tree-popup-sidebar) .ui-fancytree ul {
+    padding-inline-start: 22px;
+}
+
+#trilium-app :is(#left-pane, .tree-popup-sidebar) .ui-fancytree li > ul > li {
+    position: relative;
+    contain: layout;
+}
+
+#trilium-app :is(#left-pane, .tree-popup-sidebar) .ui-fancytree li > ul > li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: var(--lain-wire-x);
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background:
+        repeating-linear-gradient(180deg, var(--lain-wire-core) 0 2px, transparent 2px 7px),
+        var(--lain-wire-casing);
+    box-shadow: inset 0 0 0 1px var(--lain-wire-casing);
+    pointer-events: none;
+}
+
+#trilium-app :is(#left-pane, .tree-popup-sidebar) .ui-fancytree li > ul > li:first-child::before {
+    top: calc(-1 * var(--lain-wire-row-c));
+}
+
+/* Stop the trunk at the row centre for the last visible sibling, skipping
+   hidden/filtered tree items that still sit in the DOM. */
+#trilium-app :is(#left-pane, .tree-popup-sidebar) .ui-fancytree li > ul > li:is(
+    :last-child,
+    :not(:has(~ li:not(.hidden-node-is-hidden, .fancytree-hidden, .fancytree-submatch:not(.fancytree-match))))
+)::before {
+    bottom: auto;
+    height: calc(var(--lain-wire-row-c) + 1px);
+}
+
+#trilium-app :is(#left-pane, .tree-popup-sidebar) .ui-fancytree li > ul > li::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: var(--lain-wire-x);
+    top: calc(var(--lain-wire-row-c) - 2.5px);
+    width: 15px;
+    height: 5px;
+    background:
+        linear-gradient(var(--lain-wire-jack), var(--lain-wire-jack)) right center / 5px 5px no-repeat,
+        linear-gradient(var(--lain-wire-core), var(--lain-wire-core)) left center / 100% 2px no-repeat;
+    pointer-events: none;
+}
+
+body#trilium-app[dir="rtl"] :is(#left-pane, .tree-popup-sidebar) .ui-fancytree li > ul > li::after {
+    background-position: left center, right center;
+}
+
+#trilium-app :is(#left-pane, .tree-popup-sidebar) .ui-fancytree li > ul > li:has(> span.fancytree-node:hover),
+#trilium-app :is(#left-pane, .tree-popup-sidebar) .ui-fancytree li > ul > li:has(> span.fancytree-node.fancytree-active) {
+    --lain-wire-core: color-mix(in srgb, var(--lain-teal) 80%, transparent);
+    --lain-wire-casing: color-mix(in srgb, var(--lain-teal) 30%, transparent);
+    --lain-wire-jack: var(--lain-teal);
+}
+
 /* tree toolbar and scroll edges */
 #trilium-app :is(#left-pane, .tree-popup-sidebar) .tree-actions {
     border-radius: 2px;
@@ -351,6 +428,13 @@ body#trilium-app #detail-container > .split-note-container-widget.multiple-split
 
 #trilium-app .note-split > .scrolling-container {
     background: var(--lain-bg);
+}
+
+/* Zen mode hides the inline title; keep the sticky title row readable even
+   when the inline-title observer has left .hide-title on it. */
+body#trilium-app.zen .note-split > .title-row.hide-title :is(.note-title-widget, .note-icon-widget) {
+    opacity: 1;
+    pointer-events: auto;
 }
 
 #trilium-app .note-title-widget input {

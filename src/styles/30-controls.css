@@ -316,7 +316,7 @@ body#trilium-app .dropdown-menu:not(.static) {
     -webkit-backdrop-filter: none !important;
 }
 
-body#trilium-app .dropdown-menu::before,
+body#trilium-app .dropdown-menu:not(.quick-search-menu, .slash-command-menu)::before,
 body#trilium-app .dropdown-menu.tn-dropdown-list::before {
     display: none !important;
     background: transparent !important;
@@ -396,6 +396,61 @@ body#trilium-app .quick-search-menu .search-result-title {
 }
 
 /* --------------------------------------------------------------------------
+ * Terminal windows — command palette and search results wear a title strip.
+ * ------------------------------------------------------------------------ */
+
+body#trilium-app .dropdown-menu.quick-search-menu::before,
+body#trilium-app .dropdown-menu.slash-command-menu::before {
+    content: "LAIN://COMMAND";
+    display: flex !important;
+    align-items: center;
+    flex: 0 0 24px;
+    position: static;
+    z-index: auto;
+    height: 24px;
+    padding-inline: 44px 10px;
+    border-radius: 0;
+    border-bottom: 1px solid var(--lain-border-strong);
+    box-shadow: inset 0 2px 0 color-mix(in srgb, var(--lain-red) 60%, transparent);
+    backdrop-filter: none !important;
+    background-color: var(--lain-bg-deep);
+    background-image:
+        linear-gradient(var(--lain-red), var(--lain-red)),
+        linear-gradient(var(--lain-amber), var(--lain-amber)),
+        linear-gradient(var(--lain-teal), var(--lain-teal));
+    background-repeat: no-repeat;
+    background-size: 6px 6px;
+    background-position: 12px 50%, 22px 50%, 32px 50%;
+    color: var(--lain-fg-muted);
+    font-family: var(--lain-mono);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+body#trilium-app .dropdown-menu.quick-search-menu::before {
+    content: "LAIN://QUICK SEARCH";
+}
+
+body#trilium-app .dropdown-menu.slash-command-menu {
+    --padding: 0px;
+    overflow: hidden;
+}
+
+body#trilium-app .dropdown-menu.slash-command-menu .tn-menu-scroll {
+    margin: 0;
+    padding: 4px;
+}
+
+body#trilium-app[dir="rtl"] .dropdown-menu.quick-search-menu::before,
+body#trilium-app[dir="rtl"] .dropdown-menu.slash-command-menu::before {
+    background-position: right 12px center, right 22px center, right 32px center;
+}
+
+/* --------------------------------------------------------------------------
  * Modals and tool dialogs
  * ------------------------------------------------------------------------ */
 
@@ -404,14 +459,52 @@ body#trilium-app .modal .modal-content {
     border-radius: 2px;
     background: var(--lain-bg-elevated);
     color: var(--lain-fg);
-    box-shadow: 8px 8px 0 var(--lain-shadow);
+    box-shadow: 0 0 0 1px var(--lain-border), 8px 8px 0 var(--lain-shadow);
 }
 
 body#trilium-app .modal .modal-header {
-    border-bottom: 1px solid var(--lain-border);
+    border-bottom: 1px solid var(--lain-border-strong);
     background: var(--lain-bg-deep);
     color: var(--lain-fg);
     padding: 10px 14px;
+    box-shadow: inset 0 2px 0 color-mix(in srgb, var(--lain-red) 60%, transparent);
+}
+
+/* Three square status LEDs turn standard dialog headers into a terminal
+   titlebar. The Options dialog floats a button-only header over its content
+   (and jump-to-note uses a field instead of a title), so both keep the stock
+   button layout without LEDs. */
+body#trilium-app.desktop .modal:not(.options-dialog) .modal-header:has(> .modal-title):not(.modal-mobile-header)::before {
+    content: "";
+    flex: 0 0 6px;
+    width: 6px;
+    height: 6px;
+    margin-inline-end: 26px;
+    border-radius: 1px;
+    background: var(--lain-red);
+    box-shadow: 10px 0 0 var(--lain-amber), 20px 0 0 var(--lain-teal);
+    pointer-events: none;
+}
+
+body#trilium-app.desktop[dir="rtl"] .modal:not(.options-dialog) .modal-header:has(> .modal-title):not(.modal-mobile-header)::before {
+    box-shadow: -10px 0 0 var(--lain-amber), -20px 0 0 var(--lain-teal);
+}
+
+/* The Options dialog's header only carries the window buttons; keep it
+   transparent and restore the stock title metrics so its geometry and hit
+   targets match the base app. */
+body#trilium-app.desktop .modal.options-dialog .modal-header {
+    background: transparent;
+    border-bottom: 0;
+    box-shadow: none;
+}
+
+body#trilium-app.desktop .modal.options-dialog .modal-header .modal-title {
+    font-family: inherit;
+    font-size: 1.2em;
+    font-weight: 500;
+    letter-spacing: normal;
+    text-transform: none;
 }
 
 body#trilium-app .modal .modal-header .modal-title {
@@ -452,7 +545,7 @@ body#trilium-app div.tn-tool-dialog {
     border-radius: 2px;
     background: var(--lain-bg-elevated);
     color: var(--lain-fg);
-    box-shadow: 6px 6px 0 var(--lain-shadow);
+    box-shadow: 0 0 0 1px var(--lain-border), 6px 6px 0 var(--lain-shadow);
 }
 
 body#trilium-app .modal-backdrop {

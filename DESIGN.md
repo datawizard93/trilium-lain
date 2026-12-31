@@ -18,13 +18,17 @@ Each world ships at two **intensities**:
 
 - **Balanced** — flat surfaces, square geometry, a red launcher mark and active
   tab register line, a faint 32 px drafting grid inside an empty note, red and
-  teal signals used sparingly. No looping animation.
+  teal signals used sparingly, and static twisted-pair directory wires joining
+  the tree. Terminal-window framing and mono title strips appear on dialogs and
+  command/search popups. No looping animation.
 - **CRT / Glitch** — the same system plus scanlines on chrome, phosphor halos
   on controls, a vignetted CRT frame around the note with red/teal registration
-  brackets, a slow low-duty flicker on the red brand mark, and a
-  red/teal-ghosted, occasionally clipped `現実` / `ワイヤード` watermark in an
-  empty note. Nothing in the reading or editing column is animated, overlaid
-  or blurred.
+  brackets, a slow low-duty flicker on the red brand mark, a red/teal-ghosted,
+  occasionally clipped `現実` / `ワイヤード` watermark in an empty note, a
+  phosphor-teal drafting grid across the Wired side panes, live glowing tree
+  wires, terminal power-on flicker / LEDs on dialogs and popups, and a
+  one-shot hover glitch on chrome controls. Nothing in the reading or editing
+  column is animated, overlaid or blurred.
 
 The **Auto** variants package the same Balanced or CRT system as one theme
 whose semantic tokens switch under `@media (prefers-color-scheme: dark)`.
@@ -33,10 +37,12 @@ whose semantic tokens switch under `@media (prefers-color-scheme: dark)`.
 
 1. **Notes are the screen.** Editor backgrounds are solid. No scanline,
    grain, grid or glow is ever painted across `.ck-content`, CodeMirror
-   content, the tree or menus. The CRT overlay lives on shell elements
-   (`#launcher-pane`, tab rail, status bar, quick-search field, dialog/toast
-   headers) and in the empty-note surface. The CRT frame brackets use
-   `pointer-events: none` and sit below menus and dialogs.
+   content, or menus. Chrome effects stay on shell elements (`#launcher-pane`,
+   side panes, tab rail, status bar, quick-search field, dialog/toast headers,
+   terminal title strips). The Wired CRT pane grid sits on the side-pane
+   surfaces behind the tree and right pane, and on empty notes, never on the
+   reading column; Balanced keeps the pane surfaces flat. The CRT frame
+   brackets use `pointer-events: none` and sit below menus and dialogs.
 2. **Red is a scalpel, teal is the Wired.**
    - Red: launcher brand mark, launcher register line, active tree bar and
      icon, active tab register line and icon, caret, focus ring, errors,
@@ -60,10 +66,11 @@ whose semantic tokens switch under `@media (prefers-color-scheme: dark)`.
    full CRT vocabulary is reserved for empty states, framing and the optional
    icon pack.
 6. **Everything degrades.** The font falls back to system monospace; Balanced
-   exists for people who dislike motion; `prefers-reduced-motion` removes the
-   flicker/glitch; `prefers-contrast: more` removes scanline/glow layers and
+   exists for people who dislike motion and contains no animation rules at
+   all; `prefers-reduced-motion` removes the flicker, glitch, boot and wire
+   pulse; `prefers-contrast: more` removes scanline/glow/grid layers and
    tightens text shadows; print media forces white paper regardless of the
-   active theme.
+   active theme and clears the pane grid.
 
 ## Palette and contrast
 
@@ -72,7 +79,7 @@ parses the same tokens and checks **96 pairs** (48 per mode): body/muted/faint
 text on editor, tree, launcher, raised surfaces, hover/active/selected states
 and inputs; red/teal/amber/blue/violet/green signals; label-on-fill pairs;
 selection, find and current-find highlights; 3:1 control borders and focus
-rings; and all 13 syntax colours on the code surface. All 96 pass on v1.0.0
+rings; and all 13 syntax colours on the code surface. All 96 pass on v1.1.0
 (see QA.md). Semi-transparent hover tints are composited over the editor
 surface for the check.
 
@@ -128,16 +135,23 @@ neutral, errors red.
   paths are tinted via CSS), hover states in red-soft.
 - **Tree:** flat rows (2 px radius, 1 px gap), active row gets a 3 px red bar,
   active icon goes red, selection uses a teal wash instead of Next's white
-  pill; buttons square off.
+  pill; buttons square off. Nested rows hang from a static twisted-pair wire
+  drawn in the indent gutter (`li::before` trunk, `li::after` tap + square
+  jack), teal-cased and aligned to each row's centre; hidden/filtered siblings
+  are skipped when terminating the trunk, and RTL mirrors the jack to the
+  start edge. Hover/active rows brighten their own wire; CRT adds a phosphor
+  glow and a low-duty pulse on the active wire.
 - **Tabs:** deep rail, active tab is a paper tab with a 2 px red top line and
   an editorial border; close hover turns red; horizontal layout keeps the same
   rail across the top.
 - **Quick search:** bordered `input-group`, red focus outline/glow, mono
   uppercase placeholder. The filter bar in the right pane follows form field
   styling.
-- **Note title:** borderless at rest; hover shows a hairline; focus is a 2 px
-  red outline with the paper ground. The page icon stays square rather than a
-  bubble.
+- **Note title / zen:** borderless at rest; hover shows a hairline; focus is a
+  2 px red outline with the paper ground. The page icon stays square rather
+  than a bubble. Zen mode hides the inline title and leaves `.hide-title` on
+  the sticky title row; LAIN restores the title widget and icon in zen so the
+  note title header remains visible and editable.
 - **Reader content:** blockquotes are flat slips with a 3 px teal spine and no
   curly quote ornaments; admonitions are flat tinted sheets with a 3 px accent
   spine, reusing the blue/teal/violet/red/amber signals; code blocks are
@@ -147,7 +161,16 @@ neutral, errors red.
   hairline.
 - **Menus/dialogs:** opaque, 1–2 px strong border, hard offset shadows
   (4×4 px menus, 8×8 px modals), mono uppercase section headings, title strips
-  on dialog headers.
+  on dialog headers. Standard dialog headers become desktop terminal titlebars
+  with three square status LEDs (red/amber/teal) and a subtle top register
+  line; the `/` command palette and quick-search popups carry a 24 px mono
+  title strip (`LAIN://COMMAND`, `LAIN://QUICK SEARCH`) with the same LED
+  cluster. The Options dialog's floating button-only header and the
+  jump-to-note search header are intentionally left without LEDs so their
+  stock geometry and close-button hit targets are preserved. Ordinary context
+  menus stay simple square menus without a title strip. CRT adds frame glow,
+  titlebar scanlines/glow, low-duty flicker, a one-shot opacity-only
+  power-on boot animation on dialogs, and a hover glitch on titlebar text.
 - **CodeMirror:** transparent editor background over the paper/screen, pane
   coloured gutter, red active line number and caret, teal matching-bracket
   outline, flat search/replace panel, custom token palette.
@@ -155,6 +178,15 @@ neutral, errors red.
   restated on the app body (primary = red, events = teal spine on elevated
   paper, `Monday` headers in mono uppercase), avoiding the root-level defaults
   resolving to Trilium's base palette.
+- **Motion (CRT only):** three keyframes complement the existing brand
+  flicker and empty-state ghost shift: `lain-window-boot` (280–300 ms
+  opacity-only dialog power-on beacon), `lain-hover-glitch` (240–260 ms
+  one-shot red/teal ghost split on hovered launcher buttons, tabs, action
+  icons, status/breadcrumb items and terminal titlebars) and `lain-wire-pulse`
+  (active tree wire slow pulse; one-shot on hover). Hover motion is wrapped in
+  `(hover: hover) and (pointer: fine)`; nothing targets note content, code or
+  menu rows. All three vanish under `prefers-reduced-motion` and
+  `prefers-contrast: more`, and Balanced files contain no `@keyframes lain-*`.
 - **Auto themes:** all shared rules reference `--lain-*` tokens only. In Auto
   files, `#trilium-app` gets the Real World token set plus
   `--theme-style-auto: true`; a single `@media (prefers-color-scheme: dark)`

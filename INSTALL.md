@@ -11,14 +11,14 @@ same files live under `dist/`.
 
 ## Option A — Import the bundle (recommended)
 
-`dist/releases/lain-trilium-theme-1.0.0-trilium-import.zip` is a clean Trilium
+`dist/releases/lain-trilium-theme-1.1.0-trilium-import.zip` is a clean Trilium
 note export containing a parent note **LAIN Theme**, the font note and the six
 theme notes.
 
 1. In Trilium, create or pick a note where the theme notes should live.
 2. Right-click that note → **Import into note** (or **Import** in the note
    menu).
-3. Choose `lain-trilium-theme-1.0.0-trilium-import.zip`.
+3. Choose `lain-trilium-theme-1.1.0-trilium-import.zip`.
 4. **Uncheck “Safe import”.** Trilium's ZIP importer treats imported notes
    conservatively in safe mode (it disables custom CSS/icon packs); LAIN's
    bundle contains only CSS text, a font file and a text note. If you want to

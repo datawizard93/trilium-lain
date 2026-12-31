@@ -1,4 +1,4 @@
-# QA report — LAIN v1.0.0
+# QA report — LAIN v1.1.0
 
 **Test date:** 2026-12-31
 **Target:** Trilium 0.109.1 (Linux x64 server UI, `theme-next-light.css` /
@@ -15,6 +15,9 @@ Automated artifacts live next to this report:
   archive checks.
 - `tests/qa_functional_results.json` / `tests/qa_functional_output.txt` —
   23 live functional checks.
+- `tests/qa_motifs_results.json` / `tests/qa_motifs_output.txt` — 14 live
+  motif checks (Wired pane grid, tree wires, terminal windows, zen title,
+  options-dialog close, CRT motion).
 - `tests/qa_icons_results.json` — all 96 icon glyphs measured in the browser.
 - `docs/screenshots/` — 14 curated captures from the live 109.1 instance.
 
@@ -25,6 +28,7 @@ Automated artifacts live next to this report:
 | WCAG contrast audit (text, UI boundaries, focus, syntax) | **96 / 96 pairs pass** |
 | Distribution structure / parse / licenses / tokens | **All checks pass** |
 | Functional checks (six themes, persistence, Auto OS follow, live switch, CRT guardrails, reduced motion, print, font fallback) | **23 / 23 pass** |
+| Motif checks (Wired CRT pane grid, tree wires, terminal titlebars/LEDs, options-dialog close, zen title header, hover/tree motion, reduced-motion and print guards) | **14 / 14 pass** |
 | Icon pack rendering (subset font, manifest, live CSS, browser) | **96 / 96 icons render** |
 | Import bundle ZIP | **Import verified** (parent, font note + label, six theme notes + labels restored) |
 | Icon pack ZIP | **Import verified** (JSON code note, `#iconPack=ln`, WOFF2 attachment, 96 generated CSS classes) |
@@ -89,11 +93,13 @@ Selected measured ratios (Real World / Wired):
 - every referenced `--lain-*` token is defined; all required tokens exist in
   each mode; Auto files contain `--theme-style-auto: true`,
   `prefers-color-scheme: dark`, and both token sets;
-- Balanced files contain no `lain-flicker`/`lain-ghost-shift` rules; CRT files
-  contain both keyframes plus reduced-motion and contrast guards;
-- output sizes (unminified): 98,678 / 98,653 bytes Balanced,
-  110,882 / 110,857 bytes CRT, 101,964 / 114,168 bytes Auto — all under the
-  120 KB budget;
+- Balanced files contain no `@keyframes lain-*` rules; CRT files contain all
+  five keyframes (`lain-flicker`, `lain-ghost-shift`, `lain-window-boot`,
+  `lain-hover-glitch`, `lain-wire-pulse`) plus reduced-motion and contrast
+  guards;
+- output sizes (unminified): 105,637 / 105,612 bytes Balanced,
+  123,708 / 123,683 bytes CRT, 108,923 / 126,994 bytes Auto — all under the
+  132 KB budget (raised from 120 KB for v1.1.0 motifs);
 - bundled font is byte-identical to pinned Departure Mono 1.500 and starts with
   `wOF2`; OFL and MIT license texts present;
 - icon pack manifest has 96 valid `ln-…` keys with non-empty glyph + terms,
@@ -141,6 +147,46 @@ Selected measured ratios (Real World / Wired):
    Mono", "Roboto Mono", monospace`), the title remains laid out and the
    theme colours still apply.
 
+## 3b. Motif checks — 14/14 pass
+
+`tests/qa_motifs.py` runs against the live 109.1 instance:
+
+1. **Wired CRT dark pane grid:** left and right panes compute five background
+   layers (scanlines + 32 px/128 px teal drafting grids) while `.ck-content`
+   stays `background-image: none`.
+2. **Tree wires:** nested rows carry `li::before`/`li::after` trunk/tap
+   pseudo-elements, root rows do not, every tick aligns within 1 px of its row
+   centre, the trunk terminates at the last *visible* sibling (skipping the
+   hidden sibling), and the active row's wire pulses with a phosphor
+   `drop-shadow` in CRT.
+3. **Tree wire hover:** hovering a tree row triggers the one-shot
+   `lain-wire-pulse` on its tap.
+4. **Slash-command popup:** typing `/` opens `.slash-command-menu` with a
+   24 px `LAIN://COMMAND` title strip (mono lowercase label, LED backgrounds
+   and CRT glow/hover animation).
+5. **Quick-search popup:** `.quick-search-menu` has a 24 px
+   `LAIN://QUICK SEARCH` strip, zero outer padding and the CRT glow/flicker.
+6. **Options dialog regression:** the settings dialog keeps its stock
+   button-only header (transparent, no LED pseudo-element, 22×22 close button
+   topmost at its centre) and clicking the close button dismisses the modal.
+7. **Standard dialog terminal header:** an About dialog header draws the
+   6 px red LED plus amber/teal box-shadows on a dark header with the flicker
+   animation.
+8. **Zen title regression:** entering zen on a big-title note leaves
+   `.title-row.hide-title` in place, but the LAIN override restores the sticky
+   title widget (`opacity: 1`, `pointer-events: auto`, editable title input
+   visible with the note title); exiting zen works.
+9. **Hover glitch boundary:** hovering a launcher button runs
+   `lain-hover-glitch`; `.ck-content` animation remains `none`.
+10. **Wired Balanced:** tree wires are present but static, pane grid is absent,
+    and hover produces no animation.
+11. **Auto CRT in OS dark:** body gets `dark-theme` and the five-layer Wired
+    pane grid.
+12. **Reduced motion:** hover and tree-wire animation durations collapse to
+    `1e-06s`.
+13. **Print:** dark pane grid is cleared (`background-image: none`).
+14. No console errors during the motif pass.
+
 ## 4. Icon pack verification
 
 - `scripts/build_icons.py`: 96 selected Tabler 3.65.0 outline glyphs, 96
@@ -158,7 +204,7 @@ Selected measured ratios (Real World / Wired):
   96 `.ln-…` rules; the pack appeared as the second pack in the live icon
   picker (*“Search 1731 icons across 2 packs”*; Boxicons 1635 + LAIN 96).
 - **Bundle import test:** importing
-  `dist/releases/lain-trilium-theme-1.0.0-trilium-import.zip` with
+  `dist/releases/lain-trilium-theme-1.1.0-trilium-import.zip` with
   `safeImport=false` created a **LAIN Theme** text note containing
   **LAIN Mono** (`file/application/octet-stream`,
   `customResourceProvider=fonts/lain-mono.woff2`) and the six CSS code notes
@@ -171,25 +217,30 @@ Captured from live Trilium 0.109.1 in `docs/screenshots/`:
 
 | # | File | What it covers |
 |---|---|---|
-| 01 | `01-real-world-balanced-text.png` | Real World Balanced: rich text, tree, tabs, alerts, TOC |
-| 02 | `02-wired-balanced-text.png` | Wired Balanced: same fixture in dark |
-| 03 | `03-real-world-crt-text.png` | Real World CRT: scanlines, bezel, brackets, glow |
-| 04 | `04-wired-crt-text.png` | Wired CRT: dark CRT frame, brackets, glow |
+| 01 | `01-real-world-balanced-text.png` | Real World Balanced: rich text, tree + directory wires, tabs, alerts, TOC |
+| 02 | `02-wired-balanced-text.png` | Wired Balanced: same fixture in dark, static teal tree wires |
+| 03 | `03-real-world-crt-text.png` | Real World CRT: scanlines, bezel, brackets, glow, live tree wire |
+| 04 | `04-wired-crt-text.png` | Wired CRT: dark CRT frame, brackets, glow, Wired pane grid + live tree wire |
 | 05 | `05-real-world-crt-empty.png` | Light CRT empty state: readout, grid, `現実` ghost |
-| 06 | `06-wired-crt-empty.png` | Dark CRT empty state: readout, scanlines, `ワイヤード` ghost |
+| 06 | `06-wired-crt-empty.png` | Dark CRT empty state: readout, scanlines, pane grid, `ワイヤード` ghost |
 | 07 | `07-wired-balanced-code.png` | Code note with LAIN syntax palette and mono gutter |
 | 08 | `08-wired-calendar.png` | Calendar collection (FullCalendar palette bridge) |
-| 09 | `09-wired-options.png` | Options dialog / Appearance page |
+| 09 | `09-wired-options.png` | Options dialog / Appearance page (stock button-only modal header preserved) |
 | 10 | `10-theme-menu.png` | Global menu + Theme submenu listing all six LAIN entries |
 | 11 | `11-auto-balanced-dark.png` | Auto Balanced switched to dark by emulated OS |
 | 12 | `12-wired-balanced-horizontal.png` | Horizontal launcher layout |
 | 13 | `13-wired-balanced-mobile.png` | Mobile 390×844 layout |
 | 14 | `14-lain-font-and-icons.png` | Departure Mono specimen + 12 optional icon samples |
 
-Also manually reviewed in the live session: right-pane filter field, icon
-picker popup (dark-tiered field, square cards, filter layout), settings modal,
-global menu rows/shortcuts, top toolbar with many tabs, code block language
-badge, search/replace styling hooks and the options modal in Wired Balanced.
+Also manually reviewed in the live session: `/` command palette and
+quick-search popups with their terminal title strips, standard dialog titlebar
+LEDs, the Options dialog's preserved button-only header and close action, zen
+mode's restored title header, Wired CRT pane grid and tree wires (including
+RTL mirroring and hidden-sibling trunk termination), hover glitches, right-pane
+filter field, icon picker popup (dark-tiered field, square cards, filter
+layout), settings modal, global menu rows/shortcuts, top toolbar with many
+tabs, code block language badge, search/replace styling hooks and the options
+modal in Wired Balanced.
 
 Additional checks during screenshot generation and exploration:
 
@@ -248,6 +299,7 @@ python3 scripts/check_contrast.py
 python3 tests/install_to_instance.py --with-icons
 python3 tests/create_fixtures.py
 .venv/bin/python tests/qa_functional.py
+.venv/bin/python tests/qa_motifs.py
 .venv/bin/python tests/qa_icons.py
 .venv/bin/python tests/make_screenshots.py
 .venv/bin/python tests/make_import_bundle.py

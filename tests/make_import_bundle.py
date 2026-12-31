@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build dist/releases/lain-trilium-theme-1.0.0-trilium-import.zip.
+"""Build dist/releases/lain-trilium-theme-1.1.0-trilium-import.zip.
 
 Creates a clean parent note in the test Trilium with the font note and the six
 theme notes, exports it through Trilium's own ZIP export endpoint, then removes

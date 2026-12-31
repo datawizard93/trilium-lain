@@ -1,0 +1,72 @@
+[
+  {
+    "name": "wired-crt: dark pane grid present, note surface plain",
+    "ok": true,
+    "detail": "{\"leftImage\": \"repeating-linear-gradient(0deg, rgba(217, 227, 223, 0.055) 0px, rgba(217, 227, 223, 0.055) 1px, rgba(0, 0, 0, 0) 1px, rgba(0, 0, 0, 0) 3px), linear-gradient(to right, color(srgb 0.372549 0.878431 0.752941 / 0.11) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(color(srgb 0.372549 0.878431 0.752941 / 0.11) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(to right, color(srgb 0.372549 0.878431 0.752941 / 0.22) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(color(srgb 0.372549 0.878431 0.752941 / 0.22) 1px, rgba(0, 0, 0, 0) 1px)\", \"rightImage\": \"repeating-linear-gradient(0deg, rgba(217, 227, 223, 0.055) 0px, rgba(217, 227, 223, 0.055) 1px, rgba(0, 0, 0, 0) 1px, rgba(0, 0, 0, 0) 3px), linear-gradient(to right, color(srgb 0.372549 0.878431 0.752941 / 0.11) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(color(srgb 0.372549 0.878431 0.752941 / 0.11) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(to right, color(srgb 0.372549 0.878431 0.752941 / 0.22) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(color(srgb 0.372549 0.878431 0.752941 / 0.22) 1px, rgba(0, 0, 0, 0) 1px)\", \"leftLayers\": 5, \"ckImage\": \"none\"}"
+  },
+  {
+    "name": "wired-crt: nested tree wires aligned, terminated, active pulse",
+    "ok": true,
+    "detail": "{\"nestedCount\": 24, \"rootBeforeContent\": \"none\", \"nestedBeforeContent\": \"\\\"\\\"\", \"afterContent\": \"\\\"\\\"\", \"mismatches\": [], \"activeWireAnim\": \"lain-wire-pulse\", \"activeWireFilter\": \"drop-shadow(rgba(95, 224, 192, 0.4) 0px 0px 4px)\", \"lastVisibleHeight\": \"21px\", \"lastVisibleBottom\": \"379px\", \"lastVisibleLiH\": 400}"
+  },
+  {
+    "name": "wired-crt: hovered tree wire pulses",
+    "ok": true,
+    "detail": "lain-wire-pulse"
+  },
+  {
+    "name": "wired-crt: slash-command popup wears terminal titlebar",
+    "ok": true,
+    "detail": "{\"content\": \"\\\"LAIN://COMMAND\\\"\", \"display\": \"flex\", \"height\": \"24px\", \"bg\": \"rgb(7, 10, 12)\", \"beforeAnim\": \"lain-hover-glitch\", \"flexDirection\": \"column\", \"shadow\": \"rgba(0, 0, 0, 0.58) 4px 4px 0px 0px, rgba(95, 224, 192, 0.4) 0px 0px 16px -6px\"}"
+  },
+  {
+    "name": "wired-crt: quick-search results wear terminal titlebar",
+    "ok": true,
+    "detail": "{\"content\": \"\\\"LAIN://QUICK SEARCH\\\"\", \"display\": \"flex\", \"height\": \"24px\", \"padding\": \"0px\", \"beforeAnim\": \"lain-flicker\", \"shadow\": \"rgba(0, 0, 0, 0.58) 4px 4px 0px 0px, rgba(95, 224, 192, 0.4) 0px 0px 16px -6px\"}"
+  },
+  {
+    "name": "wired-crt: options dialog keeps button-only header and closes",
+    "ok": true,
+    "detail": "{\"beforeContent\": \"none\", \"headerBg\": \"rgba(0, 0, 0, 0)\", \"close\": {\"w\": 22, \"h\": 22}, \"hit\": [\"btn-close\", \"modal-header\", \"options-page-header options-page-header-title-only\"], \"closed\": true}"
+  },
+  {
+    "name": "wired-crt: standard dialog headers wear terminal LEDs",
+    "ok": true,
+    "detail": "{\"content\": \"\\\"\\\"\", \"display\": \"block\", \"width\": \"6px\", \"height\": \"6px\", \"boxShadow\": \"rgb(229, 180, 90) 10px 0px 0px 0px, rgb(95, 224, 192) 20px 0px 0px 0px\", \"anim\": \"lain-flicker\", \"bg\": \"rgb(7, 10, 12)\"}"
+  },
+  {
+    "name": "wired-crt: zen mode shows the title header",
+    "ok": true,
+    "detail": "{\"bodyZen\": true, \"rowCls\": \"component title-row note-split-title hide-title\", \"opacity\": \"1\", \"pointerEvents\": \"auto\", \"value\": \"LAIN Fixture \\u2014 Text\", \"inputWidth\": 1320, \"inputVisible\": true}"
+  },
+  {
+    "name": "wired-crt: hover glitches chrome, never note content",
+    "ok": true,
+    "detail": "{\"launcher\": \"lain-hover-glitch\", \"ck\": \"none\"}"
+  },
+  {
+    "name": "wired-balanced: static wires, no pane grid, no motion",
+    "ok": true,
+    "detail": "{\"paneImage\": \"none\", \"wireContent\": \"\\\"\\\"\", \"wireAnim\": \"none\", \"hover\": \"none\"}"
+  },
+  {
+    "name": "auto-crt: OS dark gets Wired pane grid",
+    "ok": true,
+    "detail": "{\"bodyClass\": \"desktop heading-style-underline layout-vertical platform-linux dark-theme monospace-ligatures-disabled\", \"layers\": 5}"
+  },
+  {
+    "name": "wired-crt: reduced-motion stops wire/hover motion",
+    "ok": true,
+    "detail": "{\"launcherName\": \"lain-hover-glitch\", \"launcherDuration\": \"1e-06s\", \"wireDuration\": \"1e-06s\"}"
+  },
+  {
+    "name": "print: dark pane grid removed",
+    "ok": true,
+    "detail": "{\"left\": \"none\", \"right\": \"none\"}"
+  },
+  {
+    "name": "no console errors during motif checks",
+    "ok": true,
+    "detail": ""
+  }
+]

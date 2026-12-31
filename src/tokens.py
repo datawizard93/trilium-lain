@@ -5,7 +5,7 @@ and the WCAG contrast checker both import it, so a colour can never drift
 between the generated themes and the checks.
 """
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 TRILIUM_TARGET = "0.109.x"
 FONT_FILE = "lain-mono.woff2"
 FONT_ROUTE = "/custom/fonts/lain-mono.woff2"

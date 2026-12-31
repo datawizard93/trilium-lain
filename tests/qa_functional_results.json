@@ -2,7 +2,7 @@
   {
     "name": "lain-real-balanced: install, base, variables, font",
     "ok": true,
-    "detail": "{\"theme\": \"lain-real-balanced\", \"bodyClass\": \"desktop heading-style-underline layout-vertical platform-linux light-theme monospace-ligatures-disabled\", \"bg\": \"#F3F1EA\", \"lainBg\": \"#F3F1EA\", \"style\": \"light\", \"auto\": \"\", \"links\": [\"api/notes/download/wtAAxb27YgBe\", \"assets/v0.109.1/stylesheets/theme-next-light.css\"], \"fontLoaded\": true}"
+    "detail": "{\"theme\": \"lain-real-balanced\", \"bodyClass\": \"desktop heading-style-underline layout-vertical platform-linux light-theme monospace-ligatures-disabled\", \"bg\": \"#F3F1EA\", \"lainBg\": \"#F3F1EA\", \"style\": \"light\", \"auto\": \"\", \"links\": [\"api/notes/download/4jaJFGQhaJCA\", \"assets/v0.109.1/stylesheets/theme-next-light.css\"], \"fontLoaded\": true}"
   },
   {
     "name": "lain-real-balanced: persists after reload",
@@ -12,7 +12,7 @@
   {
     "name": "lain-wired-balanced: install, base, variables, font",
     "ok": true,
-    "detail": "{\"theme\": \"lain-wired-balanced\", \"bodyClass\": \"desktop heading-style-underline layout-vertical platform-linux dark-theme monospace-ligatures-disabled\", \"bg\": \"#0C1114\", \"lainBg\": \"#0C1114\", \"style\": \"dark\", \"auto\": \"\", \"links\": [\"api/notes/download/oKLHjFV9Q3Nk\", \"assets/v0.109.1/stylesheets/theme-next-dark.css\"], \"fontLoaded\": true}"
+    "detail": "{\"theme\": \"lain-wired-balanced\", \"bodyClass\": \"desktop heading-style-underline layout-vertical platform-linux dark-theme monospace-ligatures-disabled\", \"bg\": \"#0C1114\", \"lainBg\": \"#0C1114\", \"style\": \"dark\", \"auto\": \"\", \"links\": [\"api/notes/download/QgdTQM2HongH\", \"assets/v0.109.1/stylesheets/theme-next-dark.css\"], \"fontLoaded\": true}"
   },
   {
     "name": "lain-wired-balanced: persists after reload",
@@ -22,7 +22,7 @@
   {
     "name": "lain-real-crt: install, base, variables, font",
     "ok": true,
-    "detail": "{\"theme\": \"lain-real-crt\", \"bodyClass\": \"desktop heading-style-underline layout-vertical platform-linux light-theme monospace-ligatures-disabled\", \"bg\": \"#F3F1EA\", \"lainBg\": \"#F3F1EA\", \"style\": \"light\", \"auto\": \"\", \"links\": [\"api/notes/download/ET4m9aR9Horf\", \"assets/v0.109.1/stylesheets/theme-next-light.css\"], \"fontLoaded\": true}"
+    "detail": "{\"theme\": \"lain-real-crt\", \"bodyClass\": \"desktop heading-style-underline layout-vertical platform-linux light-theme monospace-ligatures-disabled\", \"bg\": \"#F3F1EA\", \"lainBg\": \"#F3F1EA\", \"style\": \"light\", \"auto\": \"\", \"links\": [\"api/notes/download/AIQTgHiUES2Z\", \"assets/v0.109.1/stylesheets/theme-next-light.css\"], \"fontLoaded\": true}"
   },
   {
     "name": "lain-real-crt: persists after reload",
@@ -32,7 +32,7 @@
   {
     "name": "lain-wired-crt: install, base, variables, font",
     "ok": true,
-    "detail": "{\"theme\": \"lain-wired-crt\", \"bodyClass\": \"desktop heading-style-underline layout-vertical platform-linux dark-theme monospace-ligatures-disabled\", \"bg\": \"#0C1114\", \"lainBg\": \"#0C1114\", \"style\": \"dark\", \"auto\": \"\", \"links\": [\"api/notes/download/YIy1Ca3w07LG\", \"assets/v0.109.1/stylesheets/theme-next-dark.css\"], \"fontLoaded\": true}"
+    "detail": "{\"theme\": \"lain-wired-crt\", \"bodyClass\": \"desktop heading-style-underline layout-vertical platform-linux dark-theme monospace-ligatures-disabled\", \"bg\": \"#0C1114\", \"lainBg\": \"#0C1114\", \"style\": \"dark\", \"auto\": \"\", \"links\": [\"api/notes/download/vTrUy0E9qjmY\", \"assets/v0.109.1/stylesheets/theme-next-dark.css\"], \"fontLoaded\": true}"
   },
   {
     "name": "lain-wired-crt: persists after reload",
@@ -42,17 +42,17 @@
   {
     "name": "lain-auto-balanced: auto base + light default",
     "ok": true,
-    "detail": "{\"theme\": \"lain-auto-balanced\", \"bodyClass\": \"desktop heading-style-underline layout-vertical platform-linux light-theme monospace-ligatures-disabled\", \"bg\": \"#F3F1EA\", \"lainBg\": \"#F3F1EA\", \"style\": \"light\", \"auto\": \"true\", \"links\": [\"api/notes/download/ntGXJZkSdX8W\", \"assets/v0.109.1/stylesheets/theme-next-light.css\", \"assets/v0.109.1/stylesheets/theme-next-dark.css\"], \"fontLoaded\": true}"
+    "detail": "{\"theme\": \"lain-auto-balanced\", \"bodyClass\": \"desktop heading-style-underline layout-vertical platform-linux light-theme monospace-ligatures-disabled\", \"bg\": \"#F3F1EA\", \"lainBg\": \"#F3F1EA\", \"style\": \"light\", \"auto\": \"true\", \"links\": [\"api/notes/download/ztHxL0DmswP6\", \"assets/v0.109.1/stylesheets/theme-next-light.css\", \"assets/v0.109.1/stylesheets/theme-next-dark.css\"], \"fontLoaded\": true}"
   },
   {
     "name": "lain-auto-balanced: follows OS light -> dark live",
     "ok": true,
-    "detail": "{\"theme\": \"lain-auto-balanced\", \"bodyClass\": \"desktop heading-style-underline layout-vertical platform-linux monospace-ligatures-disabled dark-theme\", \"bg\": \"#0C1114\", \"lainBg\": \"#0C1114\", \"style\": \"dark\", \"auto\": \"true\", \"links\": [\"api/notes/download/ntGXJZkSdX8W\", \"assets/v0.109.1/stylesheets/theme-next-light.css\", \"assets/v0.109.1/stylesheets/theme-next-dark.css\"], \"fontLoaded\": true}"
+    "detail": "{\"theme\": \"lain-auto-balanced\", \"bodyClass\": \"desktop heading-style-underline layout-vertical platform-linux monospace-ligatures-disabled dark-theme\", \"bg\": \"#0C1114\", \"lainBg\": \"#0C1114\", \"style\": \"dark\", \"auto\": \"true\", \"links\": [\"api/notes/download/ztHxL0DmswP6\", \"assets/v0.109.1/stylesheets/theme-next-light.css\", \"assets/v0.109.1/stylesheets/theme-next-dark.css\"], \"fontLoaded\": true}"
   },
   {
     "name": "lain-auto-balanced: follows OS dark -> light live",
     "ok": true,
-    "detail": "{\"theme\": \"lain-auto-balanced\", \"bodyClass\": \"desktop heading-style-underline layout-vertical platform-linux monospace-ligatures-disabled light-theme\", \"bg\": \"#F3F1EA\", \"lainBg\": \"#F3F1EA\", \"style\": \"light\", \"auto\": \"true\", \"links\": [\"api/notes/download/ntGXJZkSdX8W\", \"assets/v0.109.1/stylesheets/theme-next-light.css\", \"assets/v0.109.1/stylesheets/theme-next-dark.css\"], \"fontLoaded\": true}"
+    "detail": "{\"theme\": \"lain-auto-balanced\", \"bodyClass\": \"desktop heading-style-underline layout-vertical platform-linux monospace-ligatures-disabled light-theme\", \"bg\": \"#F3F1EA\", \"lainBg\": \"#F3F1EA\", \"style\": \"light\", \"auto\": \"true\", \"links\": [\"api/notes/download/ztHxL0DmswP6\", \"assets/v0.109.1/stylesheets/theme-next-light.css\", \"assets/v0.109.1/stylesheets/theme-next-dark.css\"], \"fontLoaded\": true}"
   },
   {
     "name": "lain-auto-balanced: applies in dark after reload + persists",
@@ -62,17 +62,17 @@
   {
     "name": "lain-auto-crt: auto base + light default",
     "ok": true,
-    "detail": "{\"theme\": \"lain-auto-crt\", \"bodyClass\": \"desktop heading-style-underline layout-vertical platform-linux light-theme monospace-ligatures-disabled\", \"bg\": \"#F3F1EA\", \"lainBg\": \"#F3F1EA\", \"style\": \"light\", \"auto\": \"true\", \"links\": [\"api/notes/download/G2wtBI9Mqahd\", \"assets/v0.109.1/stylesheets/theme-next-light.css\", \"assets/v0.109.1/stylesheets/theme-next-dark.css\"], \"fontLoaded\": true}"
+    "detail": "{\"theme\": \"lain-auto-crt\", \"bodyClass\": \"desktop heading-style-underline layout-vertical platform-linux light-theme monospace-ligatures-disabled\", \"bg\": \"#F3F1EA\", \"lainBg\": \"#F3F1EA\", \"style\": \"light\", \"auto\": \"true\", \"links\": [\"api/notes/download/prhxy8PkQEHM\", \"assets/v0.109.1/stylesheets/theme-next-light.css\", \"assets/v0.109.1/stylesheets/theme-next-dark.css\"], \"fontLoaded\": true}"
   },
   {
     "name": "lain-auto-crt: follows OS light -> dark live",
     "ok": true,
-    "detail": "{\"theme\": \"lain-auto-crt\", \"bodyClass\": \"desktop heading-style-underline layout-vertical platform-linux monospace-ligatures-disabled dark-theme\", \"bg\": \"#0C1114\", \"lainBg\": \"#0C1114\", \"style\": \"dark\", \"auto\": \"true\", \"links\": [\"api/notes/download/G2wtBI9Mqahd\", \"assets/v0.109.1/stylesheets/theme-next-light.css\", \"assets/v0.109.1/stylesheets/theme-next-dark.css\"], \"fontLoaded\": true}"
+    "detail": "{\"theme\": \"lain-auto-crt\", \"bodyClass\": \"desktop heading-style-underline layout-vertical platform-linux monospace-ligatures-disabled dark-theme\", \"bg\": \"#0C1114\", \"lainBg\": \"#0C1114\", \"style\": \"dark\", \"auto\": \"true\", \"links\": [\"api/notes/download/prhxy8PkQEHM\", \"assets/v0.109.1/stylesheets/theme-next-light.css\", \"assets/v0.109.1/stylesheets/theme-next-dark.css\"], \"fontLoaded\": true}"
   },
   {
     "name": "lain-auto-crt: follows OS dark -> light live",
     "ok": true,
-    "detail": "{\"theme\": \"lain-auto-crt\", \"bodyClass\": \"desktop heading-style-underline layout-vertical platform-linux monospace-ligatures-disabled light-theme\", \"bg\": \"#F3F1EA\", \"lainBg\": \"#F3F1EA\", \"style\": \"light\", \"auto\": \"true\", \"links\": [\"api/notes/download/G2wtBI9Mqahd\", \"assets/v0.109.1/stylesheets/theme-next-light.css\", \"assets/v0.109.1/stylesheets/theme-next-dark.css\"], \"fontLoaded\": true}"
+    "detail": "{\"theme\": \"lain-auto-crt\", \"bodyClass\": \"desktop heading-style-underline layout-vertical platform-linux monospace-ligatures-disabled light-theme\", \"bg\": \"#F3F1EA\", \"lainBg\": \"#F3F1EA\", \"style\": \"light\", \"auto\": \"true\", \"links\": [\"api/notes/download/prhxy8PkQEHM\", \"assets/v0.109.1/stylesheets/theme-next-light.css\", \"assets/v0.109.1/stylesheets/theme-next-dark.css\"], \"fontLoaded\": true}"
   },
   {
     "name": "lain-auto-crt: applies in dark after reload + persists",
@@ -92,7 +92,7 @@
   {
     "name": "live UI switch Real World -> Wired CRT",
     "ok": true,
-    "detail": "{\"theme\": \"lain-wired-crt\", \"bodyClass\": \"desktop heading-style-underline layout-vertical platform-linux monospace-ligatures-disabled dark-theme\", \"bg\": \"#0C1114\", \"lainBg\": \"#0C1114\", \"style\": \"dark\", \"auto\": \"\", \"links\": [\"api/notes/download/YIy1Ca3w07LG\", \"assets/v0.109.1/stylesheets/theme-next-dark.css\"], \"fontLoaded\": true}"
+    "detail": "{\"theme\": \"lain-wired-crt\", \"bodyClass\": \"desktop heading-style-underline layout-vertical platform-linux monospace-ligatures-disabled dark-theme\", \"bg\": \"#0C1114\", \"lainBg\": \"#0C1114\", \"style\": \"dark\", \"auto\": \"\", \"links\": [\"api/notes/download/vTrUy0E9qjmY\", \"assets/v0.109.1/stylesheets/theme-next-dark.css\"], \"fontLoaded\": true}"
   },
   {
     "name": "CRT guardrails: overlays off content, scanlines on chrome, frame decorative",

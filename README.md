@@ -9,8 +9,11 @@ with the modern `next` theme engine.
 text, and a signal-red register mark. **Wired** is the screen at night:
 blue-black CRT glass, phosphor teal, cool off-white ink, and the same red mark
 keeping track of where you are. **Balanced** is a quiet daily driver. **CRT**
-adds scanlines, phosphor glow, registration brackets, a flickering brand mark
-and a glitching mode name — all kept out of your reading column.
+adds scanlines, phosphor glow, registration brackets, a flickering brand mark,
+a Wired pane grid, live tree-wire pulses, terminal-window motion and a
+glitching mode name — all kept out of your reading column. Both intensities
+join the file tree with twisted-pair directory wires, and dialogs, `/` command
+palettes and search popups wear terminal titlebars.
 
 > Unofficial fan theme. Not affiliated with the rights holders of *Serial
 > Experiments Lain*. No official art, logos or screenshots are bundled.
@@ -26,7 +29,7 @@ and a glitching mode name — all kept out of your reading column.
 | LAIN // Auto — Balanced | `lain-auto-balanced` | Follows OS | `next` | Balanced |
 | LAIN // Auto — CRT | `lain-auto-crt` | Follows OS | `next` | CRT / Glitch |
 
-- **Six self-contained CSS themes** in `dist/themes/` (~98–114 KB each,
+- **Six self-contained CSS themes** in `dist/themes/` (~104–126 KB each,
   unminified, no imports, no remote requests).
 - **Bundled font** — Departure Mono 1.500 (SIL OFL 1.1), served through a
   Trilium custom resource provider as `/custom/fonts/lain-mono.woff2`.
@@ -34,7 +37,7 @@ and a glitching mode name — all kept out of your reading column.
   Icons 3.65.0 (MIT), built as a 15 KB WOFF2 subset and packaged as a
   Trilium-importable ZIP in `dist/icon-pack/`.
 - **One-step import bundle** —
-  `dist/releases/lain-trilium-theme-1.0.0-trilium-import.zip` contains the
+  `dist/releases/lain-trilium-theme-1.1.0-trilium-import.zip` contains the
   font note and all six themes inside a "LAIN Theme" parent note.
 - **Docs** — installation, design notes, QA evidence, third-party notices, and
   fourteen screenshots in `docs/screenshots/`.
@@ -47,7 +50,7 @@ the icon pack instructions are in **[INSTALL.md](INSTALL.md)**.
 1. In Trilium, create or pick a note to hold themes (for example a new note
    called **LAIN Theme**).
 2. Right-click it → **Import into note**, choose
-   `dist/releases/lain-trilium-theme-1.0.0-trilium-import.zip`, uncheck
+   `dist/releases/lain-trilium-theme-1.1.0-trilium-import.zip`, uncheck
    **Safe import**, and import.
 3. Press `Ctrl+R` to refresh. Open **Menu → Options → Appearance → Theme** (or
    **Global menu → Theme**) and pick one of the six **LAIN // …** entries.
@@ -79,9 +82,19 @@ More: [Wired code note](docs/screenshots/07-wired-balanced-code.png) ·
 
 ## Design in one minute
 
-- **Notes are the screen.** Editor, code and tree surfaces stay solid and
+- **Notes are the screen.** Editor, code and content surfaces stay solid and
   readable. Scanlines, overlays, glows, brackets and glitches live in chrome,
-  empty states and framing only.
+  empty states and framing only. The Wired CRT grid stays on the side-pane
+  backgrounds, never on the note column.
+- **The tree is wired.** Nested notes hang from a teal twisted-pair trunk with
+  square jacks, brightening on hover and pulsing gently along the active branch
+  in CRT.
+- **Windows are terminals.** Standard dialog headers carry status LEDs (the
+  Options dialog keeps its stock button-only header); the `/` command palette
+  and quick-search results wear a mono title strip; CRT adds a power-on
+  flicker and a one-shot hover glitch on chrome controls.
+- **Zen keeps the title.** When zen mode hides the inline note title, the
+  sticky title row reappears with the note icon and editable title.
 - **Red is a scalpel.** Signal red marks the active note, active tab, caret,
   focus, errors and the brand mark — not ordinary content.
 - **Teal is the Wired.** Deep teal (Real World) or phosphor teal (Wired) drives
@@ -137,10 +150,11 @@ python3 scripts/check_contrast.py   # WCAG audit of src/tokens.py (stdlib only)
 #   python3 tests/install_to_instance.py --with-icons
 #   python3 tests/create_fixtures.py
 #   .venv/bin/python tests/qa_functional.py
+#   .venv/bin/python tests/qa_motifs.py
 #   .venv/bin/python tests/qa_icons.py
 #   .venv/bin/python tests/make_screenshots.py
 #   .venv/bin/python tests/make_import_bundle.py
-.venv/bin/python scripts/package_release.py  # dist/releases/lain-trilium-theme-1.0.0.zip
+.venv/bin/python scripts/package_release.py  # dist/releases/lain-trilium-theme-1.1.0.zip
 ```
 
 The generated CSS is deliberately readable rather than minified: Trilium

@@ -41,8 +41,8 @@ def check_css(theme: dict, path: Path):
         fail(f"{tid}: missing @font-face url {FONT_ROUTE}")
     if "appCss" in bare:
         fail(f"{tid}: the string appCss appears outside comments")
-    if len(css.encode()) > 120_000:
-        fail(f"{tid}: CSS larger than 120 KB ({len(css.encode())} bytes)")
+    if len(css.encode()) > 132_000:
+        fail(f"{tid}: CSS larger than 132 KB ({len(css.encode())} bytes)")
 
     # braces & parens balance on a string/comment-stripped copy (rough safety net)
     s = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'', '""', bare)
@@ -101,10 +101,18 @@ def check_css(theme: dict, path: Path):
         fail(f"{tid}: missing token definitions: {sorted(absent)[:8]}")
     if "--allow-background-effects: false" not in bare:
         fail(f"{tid}: window background effects not disabled")
-    if theme["intensity"] == "balanced" and "lain-flicker" in bare:
+    if theme["intensity"] == "balanced" and (re.search(r"@keyframes\s+lain-", bare) or "lain-flicker" in bare):
         fail(f"{tid}: Balanced theme must not contain CRT animation")
     if theme["intensity"] == "crt":
-        for needle in ("lain-flicker", "lain-ghost-shift", "prefers-reduced-motion: reduce", "prefers-contrast: more"):
+        for needle in (
+            "lain-flicker",
+            "lain-ghost-shift",
+            "lain-window-boot",
+            "lain-hover-glitch",
+            "lain-wire-pulse",
+            "prefers-reduced-motion: reduce",
+            "prefers-contrast: more",
+        ):
             if needle not in bare:
                 fail(f"{tid}: CRT theme missing {needle}")
         if "outline: 3px" in bare:

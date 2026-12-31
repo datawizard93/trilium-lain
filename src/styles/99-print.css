@@ -54,6 +54,11 @@
         background-image: none !important;
     }
 
+    #trilium-app #left-pane,
+    #trilium-app #right-pane {
+        background-image: none !important;
+    }
+
     #trilium-app #center-pane .note-split::after,
     #trilium-app #center-pane .note-split::before,
     body#trilium-app #detail-container .note-split::before,

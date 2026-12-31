@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "target": "Trilium 0.109.x",
   "font": {
     "file": "lain-mono.woff2",
@@ -14,7 +14,7 @@
       "base": "next-light",
       "fixed": true,
       "file": "themes/lain-real-balanced.css",
-      "bytes": 98678
+      "bytes": 105637
     },
     {
       "id": "lain-wired-balanced",
@@ -24,7 +24,7 @@
       "base": "next-dark",
       "fixed": true,
       "file": "themes/lain-wired-balanced.css",
-      "bytes": 98653
+      "bytes": 105612
     },
     {
       "id": "lain-real-crt",
@@ -34,7 +34,7 @@
       "base": "next-light",
       "fixed": true,
       "file": "themes/lain-real-crt.css",
-      "bytes": 110882
+      "bytes": 123708
     },
     {
       "id": "lain-wired-crt",
@@ -44,7 +44,7 @@
       "base": "next-dark",
       "fixed": true,
       "file": "themes/lain-wired-crt.css",
-      "bytes": 110857
+      "bytes": 123683
     },
     {
       "id": "lain-auto-balanced",
@@ -54,7 +54,7 @@
       "base": "next",
       "fixed": false,
       "file": "themes/lain-auto-balanced.css",
-      "bytes": 101964
+      "bytes": 108923
     },
     {
       "id": "lain-auto-crt",
@@ -64,7 +64,7 @@
       "base": "next",
       "fixed": false,
       "file": "themes/lain-auto-crt.css",
-      "bytes": 114168
+      "bytes": 126994
     }
   ]
 }
